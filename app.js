@@ -183,6 +183,7 @@
     moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>',
     chev: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>',
     next: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
+    up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>',
     pencil: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>',
   };
 
@@ -197,7 +198,9 @@
     document.documentElement.setAttribute('data-theme', next);
     store.set('kk.theme', next);
     updateMetaColor();
-    render();
+    // Lese-Ansicht nicht neu aufbauen (Scrollposition, aufgeklapptes Inhaltsverzeichnis bleiben)
+    if (state.view === 'summary') app.querySelectorAll('[data-action="theme"]').forEach(b => { b.innerHTML = next === 'dark' ? icon.sun : icon.moon; });
+    else render();
   }
   function updateMetaColor() {
     const m = document.querySelector('meta[name="theme-color"]');
@@ -213,6 +216,7 @@
     else if (state.view === 'folder') app.innerHTML = viewFolder();
     else if (state.view === 'study') app.innerHTML = viewStudy();
     else if (state.view === 'card') app.innerHTML = viewCard();
+    else if (state.view === 'summary') app.innerHTML = viewSummary();
     const auto = app.querySelector('[autofocus]');
     if (auto) auto.focus();
     fitCards();
@@ -264,6 +268,9 @@
       <div class="section-label">Lernsets aus Skripten</div>
       <div class="list">${builtin.length ? builtin.map(folderRow).join('') : '<div class="empty">Noch keine Skripte eingespielt.</div>'}</div>
 
+      ${summaries().length ? `<div class="section-label">Zusammenfassungen</div>
+      <div class="list">${summaries().map(summaryRow).join('')}</div>` : ''}
+
       <div class="section-label">Eigene Ordner</div>
       <div class="list">${mine.length ? mine.map(folderRow).join('') : '<div class="empty">Noch keine eigenen Ordner.</div>'}</div>
 
@@ -271,6 +278,81 @@
 
       ${installBlock()}
     </div>`;
+  }
+
+  // ---------- Zusammenfassungen (zum Durchlesen) ----------
+  const summaries = () => window.SUMMARIES || [];
+  const summaryById = id => summaries().find(z => z.id === id) || null;
+  let readPos = store.get('kk.read', {});               // {summaryId: zuletzt gelesene Seite}
+  const pageSrc = (z, n) => z.dir + 's' + String(n).padStart(2, '0') + '.webp';
+
+  function summaryRow(z) {
+    const last = readPos[z.id];
+    return `<button class="row" data-action="open-summary" data-id="${esc(z.id)}">
+      <span class="dot" style="background:var(--d-${z.color})"></span>
+      <span class="grow"><div class="title">${esc(z.name)}</div><div class="sub">${z.pages} Seiten${last > 1 ? ` · gelesen bis S. ${last}` : ''}</div></span>
+      <span class="chev">${icon.chev}</span>
+    </button>`;
+  }
+
+  function viewSummary() {
+    const z = summaryById(state.summaryId);
+    if (!z) { state.view = 'home'; return viewHome(); }
+    const last = readPos[z.id];
+    // Inhaltsverzeichnis: Kapitel (Ebene 0) aufklappbar, darin die Abschnitte
+    const chapters = [];
+    for (const [lvl, page, title] of z.toc) {
+      if (lvl === 0 || !chapters.length) chapters.push({ page, title, items: [] });
+      else chapters[chapters.length - 1].items.push({ lvl, page, title });
+    }
+    const link = (page, title, cls) => `<button class="toc-link ${cls}" data-action="goto-page" data-page="${page}">
+        <span>${esc(title)}</span><span class="toc-page">${page}</span></button>`;
+    const toc = chapters.map(ch => `<details class="toc-chapter">
+        <summary><span>${esc(ch.title)}</span><span class="toc-page">${ch.page}</span></summary>
+        ${link(ch.page, 'Kapitelanfang', 'lvl1')}
+        ${ch.items.map(it => link(it.page, it.title, 'lvl' + it.lvl)).join('')}
+      </details>`).join('');
+    const pages = Array.from({ length: z.pages }, (_, i) => i + 1).map(n =>
+      `<img class="sum-page" id="seite-${n}" data-page="${n}" src="${pageSrc(z, n)}" width="${z.width}" height="${z.height}" alt="Seite ${n}" loading="${n <= 2 ? 'eager' : 'lazy'}" decoding="async">`).join('');
+    return `<div class="menu">
+      <div class="topbar">
+        <div class="left"><button class="icon-btn" data-action="up" aria-label="Zurück">${icon.back}</button>
+        <h1>${esc(z.name)}</h1></div>${themeBtn()}
+      </div>
+      <p class="muted" style="margin:-14px 4px 0">${esc(z.description)}</p>
+
+      <div class="stack" style="margin-top:18px">
+        ${last > 1 ? `<button class="btn primary block" data-action="goto-page" data-page="${last}">Weiterlesen ab Seite ${last}</button>` : ''}
+        <a class="btn block" href="${esc(z.pdf)}" target="_blank" rel="noopener">Als PDF öffnen</a>
+      </div>
+
+      <div class="section-label">Inhalt</div>
+      <div class="list toc">${toc}</div>
+
+      <div class="section-label">Zusammenfassung · ${z.pages} Seiten</div>
+    </div>
+    <div class="sum-pages">${pages}</div>
+    <button class="icon-btn to-top" data-action="to-top" aria-label="Nach oben zum Inhalt">${icon.up}</button>`;
+  }
+
+  // zuletzt gelesene Seite merken (die Seite, die gerade die Bildschirmmitte füllt)
+  let readTimer;
+  addEventListener('scroll', () => {
+    if (state.view !== 'summary') return;
+    clearTimeout(readTimer);
+    readTimer = setTimeout(() => {
+      const mid = innerHeight / 2;
+      const img = [...app.querySelectorAll('.sum-page')].find(el => { const r = el.getBoundingClientRect(); return r.top <= mid && r.bottom >= mid; });
+      const top = app.querySelector('.to-top');
+      const first = app.querySelector('.sum-page');
+      if (top && first) top.classList.toggle('show', first.getBoundingClientRect().top < 0);
+      if (img) { readPos[state.summaryId] = +img.dataset.page; store.set('kk.read', readPos); }
+    }, 150);
+  }, { passive: true });
+
+  function gotoPage(n) {
+    const el = document.getElementById('seite-' + n);
+    if (el) el.scrollIntoView({ block: 'start' });
   }
 
   // ---------- Installation auf dem Home-Bildschirm ----------
@@ -636,11 +718,15 @@
     const a = el.dataset.action;
     switch (a) {
       case 'theme': toggleTheme(); break;
+      case 'open-summary': state.summaryId = el.dataset.id; state.view = 'summary'; render(); scrollTo(0, 0); break;
+      case 'goto-page': gotoPage(+el.dataset.page); break;
+      case 'to-top': scrollTo({ top: 0, behavior: 'smooth' }); break;
       case 'install': install(); break;
       case 'install-close': state.installHelp = false; render(); break;
       case 'open': state.folderId = el.dataset.id; state.view = 'folder'; state.newCard = false; render(); scrollTo(0, 0); break;
       case 'home': state.view = 'home'; render(); break;
       case 'up': {
+        if (state.view === 'summary') { state.view = 'home'; render(); scrollTo(0, 0); break; }
         const f = folderById(state.folderId);
         if (f && f.parentId) { state.folderId = f.parentId; state.view = 'folder'; }
         else state.view = 'home';
@@ -744,6 +830,7 @@
       else if (e.key === 'Escape') backToFolder();
       return;
     }
+    if (state.view === 'summary' && e.key === 'Escape') { state.view = 'home'; render(); scrollTo(0, 0); return; }
     if (state.view !== 'study') return;
     if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flip(); }
     else if (e.key === '1' || e.key === 'ArrowLeft') answer('wrong');

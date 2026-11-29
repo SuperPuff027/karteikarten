@@ -47,6 +47,14 @@ Lernstand und eigene Karten werden nur im eigenen Browser gespeichert (localStor
 - **Lineare Algebra 1** (TUM Elektrotechnik, 1. Semester) – Vektoren, LGS, Gauß, Matrizen, Inverse, Unterräume, Rangsatz, lineare Abbildungen, Basiswechsel, Markov-Ketten, Eigenwerte, Determinanten; in Kapitel-Unterordnern, mit 4 selbst gezeichneten Skizzen (`tools/la_schaltbilder.py`)
 - **Analysis1** (TUM Elektrotechnik, 1. Semester) – Kapitel 1–2: Mengen, Induktion, Zahlbereiche, Ungleichungen, Supremum, Binomialformel, Trigonometrie, komplexe Zahlen, Folgen, Grenzwerte, Reihen; in Abschnitts-Unterordnern, mit Berechnungs-Karten und 4 Skizzen (`tools/an_schaltbilder.py`)
 
+## Zusammenfassungen
+
+Unter **Zusammenfassungen** im Menü stehen ganze Skript-Zusammenfassungen zum Durchlesen (nicht als Karten):
+
+- **Schaltungstheorie** – Zusammenfassung Kapitel 1–10 (58 Seiten) mit aufklappbarem Inhaltsverzeichnis, „Weiterlesen ab Seite …“ und Link zur Original-PDF
+
+Die Seiten liegen als Bilder in `zusammenfassungen/<name>/` (erzeugt mit `tools/zusammenfassung.sh datei.pdf zusammenfassungen/<name>/`), der Eintrag mit Inhaltsverzeichnis steht in [`zusammenfassungen.js`](zusammenfassungen.js).
+
 ## Eigene Lernsets hinzufügen
 
 Lernsets stehen in [`decks.js`](decks.js). Jeder Eintrag ist ein Ordner:
