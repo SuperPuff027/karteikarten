@@ -217,6 +217,7 @@
     else if (state.view === 'study') app.innerHTML = viewStudy();
     else if (state.view === 'card') app.innerHTML = viewCard();
     else if (state.view === 'summary') app.innerHTML = viewSummary();
+    else if (state.view === 'sumfolder') app.innerHTML = viewSumFolder();
     const auto = app.querySelector('[autofocus]');
     if (auto) auto.focus();
     fitCards();
@@ -282,17 +283,45 @@
 
   // ---------- Zusammenfassungen (zum Durchlesen) ----------
   const summaries = () => window.SUMMARIES || [];
-  const summaryById = id => summaries().find(z => z.id === id) || null;
+  // Ein Eintrag mit „docs“ ist ein Ordner mit mehreren Zusammenfassungen
+  const sumDocs = () => summaries().flatMap(z => z.docs ? z.docs.map(d => ({ ...d, parent: z.id, color: d.color || z.color })) : [z]);
+  const summaryById = id => sumDocs().find(z => z.id === id) || null;
+  const sumFolderById = id => summaries().find(z => z.id === id && z.docs) || null;
+  function summaryUp() {
+    const z = summaryById(state.summaryId);
+    if (z && z.parent) { state.sumFolderId = z.parent; state.view = 'sumfolder'; }
+    else state.view = 'home';
+    render(); scrollTo(0, 0);
+  }
   let readPos = store.get('kk.read', {});               // {summaryId: zuletzt gelesene Seite}
   const pageSrc = (z, n) => z.dir + 's' + String(n).padStart(2, '0') + '.webp';
 
   function summaryRow(z) {
+    if (z.docs) return `<button class="row" data-action="open-sumfolder" data-id="${esc(z.id)}">
+      <span class="dot" style="background:var(--d-${z.color})"></span>
+      <span class="grow"><div class="title">${esc(z.name)}</div><div class="sub">${z.docs.length} Dokumente · ${z.docs.reduce((s, d) => s + d.pages, 0)} Seiten</div></span>
+      <span class="chev">${icon.chev}</span>
+    </button>`;
     const last = readPos[z.id];
     return `<button class="row" data-action="open-summary" data-id="${esc(z.id)}">
       <span class="dot" style="background:var(--d-${z.color})"></span>
       <span class="grow"><div class="title">${esc(z.name)}</div><div class="sub">${z.pages} Seiten${last > 1 ? ` · gelesen bis S. ${last}` : ''}</div></span>
       <span class="chev">${icon.chev}</span>
     </button>`;
+  }
+
+  function viewSumFolder() {
+    const z = sumFolderById(state.sumFolderId);
+    if (!z) { state.view = 'home'; return viewHome(); }
+    return `<div class="menu">
+      <div class="topbar">
+        <div class="left"><button class="icon-btn" data-action="up" aria-label="Zurück">${icon.back}</button>
+        <h1>${esc(z.name)}</h1></div>${themeBtn()}
+      </div>
+      ${z.description ? `<p class="muted" style="margin:-14px 4px 0">${esc(z.description)}</p>` : ''}
+      <div class="section-label">Dokumente</div>
+      <div class="list">${z.docs.map(d => summaryRow({ ...d, color: d.color || z.color })).join('')}</div>
+    </div>`;
   }
 
   function viewSummary() {
@@ -719,6 +748,7 @@
     switch (a) {
       case 'theme': toggleTheme(); break;
       case 'open-summary': state.summaryId = el.dataset.id; state.view = 'summary'; render(); scrollTo(0, 0); break;
+      case 'open-sumfolder': state.sumFolderId = el.dataset.id; state.view = 'sumfolder'; render(); scrollTo(0, 0); break;
       case 'goto-page': gotoPage(+el.dataset.page); break;
       case 'to-top': scrollTo({ top: 0, behavior: 'smooth' }); break;
       case 'install': install(); break;
@@ -726,7 +756,8 @@
       case 'open': state.folderId = el.dataset.id; state.view = 'folder'; state.newCard = false; render(); scrollTo(0, 0); break;
       case 'home': state.view = 'home'; render(); break;
       case 'up': {
-        if (state.view === 'summary') { state.view = 'home'; render(); scrollTo(0, 0); break; }
+        if (state.view === 'summary') { summaryUp(); break; }
+        if (state.view === 'sumfolder') { state.view = 'home'; render(); scrollTo(0, 0); break; }
         const f = folderById(state.folderId);
         if (f && f.parentId) { state.folderId = f.parentId; state.view = 'folder'; }
         else state.view = 'home';
@@ -830,7 +861,8 @@
       else if (e.key === 'Escape') backToFolder();
       return;
     }
-    if (state.view === 'summary' && e.key === 'Escape') { state.view = 'home'; render(); scrollTo(0, 0); return; }
+    if (state.view === 'summary' && e.key === 'Escape') { summaryUp(); return; }
+    if (state.view === 'sumfolder' && e.key === 'Escape') { state.view = 'home'; render(); scrollTo(0, 0); return; }
     if (state.view !== 'study') return;
     if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flip(); }
     else if (e.key === '1' || e.key === 'ArrowLeft') answer('wrong');

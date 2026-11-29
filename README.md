@@ -51,9 +51,10 @@ Lernstand und eigene Karten werden nur im eigenen Browser gespeichert (localStor
 
 Unter **Zusammenfassungen** im Menü stehen ganze Skript-Zusammenfassungen zum Durchlesen (nicht als Karten):
 
+- **Analysis 1** (Ordner) – *Zusammenfassung Kapitel 1–2* inkl. Themen aus Übungsblatt 1–5 (18 Seiten) und *Analysis 1 in Rezepten* mit 50 Lösungsrezepten und Aufgaben-Register (20 Seiten)
 - **Schaltungstheorie** – Zusammenfassung Kapitel 1–10 (58 Seiten) mit aufklappbarem Inhaltsverzeichnis, „Weiterlesen ab Seite …“ und Link zur Original-PDF
 
-Die Seiten liegen als Bilder in `zusammenfassungen/<name>/` (erzeugt mit `tools/zusammenfassung.sh datei.pdf zusammenfassungen/<name>/`), der Eintrag mit Inhaltsverzeichnis steht in [`zusammenfassungen.js`](zusammenfassungen.js).
+Die Seiten liegen als Bilder in `zusammenfassungen/<name>/` (erzeugt mit `tools/zusammenfassung.sh datei.pdf zusammenfassungen/<name>/`), der Eintrag mit Inhaltsverzeichnis steht in [`zusammenfassungen.js`](zusammenfassungen.js). Mehrere Dokumente lassen sich mit `docs: [...]` zu einem Ordner zusammenfassen (Beispiel: Analysis 1).
 
 ## Eigene Lernsets hinzufügen
 
