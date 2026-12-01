@@ -366,4 +366,488 @@ window.SUMMARIES = [
       [1, 58, "Häufige Fallen"]
     ],
   },
+  {
+    "id": "zf-computertechnik",
+    "name": "Computertechnik",
+    "color": "peach",
+    "description": "Computertechnik (Modul Computertechnik und Programmieren, TUM, WS 26/27): Zusammenfassung des ganzen Skripts, Kapitel 1–8.",
+    "docs": [
+      {
+        "id": "zf-computertechnik-zusammenfassung",
+        "name": "Zusammenfassung Kapitel 1–8",
+        "description": "Skript Computertechnik Kapitel 1–8: Zahlendarstellung, arithmetische Schaltungen, Universalrechner, Befehlssätze, MMIX (Befehle, Speicher, Funktionsaufrufe), Pipelining, Cache. Mit eigenen Rechenbeispielen, Klausurfallen und Spickzettel. Grün = Kapitel, lila = Unterabschnitte, gelb = essenziell.",
+        "dir": "zusammenfassungen/computertechnik/zusammenfassung/",
+        "pages": 17,
+        "width": 1241,
+        "height": 1754,
+        "pdf": "zusammenfassungen/computertechnik/zusammenfassung/Computertechnik_Zusammenfassung.pdf",
+        "toc": [
+          [
+            0,
+            2,
+            "1 Einleitung: Computer, Prozessor, Programm"
+          ],
+          [
+            1,
+            2,
+            "1.1 Problemspezifische Schaltung"
+          ],
+          [
+            1,
+            2,
+            "1.2 Universelle Schaltung (Prozessor)"
+          ],
+          [
+            0,
+            2,
+            "2 Darstellung von Zahlen und Zeichen"
+          ],
+          [
+            1,
+            2,
+            "2.1 Bits, Byte, Hexadezimal"
+          ],
+          [
+            1,
+            3,
+            "2.2 Zeichen: ASCII, Unicode, UTF-8"
+          ],
+          [
+            1,
+            3,
+            "2.3 Stellenwertsysteme"
+          ],
+          [
+            1,
+            3,
+            "2.4 Festkommazahlen"
+          ],
+          [
+            1,
+            4,
+            "2.5 Gleitkommazahlen nach IEEE 754"
+          ],
+          [
+            0,
+            5,
+            "3 Arithmetische Schaltungen"
+          ],
+          [
+            1,
+            5,
+            "3.1 Schaltungselemente"
+          ],
+          [
+            1,
+            5,
+            "3.2 Halb- und Volladdierer"
+          ],
+          [
+            1,
+            5,
+            "3.3 Ripple-Carry-Addierer/Subtrahierer"
+          ],
+          [
+            1,
+            6,
+            "3.4 Carry-Look-Ahead (CLA)"
+          ],
+          [
+            1,
+            6,
+            "3.5 Addition und Subtraktion von Gleitkommazahlen"
+          ],
+          [
+            1,
+            6,
+            "3.6 Multiplikation"
+          ],
+          [
+            1,
+            7,
+            "3.7 Subtraktion"
+          ],
+          [
+            1,
+            7,
+            "3.8 Division"
+          ],
+          [
+            0,
+            7,
+            "4 Universalrechner"
+          ],
+          [
+            1,
+            7,
+            "4.1 Aufbau"
+          ],
+          [
+            1,
+            8,
+            "4.2 Assembler"
+          ],
+          [
+            0,
+            8,
+            "5 Befehlssätze und ihre Klassifikation"
+          ],
+          [
+            0,
+            9,
+            "6 MMIX-Prozessor"
+          ],
+          [
+            1,
+            9,
+            "6.1 Programmiermodell und Register"
+          ],
+          [
+            1,
+            9,
+            "6.2 Speicher"
+          ],
+          [
+            1,
+            10,
+            "6.3 MMIX-Programme"
+          ],
+          [
+            1,
+            11,
+            "6.4 MMIX-Befehle"
+          ],
+          [
+            1,
+            13,
+            "6.5 Funktionsaufrufe"
+          ],
+          [
+            0,
+            14,
+            "7 Pipelining"
+          ],
+          [
+            1,
+            14,
+            "7.1 Konflikte (Hazards)"
+          ],
+          [
+            0,
+            15,
+            "8 Cache"
+          ],
+          [
+            1,
+            15,
+            "8.1 Motivation und Lokalität"
+          ],
+          [
+            1,
+            15,
+            "8.2 Begriffe"
+          ],
+          [
+            1,
+            16,
+            "8.3 Cache-Organisationen"
+          ],
+          [
+            0,
+            16,
+            "9 Spickzettel"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "zf-programmieren",
+    "name": "Programmieren",
+    "color": "sky",
+    "description": "Programmieren in C (Modul Computertechnik und Programmieren): Skript-Zusammenfassung Kapitel 2–4, C-Syntax-Überblick und die Programmieraufgaben 04/05 ohne Lösungen.",
+    "docs": [
+      {
+        "id": "zf-programmieren-zusammenfassung",
+        "name": "Zusammenfassung Kapitel 2–4",
+        "description": "Skript S. 20–111: Computer-Modelle und Programmausführung, Toolchain, Übersetzungsphasen, ISA/ABI, Linker und Loader, Funktionen, main, printf, Escaping, Kommentare.",
+        "dir": "zusammenfassungen/programmieren/zusammenfassung/",
+        "pages": 13,
+        "width": 1241,
+        "height": 1754,
+        "pdf": "zusammenfassungen/programmieren/zusammenfassung/Zusammenfassung_Programmieren_Kap2-4.pdf",
+        "toc": [
+          [
+            0,
+            1,
+            "Computer-Modelle und Programmausführung"
+          ],
+          [
+            1,
+            1,
+            "Prinzip-Modell: der Ausführungs-Zyklus"
+          ],
+          [
+            1,
+            1,
+            "Verfeinertes Modell: SSD, DRAM, Register"
+          ],
+          [
+            1,
+            2,
+            "Maschinen- und Assembler-Code"
+          ],
+          [
+            1,
+            2,
+            "Bare-Metal-Programmausführung (Mikrocontroller)"
+          ],
+          [
+            1,
+            2,
+            "Programmausführung mit Betriebssystem"
+          ],
+          [
+            1,
+            3,
+            "Speicher und Dateisystem"
+          ],
+          [
+            1,
+            4,
+            "Befehls-Schnittstelle: Shell"
+          ],
+          [
+            0,
+            4,
+            "Programmieren auf Hochsprachen-Ebene"
+          ],
+          [
+            1,
+            4,
+            "Vorteile einer höheren Abstraktionsebene"
+          ],
+          [
+            1,
+            4,
+            "Toolchain: Programme erstellen und starten"
+          ],
+          [
+            1,
+            5,
+            "Die Phasen des Übersetzens"
+          ],
+          [
+            1,
+            6,
+            "ISA und ABI"
+          ],
+          [
+            1,
+            6,
+            "Linker, Binärdatei, Loader"
+          ],
+          [
+            1,
+            7,
+            "Shell- und git-Befehle für die Aufgaben"
+          ],
+          [
+            0,
+            8,
+            "Programm-Strukturierung mit Funktionen"
+          ],
+          [
+            1,
+            8,
+            "Funktionen zur Strukturierung"
+          ],
+          [
+            1,
+            8,
+            "Parametrierbarkeit, Input/Output-System, Black-Box"
+          ],
+          [
+            1,
+            8,
+            "Funktionsaufruf"
+          ],
+          [
+            1,
+            8,
+            "Funktionsdefinition und Funktionsdeklaration"
+          ],
+          [
+            1,
+            9,
+            "Die Haupt-Funktion main"
+          ],
+          [
+            1,
+            10,
+            "Die Funktion printf"
+          ],
+          [
+            1,
+            13,
+            "Escaping"
+          ],
+          [
+            1,
+            13,
+            "Kommentare"
+          ]
+        ]
+      },
+      {
+        "id": "zf-programmieren-c-syntax",
+        "name": "C-Syntax-Überblick",
+        "description": "Die wichtigste C-Syntax mit Verweisen aufs Skript: Datentypen, printf/scanf, Operatoren, Kontrollstrukturen, Funktionen, Arrays, Zeiger, Strukturen, Heap, Präprozessor, Shell-Befehle, typische Fehler.",
+        "dir": "zusammenfassungen/programmieren/c-syntax/",
+        "pages": 9,
+        "width": 1241,
+        "height": 1754,
+        "pdf": "zusammenfassungen/programmieren/c-syntax/C-Syntax_Ueberblick.pdf",
+        "toc": [
+          [
+            0,
+            1,
+            "Grundgerüst eines Programms"
+          ],
+          [
+            0,
+            1,
+            "Kommentare"
+          ],
+          [
+            0,
+            1,
+            "Variablen und Datentypen"
+          ],
+          [
+            0,
+            3,
+            "Ausgabe mit printf"
+          ],
+          [
+            0,
+            4,
+            "Escape-Sequenzen"
+          ],
+          [
+            0,
+            4,
+            "Eingabe mit scanf"
+          ],
+          [
+            0,
+            4,
+            "Operatoren"
+          ],
+          [
+            0,
+            5,
+            "Kontrollstrukturen"
+          ],
+          [
+            0,
+            6,
+            "Funktionen"
+          ],
+          [
+            0,
+            6,
+            "Arrays und Zeichenketten"
+          ],
+          [
+            0,
+            7,
+            "Zeiger"
+          ],
+          [
+            0,
+            7,
+            "Strukturen"
+          ],
+          [
+            0,
+            7,
+            "Dynamischer Speicher (Heap)"
+          ],
+          [
+            0,
+            8,
+            "Präprozessor"
+          ],
+          [
+            0,
+            8,
+            "Wichtige Header und Funktionen"
+          ],
+          [
+            0,
+            8,
+            "Shell-Befehle für das Praktikum"
+          ],
+          [
+            0,
+            9,
+            "Typische Fehler"
+          ]
+        ]
+      },
+      {
+        "id": "zf-programmieren-aufgaben",
+        "name": "Programmieraufgaben 04 und 05",
+        "description": "Abschnitt 04 (S. 69–111) und 05 (S. 112–156): was bei jeder Aufgabe zu tun ist und wozu, mit M/C-Markierung und Windows-Hinweisen. Ohne Lösungen.",
+        "dir": "zusammenfassungen/programmieren/aufgaben/",
+        "pages": 13,
+        "width": 1241,
+        "height": 1754,
+        "pdf": "zusammenfassungen/programmieren/aufgaben/Programmieraufgaben_04_05.pdf",
+        "toc": [
+          [
+            0,
+            3,
+            "04.05 Die Haupt-Funktion main"
+          ],
+          [
+            0,
+            3,
+            "04.06 Die Funktion printf"
+          ],
+          [
+            0,
+            7,
+            "04.07 Escaping"
+          ],
+          [
+            0,
+            8,
+            "04.08 Kommentare"
+          ],
+          [
+            0,
+            9,
+            "05.04 Typspezifizierer"
+          ],
+          [
+            0,
+            11,
+            "05.05 Bezeichner"
+          ],
+          [
+            0,
+            11,
+            "05.06 Literale"
+          ],
+          [
+            0,
+            13,
+            "Auffälligkeiten im Skript"
+          ]
+        ]
+      }
+    ]
+  },
 ];
