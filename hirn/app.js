@@ -1,5 +1,7 @@
 /* Hirn App – Karteikarten zur Anatomie des Gehirns.
- * Karten aus karten.js (window.KARTEN), Lernstand im localStorage dieses Geräts.
+ * Eingebaute Karten aus karten.js (window.KARTEN).
+ * Eigene Karten und Fotos liegen in IndexedDB, Lernstand und Einstellungen im localStorage –
+ * beides nur auf diesem Gerät.
  */
 (function () {
   'use strict';
@@ -9,51 +11,125 @@
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
   };
 
-  // ---------- Karten aufbereiten ----------
-  const chapters = [];          // [{name, cards: [...]}]
+  // ---------- IndexedDB: eigene Karten + Fotos ----------
+  const DB = {
+    db: null,
+    open() {
+      return new Promise((res, rej) => {
+        if (!window.indexedDB) return rej(new Error('kein IndexedDB'));
+        const r = indexedDB.open('hirn-app', 1);
+        r.onupgradeneeded = () => {
+          r.result.createObjectStore('own', { keyPath: 'id' });     // {id, folder, front, back, created}
+          r.result.createObjectStore('photos', { keyPath: 'id' });  // {id (Karten-ID), blob, side: 'front'|'back'}
+        };
+        r.onsuccess = () => { DB.db = r.result; res(); };
+        r.onerror = () => rej(r.error);
+      });
+    },
+    tx(name, mode, fn) {
+      return new Promise((res, rej) => {
+        if (!DB.db) return rej(new Error('Speicher nicht verfügbar'));
+        const t = DB.db.transaction(name, mode);
+        const out = fn(t.objectStore(name));
+        t.oncomplete = () => res(out && out.result);
+        t.onerror = () => rej(t.error);
+      });
+    },
+    all(name) { return DB.tx(name, 'readonly', s => s.getAll()); },
+    put(name, obj) { return DB.tx(name, 'readwrite', s => s.put(obj)); },
+    del(name, id) { return DB.tx(name, 'readwrite', s => s.delete(id)); },
+  };
+
+  // ---------- Karten ----------
+  const strip = name => name.replace(/^\d+\s/, '');
+  const builtin = [];   // [{name, cards}]
   (window.KARTEN.cards || []).forEach(c => {
-    if (c.chapter) { chapters.push({ name: c.chapter, cards: [] }); return; }
-    if (!chapters.length) chapters.push({ name: 'Allgemein', cards: [] });
-    const ch = chapters[chapters.length - 1];
+    if (c.chapter) { builtin.push({ name: strip(c.chapter), cards: [] }); return; }
+    const ch = builtin[builtin.length - 1];
     ch.cards.push({ id: c.term, front: c.term, back: c.def });
     if (c.more) {
       const label = c.moreLabel || 'Vertiefung';
       ch.cards.push({ id: c.term + '|' + label, front: c.term + ': ' + label, back: c.more, extra: true });
     }
   });
-  const allCards = chapters.flatMap(ch => ch.cards);
 
-  // Lernstand: { id: 0 (nicht gewusst) | 1 (unsicher) | 2..5 (gewusst, steigend) }
+  let own = [];         // eigene Karten
+  let photos = {};      // Karten-ID -> {id, blob, side}
+  const urls = {};      // Karten-ID -> Objekt-URL des Fotos
+  let chapters = [], allCards = [];
+
+  function rebuild() {
+    chapters = builtin.map(ch => ({ name: ch.name, cards: ch.cards.slice() }));
+    own.slice().sort((a, b) => a.created - b.created).forEach(o => {
+      const folder = (o.folder || '').trim() || 'Eigene Karten';
+      let ch = chapters.find(c => c.name === folder);
+      if (!ch) { ch = { name: folder, cards: [] }; chapters.push(ch); }
+      ch.cards.push({ id: o.id, front: o.front, back: o.back, own: true, folder });
+    });
+    allCards = chapters.flatMap(ch => ch.cards);
+  }
+  const findCard = id => allCards.find(c => c.id === id);
+
+  function photoUrl(id) {
+    const p = photos[id];
+    if (!p) return null;
+    if (!urls[id]) urls[id] = URL.createObjectURL(p.blob);
+    return urls[id];
+  }
+  function dropUrl(id) { if (urls[id]) { URL.revokeObjectURL(urls[id]); delete urls[id]; } }
+
+  // Foto verkleinern (max. 1600 px, JPEG) – spart Speicher, iPhone-Fotos haben sonst mehrere MB
+  function shrink(file) {
+    return new Promise((res, rej) => {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        const max = 1600, f = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+        const cv = document.createElement('canvas');
+        cv.width = Math.round(img.naturalWidth * f); cv.height = Math.round(img.naturalHeight * f);
+        cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+        URL.revokeObjectURL(url);
+        cv.toBlob(b => b ? res(b) : rej(new Error('Foto konnte nicht umgewandelt werden')), 'image/jpeg', 0.85);
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('Dieses Bildformat wird nicht unterstützt')); };
+      img.src = url;
+    });
+  }
+
+  // ---------- Lernstand ----------
+  // { Karten-ID: 0 (nicht gewusst) | 1 (unsicher) | 2..5 (gewusst, steigend) }
   let level = store.get('hirn.level', {});
   let prefs = Object.assign({ reverse: false, extra: true }, store.get('hirn.prefs', {}));
   const save = () => { store.set('hirn.level', level); store.set('hirn.prefs', prefs); };
-
   const known = id => (level[id] || 0) >= 2;
   const progress = cards => cards.length ? cards.filter(c => known(c.id)).length / cards.length : 0;
 
   // ---------- Text-Formatierung ----------
-  const esc = s => s.replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+  const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
   const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
   function format(text) {
     return text.split(/\n\s*\n/).map(block => {
-      const lines = block.split('\n');
       let html = '', list = false;
-      lines.forEach(l => {
+      block.split('\n').forEach(l => {
         if (/^- /.test(l)) { if (!list) { html += '<ul>'; list = true; } html += '<li>' + inline(l.slice(2)) + '</li>'; }
-        else { if (list) { html += '</ul>'; list = false; } html += '<p>' + inline(l) + '</p>'; }
+        else { if (list) { html += '</ul>'; list = false; } if (l.trim()) html += '<p>' + inline(l) + '</p>'; }
       });
       return html + (list ? '</ul>' : '');
     }).join('');
   }
+  const isShort = t => t && t.length <= 60 && !t.includes('\n');
 
   // ---------- Zustand ----------
   const app = document.getElementById('app');
-  let session = null;   // { title, queue, idx, flipped, done: {0,1,2} }
+  let session = null;   // { title, queue, idx, flipped, done: [0,0,0] }
+  let editor = null;    // { id|null, front, back, folder, blob, side, removePhoto, from }
+  let viewer = null;    // Objekt-URL des vergrößerten Fotos
 
   function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
   function start(title, cards) {
-    let pool = cards.filter(c => prefs.extra || !c.extra);
+    const pool = cards.filter(c => prefs.extra || !c.extra);
+    if (!pool.length) return;
     // Schwache Karten zuerst; gut gewusste Karten nur noch teilweise
     const open = pool.filter(c => !known(c.id));
     const good = shuffle(pool.filter(c => known(c.id))).filter(c => Math.random() < [1, 1, 0.6, 0.4, 0.25, 0.15][level[c.id]]);
@@ -76,65 +152,88 @@
   }
 
   // ---------- Ansichten ----------
-  function bar(p) { return '<div class="bar"><span style="width:' + Math.round(p * 100) + '%"></span></div>'; }
+  const bar = p => '<div class="bar"><span style="width:' + Math.round(p * 100) + '%"></span></div>';
 
   function renderHome() {
-    const row = (i, name, cards) => {
+    const row = (key, name, cards) => {
       const p = progress(cards);
-      return '<button class="row" data-start="' + i + '">' +
-        '<div class="row-main"><div class="row-title">' + esc(name.replace(/^\d+\s/, '')) + '</div>' +
+      return '<button class="row" data-start="' + key + '">' +
+        '<div class="row-main"><div class="row-title">' + esc(name) + '</div>' +
         '<div class="row-sub">' + cards.length + ' Karten · ' + Math.round(p * 100) + ' % gewusst</div>' + bar(p) + '</div>' +
         '<span class="chev">›</span></button>';
     };
+    const ownRows = own.slice().sort((a, b) => b.created - a.created).map(o =>
+      '<button class="row" data-edit="' + esc(o.id) + '">' +
+        (photos[o.id] ? '<img class="thumb" src="' + photoUrl(o.id) + '" alt="">' : '<span class="thumb empty">Aa</span>') +
+        '<div class="row-main"><div class="row-title one">' + esc(o.front || 'Foto-Karte') + '</div>' +
+        '<div class="row-sub">' + esc((o.folder || '').trim() || 'Eigene Karten') + '</div></div><span class="chev">›</span></button>').join('');
+
     app.innerHTML =
-      '<main class="home">' +
+      '<main class="page">' +
       '<header><h1>Hirn App</h1><p class="lead">Anatomie des Gehirns im Medianschnitt – Lage und Funktion.</p></header>' +
-      '<section class="list">' + row('all', 'Alle Begriffe', allCards) + '</section>' +
+      '<button class="primary" id="new">＋ Neue Karte</button>' +
+      '<section class="list gap">' + row('all', 'Alle Karten', allCards) + '</section>' +
       '<h2>Ordner</h2>' +
       '<section class="list">' + chapters.map((ch, i) => row(i, ch.name, ch.cards)).join('') + '</section>' +
+      (own.length ? '<h2>Meine Karten</h2><section class="list">' + ownRows + '</section>' : '') +
       '<h2>Einstellungen</h2>' +
       '<section class="list">' +
         '<label class="row toggle"><span>Rückwärts lernen<small>Erklärung → Begriff</small></span><input type="checkbox" id="rev"' + (prefs.reverse ? ' checked' : '') + '></label>' +
         '<label class="row toggle"><span>Vertiefungskarten<small>Hormone, Aufbau, Klinik …</small></span><input type="checkbox" id="extra"' + (prefs.extra ? ' checked' : '') + '></label>' +
         '<button class="row danger" id="reset">Lernstand zurücksetzen</button>' +
       '</section>' +
+      '<p class="hint">Fotos zu einer Karte: beim Lernen oben rechts auf ✎ tippen.</p>' +
       installHint() +
       '</main>';
 
     app.querySelectorAll('[data-start]').forEach(b => b.onclick = () => {
       const k = b.dataset.start;
-      if (k === 'all') start('Alle Begriffe', allCards);
-      else start(chapters[k].name.replace(/^\d+\s/, ''), chapters[k].cards);
+      if (k === 'all') start('Alle Karten', allCards);
+      else start(chapters[k].name, chapters[k].cards);
     });
+    app.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => openEditor(b.dataset.edit, 'home'));
+    document.getElementById('new').onclick = () => openEditor(null, 'home');
     document.getElementById('rev').onchange = e => { prefs.reverse = e.target.checked; save(); };
     document.getElementById('extra').onchange = e => { prefs.extra = e.target.checked; save(); };
     document.getElementById('reset').onclick = () => {
-      if (confirm('Lernstand wirklich zurücksetzen?')) { level = {}; save(); render(); }
+      if (confirm('Lernstand wirklich zurücksetzen? Eigene Karten und Fotos bleiben erhalten.')) { level = {}; save(); render(); }
     };
   }
 
   function installHint() {
     const standalone = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
     if (standalone) return '';
-    return '<p class="hint">Als App installieren: in Safari unten auf <strong>Teilen</strong> tippen → <strong>Zum Home-Bildschirm</strong>. Danach startet die Hirn App im Vollbild und funktioniert auch offline.</p>';
+    return '<p class="hint">Als App installieren: in Safari auf <strong>Teilen</strong> tippen → <strong>Zum Home-Bildschirm</strong>. Danach startet die Hirn App im Vollbild und funktioniert auch offline.</p>';
+  }
+
+  // Eine Kartenseite: Foto (falls auf dieser Seite) + Text
+  function side(c, which, title) {
+    const text = c[which] || '';
+    const p = photos[c.id] && photos[c.id].side === which ? photoUrl(c.id) : null;
+    const big = !p && !title && isShort(text);
+    let html = '';
+    if (title) html += '<div class="back-title">' + esc(title) + '</div>';
+    if (p) html += '<img class="photo' + (text ? '' : ' only') + '" src="' + p + '" alt="Foto" data-zoom>';
+    if (text) html += big ? esc(text) : format(text);
+    return '<div class="face-inner ' + (big ? 'term' : 'text') + '">' + html + '</div>';
   }
 
   function renderStudy() {
     const s = session;
     if (s.idx >= s.queue.length) return renderDone();
     const c = s.queue[s.idx];
-    const q = prefs.reverse ? c.back : c.front;
-    const a = prefs.reverse ? c.front : c.back;
-    const qIsTerm = !prefs.reverse;
+    const q = prefs.reverse ? 'back' : 'front', a = prefs.reverse ? 'front' : 'back';
+    // Antwortseite: beim normalen Lernen den Begriff als Überschrift zeigen
+    const title = !prefs.reverse && c.front && isShort(c.front) ? c.front : '';
     app.innerHTML =
       '<main class="study">' +
-      '<div class="top"><button class="close" id="close" aria-label="Beenden">✕</button>' +
-      '<div class="top-title">' + esc(s.title) + '</div><div class="count">' + (s.idx + 1) + ' / ' + s.queue.length + '</div></div>' +
+      '<div class="top"><button class="round" id="close" aria-label="Beenden">✕</button>' +
+      '<div class="top-title">' + esc(s.title) + '</div><div class="count">' + (s.idx + 1) + ' / ' + s.queue.length + '</div>' +
+      '<button class="round" id="edit" aria-label="Karte bearbeiten / Foto">✎</button></div>' +
       bar(s.idx / s.queue.length) +
       '<div class="stage"><div class="card' + (s.flipped ? ' flipped' : '') + '" id="card">' +
-        '<div class="face front"><div class="face-inner ' + (qIsTerm ? 'term' : 'text') + '">' + (qIsTerm ? esc(q) : format(q)) + '</div><div class="tap">Tippen zum Umdrehen</div></div>' +
-        '<div class="face back"><div class="face-inner ' + (qIsTerm ? 'text' : 'term') + '">' +
-          (qIsTerm ? '<div class="back-title">' + esc(c.front) + '</div>' + format(a) : esc(a)) + '</div></div>' +
+        '<div class="face front">' + side(c, q, '') + '<div class="tap">Tippen zum Umdrehen</div></div>' +
+        '<div class="face back">' + side(c, a, title) + '</div>' +
       '</div></div>' +
       '<div class="grades' + (s.flipped ? '' : ' hidden') + '">' +
         '<button class="g g0" data-g="0">Nicht gewusst</button>' +
@@ -142,8 +241,12 @@
         '<button class="g g2" data-g="2">Gewusst</button>' +
       '</div>' +
       '</main>';
-    document.getElementById('card').onclick = () => { s.flipped = !s.flipped; render(); };
+    document.getElementById('card').onclick = e => {
+      if (e.target.hasAttribute('data-zoom')) { viewer = e.target.src; render(); return; }
+      s.flipped = !s.flipped; render();
+    };
     document.getElementById('close').onclick = () => { session = null; render(); };
+    document.getElementById('edit').onclick = () => openEditor(c.id, 'study');
     app.querySelectorAll('[data-g]').forEach(b => b.onclick = () => grade(+b.dataset.g));
   }
 
@@ -156,15 +259,170 @@
     document.getElementById('home').onclick = () => { session = null; render(); };
   }
 
-  function render() { session ? renderStudy() : renderHome(); window.scrollTo(0, 0); }
+  // ---------- Karte anlegen / bearbeiten ----------
+  function openEditor(id, from) {
+    const c = id ? findCard(id) : null;
+    const p = id && photos[id];
+    editor = {
+      id, from, own: !c || !!c.own,
+      front: c ? c.front : '', back: c ? c.back : '',
+      folder: c ? (c.own ? c.folder : '') : (session && chapters.some(ch => ch.name === session.title) ? session.title : 'Eigene Karten'),
+      blob: null, preview: p ? photoUrl(id) : null, side: p ? p.side : 'front', removePhoto: false,
+    };
+    render();
+  }
+
+  function renderEditor() {
+    const e = editor, isNew = !e.id;
+    const folders = chapters.map(ch => ch.name);
+    if (!folders.includes('Eigene Karten')) folders.push('Eigene Karten');
+    app.innerHTML =
+      '<main class="page editor">' +
+      '<div class="bar-top"><button class="link" id="cancel">Abbrechen</button><b>' + (isNew ? 'Neue Karte' : (e.own ? 'Karte bearbeiten' : 'Foto zur Karte')) + '</b>' +
+      '<button class="link strong" id="save">Sichern</button></div>' +
+      (e.own
+        ? '<h2>Vorderseite</h2><textarea id="front" rows="2" placeholder="Begriff oder Frage, z. B. „Was ist markiert?“">' + esc(e.front) + '</textarea>' +
+          '<h2>Rückseite</h2><textarea id="back" rows="6" placeholder="Antwort / Erklärung">' + esc(e.back) + '</textarea>' +
+          '<p class="hint left">Zeile mit „- “ = Aufzählung, **fett** = fett.</p>' +
+          '<h2>Ordner</h2><input id="folder" list="folders" value="' + esc(e.folder) + '" placeholder="Eigene Karten" autocomplete="off">' +
+          '<datalist id="folders">' + folders.map(f => '<option value="' + esc(f) + '">').join('') + '</datalist>'
+        : '<section class="list"><div class="row static"><div class="row-main"><div class="row-title">' + esc(e.front) + '</div>' +
+          '<div class="row-sub">Eingebaute Karte – Text bleibt, du kannst ein Foto hinzufügen.</div></div></div></section>') +
+      '<h2>Foto</h2>' +
+      '<section class="list photo-box">' +
+        (e.preview ? '<img class="preview" src="' + e.preview + '" alt="Foto">' : '') +
+        '<label class="row pick">' + (e.preview ? 'Anderes Foto wählen' : 'Foto aufnehmen oder auswählen') +
+          '<input type="file" id="file" accept="image/*" class="vh"></label>' +
+        (e.preview
+          ? '<div class="row seg-row"><span>Zeigen auf</span><div class="seg">' +
+              '<button data-side="front" class="' + (e.side === 'front' ? 'on' : '') + '">Vorderseite</button>' +
+              '<button data-side="back" class="' + (e.side === 'back' ? 'on' : '') + '">Rückseite</button></div></div>' +
+            '<button class="row danger" id="rmphoto">Foto entfernen</button>'
+          : '') +
+      '</section>' +
+      (e.own && !isNew ? '<section class="list gap"><button class="row danger" id="delete">Karte löschen</button></section>' : '') +
+      '</main>';
+
+    const keep = () => {   // Eingaben merken, bevor neu gezeichnet wird
+      if (!e.own) return;
+      e.front = document.getElementById('front').value;
+      e.back = document.getElementById('back').value;
+      e.folder = document.getElementById('folder').value;
+    };
+    document.getElementById('cancel').onclick = closeEditor;
+    document.getElementById('save').onclick = () => { keep(); saveEditor(); };
+    document.getElementById('file').onchange = async ev => {
+      const f = ev.target.files && ev.target.files[0];
+      if (!f) return;
+      keep();
+      try {
+        e.blob = await shrink(f);
+        if (e.preview && e.preview.startsWith('blob:') && !Object.values(urls).includes(e.preview)) URL.revokeObjectURL(e.preview);
+        e.preview = URL.createObjectURL(e.blob);
+        e.removePhoto = false;
+        if (e.own && !(e.front || '').trim()) e.side = 'front';
+        else if (!e.own) e.side = 'back';
+      } catch (err) { alert(err.message); }
+      render();
+    };
+    app.querySelectorAll('[data-side]').forEach(b => b.onclick = () => { keep(); e.side = b.dataset.side; render(); });
+    const rm = document.getElementById('rmphoto');
+    if (rm) rm.onclick = () => { keep(); e.blob = null; e.preview = null; e.removePhoto = true; render(); };
+    const del = document.getElementById('delete');
+    if (del) del.onclick = async () => {
+      if (!confirm('Diese Karte wirklich löschen?')) return;
+      try {
+        await DB.del('own', e.id);
+        await DB.del('photos', e.id);
+      } catch (err) { alert('Löschen fehlgeschlagen: ' + err.message); return; }
+      own = own.filter(o => o.id !== e.id);
+      delete photos[e.id]; dropUrl(e.id); delete level[e.id]; save();
+      if (session) {
+        const i = session.queue.findIndex(c => c.id === e.id);
+        session.queue = session.queue.filter(c => c.id !== e.id);
+        if (i > -1 && i < session.idx) session.idx--;
+        session.flipped = false;
+        if (!session.queue.length) session = null;
+      }
+      rebuild(); editor = null; render();
+    };
+  }
+
+  async function saveEditor() {
+    const e = editor;
+    const front = (e.front || '').trim(), back = (e.back || '').trim();
+    const hasPhoto = !!e.preview;
+    if (e.own) {
+      if (!front && !(hasPhoto && e.side === 'front')) return alert('Bitte eine Vorderseite eingeben (oder ein Foto auf die Vorderseite legen).');
+      if (!back && !(hasPhoto && e.side === 'back')) return alert('Bitte eine Rückseite eingeben (oder ein Foto auf die Rückseite legen).');
+    }
+    const id = e.id || 'own:' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    try {
+      if (e.own) {
+        const prev = own.find(o => o.id === id);
+        const rec = { id, front, back, folder: (e.folder || '').trim() || 'Eigene Karten', created: prev ? prev.created : Date.now() };
+        await DB.put('own', rec);
+        own = own.filter(o => o.id !== id).concat(rec);
+      }
+      if (e.blob) {
+        const rec = { id, blob: e.blob, side: e.side };
+        await DB.put('photos', rec);
+        dropUrl(id); photos[id] = rec;
+      } else if (e.removePhoto && photos[id]) {
+        await DB.del('photos', id);
+        dropUrl(id); delete photos[id];
+      } else if (photos[id] && photos[id].side !== e.side) {
+        const rec = Object.assign({}, photos[id], { side: e.side });
+        await DB.put('photos', rec);
+        photos[id] = rec;
+      }
+    } catch (err) {
+      alert('Speichern fehlgeschlagen: ' + err.message + (DB.db ? '' : ' (im privaten Modus von Safari geht das nicht)'));
+      return;
+    }
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+    rebuild();
+    if (session) session.queue = session.queue.map(c => findCard(c.id) || c);
+    editor = null;
+    render();
+  }
+
+  function closeEditor() {
+    if (editor && editor.blob && editor.preview) URL.revokeObjectURL(editor.preview);
+    editor = null; render();
+  }
+
+  // ---------- Foto groß ----------
+  function renderViewer() {
+    const div = document.createElement('div');
+    div.className = 'viewer';
+    div.innerHTML = '<img src="' + viewer + '" alt="Foto"><button class="round close-v" aria-label="Schließen">✕</button>';
+    div.onclick = () => { viewer = null; render(); };
+    app.appendChild(div);
+  }
+
+  function render() {
+    const wasEditor = app.querySelector('.editor');
+    if (editor) renderEditor();
+    else if (session) renderStudy();
+    else renderHome();
+    if (viewer) renderViewer();
+    if (!wasEditor || !editor) window.scrollTo(0, 0);
+  }
 
   // Tastatur (iPad mit Tastatur / PC)
   addEventListener('keydown', e => {
-    if (!session || session.idx >= session.queue.length) return;
+    if (viewer && e.key === 'Escape') { viewer = null; render(); return; }
+    if (editor || viewer || !session || session.idx >= session.queue.length) return;
     if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); session.flipped = !session.flipped; render(); }
     else if (session.flipped && ['1', '2', '3'].includes(e.key)) grade(+e.key - 1);
     else if (e.key === 'Escape') { session = null; render(); }
   });
 
-  render();
+  // Start: erst eigene Karten und Fotos laden
+  DB.open()
+    .then(() => Promise.all([DB.all('own'), DB.all('photos')]))
+    .then(([o, p]) => { own = o || []; (p || []).forEach(x => { photos[x.id] = x; }); })
+    .catch(() => {})
+    .then(() => { rebuild(); render(); });
 })();
