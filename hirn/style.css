@@ -150,3 +150,12 @@ h2 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacin
 .pickrow.sel { font-weight: 600; }
 .pickrow.new { color: var(--accent); }
 .choose .row input { border: 0 !important; padding: 0 !important; background: none !important; outline: none !important; }
+
+/* Ordner löschen */
+.h2row { display: flex; align-items: baseline; justify-content: space-between; margin: 26px 16px 8px; }
+.h2row h2 { margin: 0; }
+.h2row .link { font-size: 16px; padding: 0; }
+.del { background: var(--g0); color: #fff; font-size: 15px; font-weight: 600; padding: 8px 14px; border-radius: 10px; flex: none; }
+.del:active { filter: brightness(.9); }
+small.block { display: block; color: var(--muted); font-size: 14px; }
+#restore { color: var(--accent); }

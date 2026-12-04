@@ -57,9 +57,12 @@
   let photos = {};      // Karten-ID -> {id, blob, side}
   const urls = {};      // Karten-ID -> Objekt-URL des Fotos
   let chapters = [], allCards = [];
+  // Gelöschte eingebaute Ordner (nur ausgeblendet, lassen sich wiederherstellen)
+  let hidden = store.get('hirn.hidden', []);
+  let folderEdit = false;   // Startseite: Ordner-Bearbeiten-Modus
 
   function rebuild() {
-    chapters = builtin.map(ch => ({ name: ch.name, cards: ch.cards.slice() }));
+    chapters = builtin.filter(ch => !hidden.includes(ch.name)).map(ch => ({ name: ch.name, cards: ch.cards.slice() }));
     own.slice().sort((a, b) => a.created - b.created).forEach(o => {
       const folder = (o.folder || '').trim() || 'Eigene Karten';
       let ch = chapters.find(c => c.name === folder);
@@ -154,6 +157,30 @@
   // ---------- Ansichten ----------
   const bar = p => '<div class="bar"><span style="width:' + Math.round(p * 100) + '%"></span></div>';
 
+  async function deleteFolder(ch) {
+    if (!ch) return;
+    const isBuiltin = builtin.some(b => b.name === ch.name);
+    const mine = ch.cards.filter(c => c.own);
+    let msg = 'Ordner „' + ch.name + '“ löschen?';
+    if (mine.length) msg += '\n\n' + mine.length + ' eigene Karte' + (mine.length > 1 ? 'n' : '') + ' darin ' + (mine.length > 1 ? 'werden' : 'wird') + ' mit Fotos endgültig gelöscht.';
+    if (isBuiltin) msg += '\n\nDie eingebauten Karten lassen sich unter Einstellungen wiederherstellen.';
+    if (!confirm(msg)) return;
+    try {
+      for (const c of mine) {
+        await DB.del('own', c.id);
+        await DB.del('photos', c.id);
+      }
+    } catch (err) { alert('Löschen fehlgeschlagen: ' + err.message); return; }
+    const ids = new Set(mine.map(c => c.id));
+    own = own.filter(o => !ids.has(o.id));
+    ids.forEach(id => { delete photos[id]; dropUrl(id); delete level[id]; });
+    save();
+    if (isBuiltin && !hidden.includes(ch.name)) { hidden.push(ch.name); store.set('hirn.hidden', hidden); }
+    rebuild();
+    if (!chapters.length) folderEdit = false;
+    renderHome();
+  }
+
   function renderHome() {
     const row = (key, name, cards) => {
       const p = progress(cards);
@@ -173,13 +200,19 @@
       '<header><h1>Hirn App</h1><p class="lead">Anatomie des Gehirns im Medianschnitt – Lage und Funktion.</p></header>' +
       '<button class="primary" id="new">＋ Neue Karte</button>' +
       '<section class="list gap">' + row('all', 'Alle Karten', allCards) + '</section>' +
-      '<h2>Ordner</h2>' +
-      '<section class="list">' + chapters.map((ch, i) => row(i, ch.name, ch.cards)).join('') + '</section>' +
+      '<div class="h2row"><h2>Ordner</h2>' + (chapters.length ? '<button class="link" id="fedit">' + (folderEdit ? 'Fertig' : 'Bearbeiten') + '</button>' : '') + '</div>' +
+      '<section class="list">' + (chapters.length
+        ? chapters.map((ch, i) => folderEdit
+          ? '<div class="row"><div class="row-main"><div class="row-title">' + esc(ch.name) + '</div><div class="row-sub">' + ch.cards.length + ' Karten</div></div>' +
+            '<button class="del" data-delfolder="' + i + '">Löschen</button></div>'
+          : row(i, ch.name, ch.cards)).join('')
+        : '<div class="row static"><div class="row-sub">Keine Ordner – lege mit „＋ Neue Karte“ einen an.</div></div>') + '</section>' +
       (own.length ? '<h2>Meine Karten</h2><section class="list">' + ownRows + '</section>' : '') +
       '<h2>Einstellungen</h2>' +
       '<section class="list">' +
         '<label class="row toggle"><span>Rückwärts lernen<small>Erklärung → Begriff</small></span><input type="checkbox" id="rev"' + (prefs.reverse ? ' checked' : '') + '></label>' +
         '<label class="row toggle"><span>Vertiefungskarten<small>Hormone, Aufbau, Klinik …</small></span><input type="checkbox" id="extra"' + (prefs.extra ? ' checked' : '') + '></label>' +
+        (hidden.length ? '<button class="row" id="restore"><span class="row-main">Gelöschte Ordner wiederherstellen<small class="block">' + esc(hidden.join(', ')) + '</small></span></button>' : '') +
         '<button class="row danger" id="reset">Lernstand zurücksetzen</button>' +
       '</section>' +
       '<p class="hint">Fotos zu einer Karte: beim Lernen oben rechts auf ✎ tippen.</p>' +
@@ -192,7 +225,15 @@
       else start(chapters[k].name, chapters[k].cards);
     });
     app.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => openEditor(b.dataset.edit, 'home'));
-    document.getElementById('new').onclick = () => openEditor(null, 'home');
+    document.getElementById('new').onclick = () => { folderEdit = false; openEditor(null, 'home'); };
+    const fe = document.getElementById('fedit');
+    if (fe) fe.onclick = () => { folderEdit = !folderEdit; renderHome(); };
+    app.querySelectorAll('[data-delfolder]').forEach(b => b.onclick = () => deleteFolder(chapters[+b.dataset.delfolder]));
+    const rs = document.getElementById('restore');
+    if (rs) rs.onclick = () => {
+      if (!confirm('Eingebaute Ordner wiederherstellen: ' + hidden.join(', ') + '?')) return;
+      hidden = []; store.set('hirn.hidden', hidden); rebuild(); render();
+    };
     document.getElementById('rev').onchange = e => { prefs.reverse = e.target.checked; save(); };
     document.getElementById('extra').onchange = e => { prefs.extra = e.target.checked; save(); };
     document.getElementById('reset').onclick = () => {
