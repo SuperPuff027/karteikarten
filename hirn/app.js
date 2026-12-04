@@ -122,7 +122,7 @@
   // ---------- Zustand ----------
   const app = document.getElementById('app');
   let session = null;   // { title, queue, idx, flipped, done: [0,0,0] }
-  let editor = null;    // { id|null, front, back, folder, blob, side, removePhoto, from }
+  let editor = null;    // { id|null, front, back, folder, newFolder, newName, blob, side, removePhoto, from }
   let viewer = null;    // Objekt-URL des vergrößerten Fotos
 
   function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
@@ -267,6 +267,7 @@
       id, from, own: !c || !!c.own,
       front: c ? c.front : '', back: c ? c.back : '',
       folder: c ? (c.own ? c.folder : '') : (session && chapters.some(ch => ch.name === session.title) ? session.title : 'Eigene Karten'),
+      newFolder: false, newName: '',
       blob: null, preview: p ? photoUrl(id) : null, side: p ? p.side : 'front', removePhoto: false,
     };
     render();
@@ -284,8 +285,12 @@
         ? '<h2>Vorderseite</h2><textarea id="front" rows="2" placeholder="Begriff oder Frage, z. B. „Was ist markiert?“">' + esc(e.front) + '</textarea>' +
           '<h2>Rückseite</h2><textarea id="back" rows="6" placeholder="Antwort / Erklärung">' + esc(e.back) + '</textarea>' +
           '<p class="hint left">Zeile mit „- “ = Aufzählung, **fett** = fett.</p>' +
-          '<h2>Ordner</h2><input id="folder" list="folders" value="' + esc(e.folder) + '" placeholder="Eigene Karten" autocomplete="off">' +
-          '<datalist id="folders">' + folders.map(f => '<option value="' + esc(f) + '">').join('') + '</datalist>'
+          '<h2>Ordner</h2><section class="list choose">' +
+            folders.map((f, i) => '<button class="row pickrow' + (!e.newFolder && f === e.folder ? ' sel' : '') + '" data-folder="' + i + '">' +
+              '<span>' + esc(f) + '</span><span class="check">✓</span></button>').join('') +
+            '<button class="row pickrow new' + (e.newFolder ? ' sel' : '') + '" id="newfolder"><span>＋ Neuer Ordner</span><span class="check">✓</span></button>' +
+            (e.newFolder ? '<div class="row"><input id="newname" value="' + esc(e.newName) + '" placeholder="Name des neuen Ordners" autocomplete="off" enterkeyhint="done"></div>' : '') +
+          '</section>'
         : '<section class="list"><div class="row static"><div class="row-main"><div class="row-title">' + esc(e.front) + '</div>' +
           '<div class="row-sub">Eingebaute Karte – Text bleibt, du kannst ein Foto hinzufügen.</div></div></div></section>') +
       '<h2>Foto</h2>' +
@@ -307,7 +312,8 @@
       if (!e.own) return;
       e.front = document.getElementById('front').value;
       e.back = document.getElementById('back').value;
-      e.folder = document.getElementById('folder').value;
+      const nn = document.getElementById('newname');
+      if (nn) e.newName = nn.value;
     };
     document.getElementById('cancel').onclick = closeEditor;
     document.getElementById('save').onclick = () => { keep(); saveEditor(); };
@@ -325,6 +331,9 @@
       } catch (err) { alert(err.message); }
       render();
     };
+    app.querySelectorAll('[data-folder]').forEach(b => b.onclick = () => { keep(); e.folder = folders[+b.dataset.folder]; e.newFolder = false; render(); });
+    const nf = document.getElementById('newfolder');
+    if (nf) nf.onclick = () => { keep(); e.newFolder = true; render(); const i = document.getElementById('newname'); if (i) i.focus(); };
     app.querySelectorAll('[data-side]').forEach(b => b.onclick = () => { keep(); e.side = b.dataset.side; render(); });
     const rm = document.getElementById('rmphoto');
     if (rm) rm.onclick = () => { keep(); e.blob = null; e.preview = null; e.removePhoto = true; render(); };
@@ -353,6 +362,7 @@
     const front = (e.front || '').trim(), back = (e.back || '').trim();
     const hasPhoto = !!e.preview;
     if (e.own) {
+      if (e.newFolder && !(e.newName || '').trim()) return alert('Bitte einen Namen für den neuen Ordner eingeben.');
       if (!front && !(hasPhoto && e.side === 'front')) return alert('Bitte eine Vorderseite eingeben (oder ein Foto auf die Vorderseite legen).');
       if (!back && !(hasPhoto && e.side === 'back')) return alert('Bitte eine Rückseite eingeben (oder ein Foto auf die Rückseite legen).');
     }
@@ -360,7 +370,7 @@
     try {
       if (e.own) {
         const prev = own.find(o => o.id === id);
-        const rec = { id, front, back, folder: (e.folder || '').trim() || 'Eigene Karten', created: prev ? prev.created : Date.now() };
+        const rec = { id, front, back, folder: ((e.newFolder ? e.newName : e.folder) || '').trim() || 'Eigene Karten', created: prev ? prev.created : Date.now() };
         await DB.put('own', rec);
         own = own.filter(o => o.id !== id).concat(rec);
       }

@@ -1,5 +1,5 @@
 /* Service Worker der Hirn App: offline nutzbar, online immer die neueste Version („Netzwerk zuerst“). */
-const CACHE = 'hirn-v2';
+const CACHE = 'hirn-v3';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'karten.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png'];
 
