@@ -1,13 +1,9 @@
-/* Lernset Gehirn – Anatomie im Medianschnitt (Sagittalschnitt).
- * Begriffe aus der Schemazeichnung „Gehirn, Medianschnitt“ (Cortex bis Rückenmark).
- * Format wie in decks.js: def = Lage + Funktion, more = Vertiefung.
+/* Karten der Hirn-App – Anatomie des Gehirns im Medianschnitt.
+ * Pro Karte: term (Vorderseite), def (Lage + Funktion), optional more + moreLabel (zweite Karte).
+ * { chapter: '…' } beginnt einen neuen Ordner.
+ * Formatierung: Leerzeile = Absatz, "- " = Liste, **fett**.
  */
-window.DECKS = window.DECKS || [];
-window.DECKS.push({
-  id: 'gehirn-anatomie',
-  name: 'Gehirn',
-  color: 'sage',
-  description: 'Anatomie im Medianschnitt: Großhirn, Kommissuren, Zwischenhirn, Hirnstamm, Kleinhirn, Rückenmark – je Lage und Funktion.',
+window.KARTEN = {
   cards: [
     { chapter: '1 Großhirn' },
     {
@@ -111,4 +107,4 @@ window.DECKS.push({
       moreLabel: 'Aufbau',
     },
   ],
-});
+};

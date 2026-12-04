@@ -5,7 +5,7 @@
 const CACHE = 'karteikarten-v30';
 const CDN = 'cdnjs.cloudflare.com';
 const SHELL = [
-  './', 'index.html', 'style.css', 'app.js', 'decks.js', 'decks/schaltungstheorie.js', 'decks/computertechnik.js', 'decks/lineare-algebra.js', 'decks/analysis.js', 'decks/gehirn.js', 'zusammenfassungen.js', 'manifest.webmanifest',
+  './', 'index.html', 'style.css', 'app.js', 'decks.js', 'decks/schaltungstheorie.js', 'decks/computertechnik.js', 'decks/lineare-algebra.js', 'decks/analysis.js', 'zusammenfassungen.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png',
 ];
 
@@ -41,6 +41,8 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (url.origin !== location.origin) return;
+  // Die Hirn App (Unterordner hirn/) ist eine eigene App mit eigenem Service Worker
+  if (url.pathname.includes('/hirn/')) return;
 
   // Cache-Schlüssel ohne ?v=… (die App hängt einen Zeitstempel an, um immer frisch zu laden)
   const key = req.mode === 'navigate' ? new URL('./', location).href : url.origin + url.pathname;
