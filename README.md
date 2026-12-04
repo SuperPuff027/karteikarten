@@ -46,6 +46,7 @@ Lernstand und eigene Karten werden nur im eigenen Browser gespeichert (localStor
 - **Computertechnik** (TUM Elektrotechnik, 1. Semester) – Zahlendarstellung, arithmetische Schaltungen, Universalrechner, Befehlssätze, MMIX, Pipelining, Cache; in 8 Kapitel-Unterordnern, mit kurzen MMIX-Codebeispielen und 25 selbst gezeichneten Schaltbild-Karten (erzeugt mit `tools/ct_schaltbilder.py`)
 - **Lineare Algebra 1** (TUM Elektrotechnik, 1. Semester) – Vektoren, LGS, Gauß, Matrizen, Inverse, Unterräume, Rangsatz, lineare Abbildungen, Basiswechsel, Markov-Ketten, Eigenwerte, Determinanten; in Kapitel-Unterordnern, mit 4 selbst gezeichneten Skizzen (`tools/la_schaltbilder.py`)
 - **Analysis1** (TUM Elektrotechnik, 1. Semester) – Kapitel 1–2: Mengen, Induktion, Zahlbereiche, Ungleichungen, Supremum, Binomialformel, Trigonometrie, komplexe Zahlen, Folgen, Grenzwerte, Reihen; in Abschnitts-Unterordnern, mit Berechnungs-Karten und 4 Skizzen (`tools/an_schaltbilder.py`)
+- **Gehirn** – Anatomie im Medianschnitt: Cortex, Corpus callosum, Gyrus cinguli, Fornix, Commissura anterior, Thalamus, Adhaesio interthalamica, Hypothalamus, Hypophyse, Corpus mamillare, Glandula pinealis, Hirnstamm, Mittelhirn, Colliculi, Pons, Medulla oblongata, Kleinhirn, Rückenmark – je Lage und Funktion, in 5 Unterordnern
 
 ## Zusammenfassungen
 
