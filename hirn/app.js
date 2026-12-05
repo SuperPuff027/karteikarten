@@ -59,7 +59,7 @@
   let chapters = [], allCards = [];
   // Gelöschte eingebaute Ordner (nur ausgeblendet, lassen sich wiederherstellen)
   let hidden = store.get('hirn.hidden', []);
-  let folderEdit = false;   // Startseite: Ordner-Bearbeiten-Modus
+  let selected = null;      // Startseite: Set der ausgewählten Ordnernamen (null = kein Auswahlmodus)
 
   function rebuild() {
     chapters = builtin.filter(ch => !hidden.includes(ch.name)).map(ch => ({ name: ch.name, cards: ch.cards.slice() }));
@@ -157,13 +157,13 @@
   // ---------- Ansichten ----------
   const bar = p => '<div class="bar"><span style="width:' + Math.round(p * 100) + '%"></span></div>';
 
-  async function deleteFolder(ch) {
-    if (!ch) return;
-    const isBuiltin = builtin.some(b => b.name === ch.name);
-    const mine = ch.cards.filter(c => c.own);
-    let msg = 'Ordner „' + ch.name + '“ löschen?';
+  async function deleteFolders(list) {
+    if (!list.length) return;
+    const mine = list.flatMap(ch => ch.cards.filter(c => c.own));
+    const builtins = list.filter(ch => builtin.some(b => b.name === ch.name));
+    let msg = list.length === 1 ? 'Ordner „' + list[0].name + '“ löschen?' : list.length + ' Ordner löschen?\n' + list.map(ch => '– ' + ch.name).join('\n');
     if (mine.length) msg += '\n\n' + mine.length + ' eigene Karte' + (mine.length > 1 ? 'n' : '') + ' darin ' + (mine.length > 1 ? 'werden' : 'wird') + ' mit Fotos endgültig gelöscht.';
-    if (isBuiltin) msg += '\n\nDie eingebauten Karten lassen sich unter Einstellungen wiederherstellen.';
+    if (builtins.length) msg += '\n\nEingebaute Ordner lassen sich unter Einstellungen wiederherstellen.';
     if (!confirm(msg)) return;
     try {
       for (const c of mine) {
@@ -175,10 +175,27 @@
     own = own.filter(o => !ids.has(o.id));
     ids.forEach(id => { delete photos[id]; dropUrl(id); delete level[id]; });
     save();
-    if (isBuiltin && !hidden.includes(ch.name)) { hidden.push(ch.name); store.set('hirn.hidden', hidden); }
+    builtins.forEach(ch => { if (!hidden.includes(ch.name)) hidden.push(ch.name); });
+    store.set('hirn.hidden', hidden);
     rebuild();
-    if (!chapters.length) folderEdit = false;
+    selected = null;
     renderHome();
+  }
+
+  // Gedrückt halten (ca. 0,5 s) – der Klick danach wird verschluckt
+  let swallowClick = false;
+  document.addEventListener('click', e => { if (swallowClick) { swallowClick = false; e.stopPropagation(); e.preventDefault(); } }, true);
+  function onLongPress(el, fn) {
+    let t = null, sx = 0, sy = 0;
+    const cancel = () => { if (t) { clearTimeout(t); t = null; } };
+    el.addEventListener('pointerdown', e => {
+      swallowClick = false; sx = e.clientX; sy = e.clientY;
+      t = setTimeout(() => { t = null; swallowClick = true; fn(); }, 500);
+    });
+    el.addEventListener('pointermove', e => { if (Math.hypot(e.clientX - sx, e.clientY - sy) > 10) cancel(); });
+    el.addEventListener('pointerup', cancel);
+    el.addEventListener('pointercancel', cancel);
+    el.addEventListener('contextmenu', e => e.preventDefault());
   }
 
   function renderHome() {
@@ -200,13 +217,14 @@
       '<header><h1>Hirn App</h1><p class="lead">Anatomie des Gehirns im Medianschnitt – Lage und Funktion.</p></header>' +
       '<button class="primary" id="new">＋ Neue Karte</button>' +
       '<section class="list gap">' + row('all', 'Alle Karten', allCards) + '</section>' +
-      '<div class="h2row"><h2>Ordner</h2>' + (chapters.length ? '<button class="link" id="fedit">' + (folderEdit ? 'Fertig' : 'Bearbeiten') + '</button>' : '') + '</div>' +
-      '<section class="list">' + (chapters.length
-        ? chapters.map((ch, i) => folderEdit
-          ? '<div class="row"><div class="row-main"><div class="row-title">' + esc(ch.name) + '</div><div class="row-sub">' + ch.cards.length + ' Karten</div></div>' +
-            '<button class="del" data-delfolder="' + i + '">Löschen</button></div>'
-          : row(i, ch.name, ch.cards)).join('')
+      '<div class="h2row"><h2>Ordner</h2>' + (chapters.length ? '<button class="link" id="fsel">' + (selected ? 'Fertig' : 'Auswählen') + '</button>' : '') + '</div>' +
+      '<section class="list folders' + (selected ? ' selecting' : '') + '">' + (chapters.length
+        ? chapters.map((ch, i) => selected
+          ? '<button class="row folder' + (selected.has(ch.name) ? ' sel' : '') + '" data-folder="' + i + '"><span class="tick"></span>' +
+            '<div class="row-main"><div class="row-title">' + esc(ch.name) + '</div><div class="row-sub">' + ch.cards.length + ' Karten</div></div></button>'
+          : row(i, ch.name, ch.cards).replace('class="row"', 'class="row folder" data-folder="' + i + '"')).join('')
         : '<div class="row static"><div class="row-sub">Keine Ordner – lege mit „＋ Neue Karte“ einen an.</div></div>') + '</section>' +
+      (chapters.length && !selected ? '<p class="hint left">Ordner gedrückt halten, um ihn auszuwählen und zu löschen.</p>' : '') +
       (own.length ? '<h2>Meine Karten</h2><section class="list">' + ownRows + '</section>' : '') +
       '<h2>Einstellungen</h2>' +
       '<section class="list">' +
@@ -217,18 +235,37 @@
       '</section>' +
       '<p class="hint">Fotos zu einer Karte: beim Lernen oben rechts auf ✎ tippen.</p>' +
       installHint() +
-      '</main>';
+      '</main>' +
+      (selected
+        ? '<div class="actionbar"><button class="link" id="selcancel">Abbrechen</button>' +
+          '<span>' + selected.size + ' ausgewählt</span>' +
+          '<button class="del" id="seldelete"' + (selected.size ? '' : ' disabled') + '>Löschen</button></div>'
+        : '');
 
     app.querySelectorAll('[data-start]').forEach(b => b.onclick = () => {
       const k = b.dataset.start;
+      selected = null;
       if (k === 'all') start('Alle Karten', allCards);
       else start(chapters[k].name, chapters[k].cards);
     });
     app.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => openEditor(b.dataset.edit, 'home'));
-    document.getElementById('new').onclick = () => { folderEdit = false; openEditor(null, 'home'); };
-    const fe = document.getElementById('fedit');
-    if (fe) fe.onclick = () => { folderEdit = !folderEdit; renderHome(); };
-    app.querySelectorAll('[data-delfolder]').forEach(b => b.onclick = () => deleteFolder(chapters[+b.dataset.delfolder]));
+    document.getElementById('new').onclick = () => { selected = null; openEditor(null, 'home'); };
+    // Ordner auswählen: gedrückt halten startet die Auswahl, danach Antippen zum An-/Abwählen
+    app.querySelectorAll('[data-folder]').forEach(b => {
+      const name = chapters[+b.dataset.folder].name;
+      onLongPress(b, () => {
+        if (!selected) selected = new Set();
+        selected.add(name);
+        renderHome();
+      });
+      if (selected) b.onclick = () => { selected.has(name) ? selected.delete(name) : selected.add(name); renderHome(); };
+    });
+    const fs = document.getElementById('fsel');
+    if (fs) fs.onclick = () => { selected = selected ? null : new Set(); renderHome(); };
+    const sc = document.getElementById('selcancel');
+    if (sc) sc.onclick = () => { selected = null; renderHome(); };
+    const sd = document.getElementById('seldelete');
+    if (sd) sd.onclick = () => deleteFolders(chapters.filter(ch => selected.has(ch.name)));
     const rs = document.getElementById('restore');
     if (rs) rs.onclick = () => {
       if (!confirm('Eingebaute Ordner wiederherstellen: ' + hidden.join(', ') + '?')) return;

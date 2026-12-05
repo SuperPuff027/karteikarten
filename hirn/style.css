@@ -151,11 +151,26 @@ h2 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacin
 .pickrow.new { color: var(--accent); }
 .choose .row input { border: 0 !important; padding: 0 !important; background: none !important; outline: none !important; }
 
-/* Ordner löschen */
+/* Ordner auswählen und löschen */
 .h2row { display: flex; align-items: baseline; justify-content: space-between; margin: 26px 16px 8px; }
 .h2row h2 { margin: 0; }
 .h2row .link { font-size: 16px; padding: 0; }
-.del { background: var(--g0); color: #fff; font-size: 15px; font-weight: 600; padding: 8px 14px; border-radius: 10px; flex: none; }
+.folders .row { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.tick { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--muted); flex: none; position: relative; transition: background .15s, border-color .15s; }
+.folder.sel .tick { background: var(--g0); border-color: var(--g0); }
+.folder.sel .tick::after { content: "✓"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 14px; font-weight: 700; }
+.folder.sel { background: color-mix(in srgb, var(--g0) 8%, var(--surface)); }
+.selecting .row-sub { margin-bottom: 0; }
+.del { background: var(--g0); color: #fff; font-size: 15px; font-weight: 600; padding: 8px 16px; border-radius: 10px; flex: none; }
 .del:active { filter: brightness(.9); }
+.del:disabled { opacity: .4; }
+.actionbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px max(16px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  background: color-mix(in srgb, var(--surface) 90%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border-top: 1px solid var(--line); font-weight: 600;
+}
+.page:has(+ .actionbar) { padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
 small.block { display: block; color: var(--muted); font-size: 14px; }
 #restore { color: var(--accent); }
