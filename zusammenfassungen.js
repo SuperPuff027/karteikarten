@@ -874,9 +874,9 @@ window.SUMMARIES = [
       {
         "id": "zf-programmieren-aufgaben",
         "name": "Programmieraufgaben 04 und 05",
-        "description": "Abschnitt 04 (S. 69–111) und 05 (S. 112–156): was bei jeder Aufgabe zu tun ist und wozu, mit M/C-Markierung und Windows-Hinweisen. Ohne Lösungen.",
+        "description": "Abschnitt 04 (S. 69–111) und 05 (S. 112–156): was bei jeder Aufgabe zu tun ist und wozu, mit M/C-Markierung und Windows-Hinweisen. Ohne Lösungen. Neu: Bei jeder Aufgabe steht im Kasten „Ausgabe am Ende“, was im Terminal herauskommen soll.",
         "dir": "zusammenfassungen/programmieren/aufgaben/",
-        "pages": 13,
+        "pages": 19,
         "width": 1241,
         "height": 1754,
         "pdf": "zusammenfassungen/programmieren/aufgaben/Programmieraufgaben_04_05.pdf",
@@ -888,37 +888,37 @@ window.SUMMARIES = [
           ],
           [
             0,
-            3,
+            4,
             "04.06 Die Funktion printf"
           ],
           [
             0,
-            7,
+            10,
             "04.07 Escaping"
           ],
           [
             0,
-            8,
+            10,
             "04.08 Kommentare"
           ],
           [
             0,
-            9,
+            12,
             "05.04 Typspezifizierer"
           ],
           [
             0,
-            11,
+            15,
             "05.05 Bezeichner"
           ],
           [
             0,
-            11,
+            16,
             "05.06 Literale"
           ],
           [
             0,
-            13,
+            19,
             "Auffälligkeiten im Skript"
           ]
         ]
