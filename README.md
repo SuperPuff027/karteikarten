@@ -29,6 +29,19 @@ Die App lässt sich auf den Home-Bildschirm legen, startet dann im Vollbild und 
 
 Lernstand und eigene Karten werden nur im eigenen Browser gespeichert (localStorage) – jedes Gerät hat seinen eigenen Stand.
 
+## Bingo zu zweit
+
+**App öffnen:** https://superpuff027.github.io/karteikarten/bingo/
+
+Eigene kleine Web-App im Ordner [`bingo/`](bingo/): 4×4-Bingo für zwei Personen.
+
+- **Neues Spiel starten** → Link teilen oder den 8-stelligen Code schicken; der andere öffnet den Link (oder gibt den Code unter „Spiel beitreten“ ein)
+- Jeder füllt **8 der 16 Felder** (Schachbrettmuster, eigene Felder sind umrandet) – die Texte erscheinen sofort auch beim anderen
+- Haben beide auf **„Fertig – Auswahl festlegen“** getippt, sind die Texte fest und das Spiel beginnt
+- **Antippen kreuzt an** – nur auf dem eigenen Gerät, beim anderen ändert sich nichts; Reihen, Spalten und Diagonalen zählen als Bingo
+
+Die Texte werden über [ntfy.sh](https://ntfy.sh) übertragen (kostenlos, ohne Anmeldung; lesbar für jeden, der den Code kennt; der Server hält Nachrichten etwa 12 Stunden). Nach dem Spielstart liegt das Feld komplett im eigenen Browser.
+
 ## Tastatur
 
 | Taste | Aktion |

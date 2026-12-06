@@ -2,7 +2,7 @@
  * Strategie „Netzwerk zuerst“: Online kommen immer die neuesten Karten,
  * offline wird die zuletzt geladene Version aus dem Cache verwendet.
  */
-const CACHE = 'karteikarten-v36';
+const CACHE = 'karteikarten-v37';
 const CDN = 'cdnjs.cloudflare.com';
 const SHELL = [
   './', 'index.html', 'style.css', 'app.js', 'decks.js', 'decks/schaltungstheorie.js', 'decks/computertechnik.js', 'decks/lineare-algebra.js', 'decks/analysis.js', 'zusammenfassungen.js', 'manifest.webmanifest',
@@ -43,6 +43,8 @@ self.addEventListener('fetch', e => {
   if (url.origin !== location.origin) return;
   // Die Hirn App (Unterordner hirn/) ist eine eigene App mit eigenem Service Worker
   if (url.pathname.includes('/hirn/')) return;
+  // Ebenso die Bingo App (Unterordner bingo/)
+  if (url.pathname.includes('/bingo/')) return;
 
   // Cache-Schlüssel ohne ?v=… (die App hängt einen Zeitstempel an, um immer frisch zu laden)
   const key = req.mode === 'navigate' ? new URL('./', location).href : url.origin + url.pathname;
