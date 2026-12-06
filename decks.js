@@ -89,12 +89,20 @@ window.DECKS = [
         moreLabel: 'Ablauf',
       },
       {
-        term: 'Kernel Space / Kernel Mode',
-        def: '- **Kernel Space:** Adressraum des Betriebssystems\n- **Kernel Mode:** Code dort läuft mit privilegierten Rechten und darf auf alle System-Ressourcen zugreifen',
+        term: 'Kernel Space',
+        def: 'Adressraum des Betriebssystems.',
       },
       {
-        term: 'User Space / User Mode',
-        def: '- **User Space:** getrennte virtuelle Adressräume der Programme\n- **User Mode:** eingeschränkte Rechte – nur zugewiesener Speicher und Rechenzeit',
+        term: 'Kernel Mode',
+        def: 'Ausführungsmodus mit privilegierten Rechten: Code darf auf alle System-Ressourcen zugreifen.',
+      },
+      {
+        term: 'User Space',
+        def: 'Getrennte virtuelle Adressräume der Programme.',
+      },
+      {
+        term: 'User Mode',
+        def: 'Ausführungsmodus mit eingeschränkten Rechten: nur zugewiesener Speicher und Rechenzeit.',
       },
       {
         term: 'System Call',
@@ -150,8 +158,8 @@ window.DECKS = [
       },
       {
         term: 'Präprozessor-Anweisung',
-        def: 'Mit `#` beginnende Anweisung, die zur Compile-Zeit ausgeführt wird:\n- `#include`: Datei einfügen\n- `#define`: Textersetzung/Makro',
-        ex: "#include <stdio.h>\n#define N 10",
+        def: 'Mit `#` beginnende Anweisung, die zur Compile-Zeit ausgeführt wird (z. B. `#include`, `#define`).',
+        ex: '#include <stdio.h>\n#define N 10',
       },
       {
         term: '#define',
@@ -221,9 +229,14 @@ window.DECKS = [
         ex: "$ pwd\n/home/ab12cde/Code",
       },
       {
-        term: '. und ..',
-        def: '- `.` – das aktuelle Verzeichnis\n- `..` – das übergeordnete Verzeichnis',
-        ex: "cd ..     # eine Ebene hoch\n./p       # p hier ausführen",
+        term: 'Kürzel für das aktuelle Verzeichnis',
+        def: '`.`',
+        ex: './p       # p hier im aktuellen Verzeichnis ausführen',
+      },
+      {
+        term: 'Kürzel für das übergeordnete Verzeichnis',
+        def: '`..`',
+        ex: 'cd ..     # eine Ebene hoch',
       },
       {
         term: 'git clone',
@@ -359,11 +372,14 @@ window.DECKS = [
         moreLabel: 'Varianten',
       },
       {
-        term: 'argc / argv',
-        def: 'Parameter von main:\n- `argc`: Anzahl der Argumente\n- `argv`: nullterminiertes Array aus Zeigern auf die Argument-Zeichenketten',
-        ex: "int main(int argc, char *argv[]) {\n    printf(\"%s\\n\", argv[1]);\n}",
-        more: 'Aufruf `./p eins zwei drei`:\n- argv = `["./p", "eins", "zwei", "drei", NULL]`\n- argc = 4 (der Programmname zählt mit)\n\nDie Vorbelegung des Speichers erfolgt durch den Kernel.',
-        moreLabel: 'Beispiel',
+        term: 'argc',
+        def: 'Parameter von main: Anzahl der Kommandozeilen-Argumente, der Programmname zählt mit.',
+        ex: 'int main(int argc, char *argv[])\n// ./p eins zwei drei  →  argc = 4',
+      },
+      {
+        term: 'argv',
+        def: 'Parameter von main: nullterminiertes Array aus Zeigern auf die Argument-Zeichenketten.\n- `argv[0]`: Programmname\n- `argv[argc]`: `NULL`\n- die Vorbelegung des Speichers erledigt der Kernel',
+        ex: 'int main(int argc, char *argv[]) {\n    printf("%s\\n", argv[1]);\n}\n// ./p eins zwei drei\n// argv = ["./p", "eins", "zwei", "drei", NULL]',
       },
       {
         term: 'Loader',
@@ -390,9 +406,14 @@ window.DECKS = [
         ex: "$ ./p\n$ echo $?\n0",
       },
       {
-        term: '&& und || (Shell)',
-        def: '- `p1 && p2`: p2 nur, wenn p1 erfolgreich war (Rückgabe 0)\n- `p1 || p2`: p2 nur, wenn p1 fehlschlug\n\nGesamt-Rückgabewert = der des zuletzt ausgeführten Programms.',
-        ex: "clang -o p p.c && ./p\n./p || echo \"Fehler\"",
+        term: 'Shell: zweites Programm nur starten, wenn das erste erfolgreich war',
+        def: '`p1 && p2`\n- erfolgreich = Rückgabewert 0\n- Gesamt-Rückgabewert = der des zuletzt ausgeführten Programms',
+        ex: 'clang -o p p.c && ./p',
+      },
+      {
+        term: 'Shell: zweites Programm nur starten, wenn das erste fehlschlug',
+        def: '`p1 || p2`\n- Fehlschlag = Rückgabewert ≠ 0\n- Gesamt-Rückgabewert = der des zuletzt ausgeführten Programms',
+        ex: './p || echo "Fehler"',
       },
       {
         term: 'printf',
@@ -597,8 +618,12 @@ window.DECKS = [
         ex: '_BitInt(4) b = 6;\nb = b + 4;   // 1010 → -6\n// von Hand: (6 + 4) & 0xf',
       },
       {
-        term: '_Complex und _Imaginary',
-        def: '- `_Complex`: Realteil, direkt dahinter Imaginärteil → doppelte Größe\n- `<complex.h>`: `I`, `cabs` (Betrag), `carg` (Phase), `csin` …\n- seit C11 nur „conditional feature“, also optional\n- `_Imaginary` (rein imaginär) ist nur reserviert, meist nicht umgesetzt',
+        term: '_Complex im Speicher',
+        def: '- Realteil, direkt dahinter Imaginärteil → doppelte Größe des Grundtyps\n- `<complex.h>`: `I`, `cabs` (Betrag), `carg` (Phase), `csin` …\n- seit C11 nur „conditional feature“, also optional',
+      },
+      {
+        term: '_Imaginary',
+        def: 'Typ für rein imaginäre Zahlen: nur reserviert, von den meisten Compilern nicht umgesetzt.',
       },
       {
         term: 'Dezimale Gleitkommazahlen: warum?',
@@ -619,8 +644,12 @@ window.DECKS = [
         ex: 'int a = 123;\n// Quelltext: 31 32 33\n// Programm:  mov w8, #0x7b',
       },
       {
-        term: 'Präfix und Suffix',
-        def: '- **Präfix** (lat. *prae* = vor): vorne angeheftet, legt die **Basis** fest: `0` oktal, `0x` hex, `0b` binär\n- **Suffix**: hinten angehängt, legt die **Typklasse** fest: `u`, `l`, `ll`, `wb`; bei Gleitkomma `f`, `l`, `df`, `dd`, `dl`',
+        term: 'Präfix (bei Literalen)',
+        def: 'Vorne angeheftete Zeichen (lat. *prae* = vor), die die **Basis** festlegen, z. B. `0x` für hexadezimal.',
+      },
+      {
+        term: 'Suffix (bei Literalen)',
+        def: 'Hinten angehängte Zeichen, die die **Typklasse** festlegen, z. B. `u` für unsigned oder `f` für float.',
       },
       {
         term: 'Warum ein Suffix?',
@@ -628,8 +657,12 @@ window.DECKS = [
         ex: '0x12345678  * 0x12345678  / 0x12345678   // 0x1\n0x12345678L * 0x12345678L / 0x12345678L  // ok (Linux)',
       },
       {
-        term: 'Codepoint und Codeunit',
-        def: '- **Codepoint:** eindeutige Nummer eines Unicode-Zeichens, 0 bis `0x10FFFF` (z. B. `U+00E4` = ä)\n- **Codeunit:** kleinste Speichereinheit einer Codierung: 8 Bit (UTF-8), 16 Bit (UTF-16), 32 Bit (UTF-32)',
+        term: 'Codepoint',
+        def: 'Eindeutige Nummer eines Unicode-Zeichens, 0 bis `0x10FFFF`, z. B. `U+00E4` = ä.',
+      },
+      {
+        term: 'Codeunit',
+        def: 'Kleinste Speichereinheit einer Codierung: 8 Bit (UTF-8), 16 Bit (UTF-16), 32 Bit (UTF-32).',
       },
       {
         term: 'UTF-8',
@@ -643,16 +676,52 @@ window.DECKS = [
         moreLabel: 'Berechnung',
       },
       {
-        term: 'Byte-Reihenfolge bei Text, BOM',
-        def: '- Mehrbyte-Codeunits werden in der Endianness der CPU gespeichert (x86-64: Little Endian)\n- ä in UTF-16LE: `E4 00`, in UTF-16BE: `00 E4`\n- Surrogate-Paar: $W_1$ bleibt vor $W_2$, nur die Bytes **innerhalb** jedes Wortes tauschen\n- **BOM** am Dateianfang: UTF-16LE `FF FE`, UTF-16BE `FE FF`, UTF-32LE `FF FE 00 00`, UTF-32BE `00 00 FE FF`',
+        term: 'Byte-Reihenfolge bei Text',
+        def: '- Mehrbyte-Codeunits werden in der Endianness der CPU gespeichert (x86-64: Little Endian)\n- ä in UTF-16LE: `E4 00`, in UTF-16BE: `00 E4`\n- Surrogate-Paar: $W_1$ bleibt vor $W_2$, nur die Bytes **innerhalb** jedes Wortes tauschen',
+      },
+      {
+        term: 'Byte Order Mark (BOM): wozu?',
+        def: 'Kennung am Dateianfang, an der man Codierung und Byte-Reihenfolge eines Textes erkennt.',
+      },
+      {
+        term: 'BOM für UTF-16 Little Endian',
+        def: '`FF FE`',
+      },
+      {
+        term: 'BOM für UTF-16 Big Endian',
+        def: '`FE FF`',
+      },
+      {
+        term: 'BOM für UTF-32 Little Endian',
+        def: '`FF FE 00 00`',
+      },
+      {
+        term: 'BOM für UTF-32 Big Endian',
+        def: '`00 00 FE FF`',
       },
       {
         term: 'Zeichenliteral ohne Präfix',
         def: '- Typ `int` („integer character constant“), 4 Byte\n- `\'abcd\'` ist erlaubt: 4 Zeichen in einem `int`, aber **kein** String\n- `\'ä\'`, `\'α\'`: Fehler „character too large“ (braucht mehr als 1 Byte)',
       },
       {
-        term: 'Zeichenliterale mit Präfix',
-        def: '- `u8\'a\'`: `char8_t` (C23), 1 Byte → nur ASCII\n- `u\'ä\'`: `char16_t`, 2 Byte, UTF-16 → kein Smiley (bräuchte 2 Wörter)\n- `U\'😀\'`: `char32_t`, 4 Byte, UTF-32 → alles\n- `L\'ä\'`: `wchar_t`, Linux/macOS 4, Windows 2 Byte\n- Header: `<uchar.h>` bzw. `<wchar.h>`',
+        term: 'Präfix für ein UTF-8-Zeichen- oder String-Literal',
+        def: '`u8`, z. B. `u8\'a\'`\n- Typ `char8_t` (C23), 1 Byte → als Zeichen nur ASCII',
+        ex: 'u8\'a\'\nu8"Hallo"',
+      },
+      {
+        term: 'Präfix für ein UTF-16-Zeichen- oder String-Literal',
+        def: '`u`, z. B. `u\'ä\'`\n- Typ `char16_t`, 2 Byte (Header `<uchar.h>`)\n- kein Smiley als Zeichen: bräuchte 2 Wörter',
+        ex: 'u\'ä\'\nu"ä"   // 4 Byte',
+      },
+      {
+        term: 'Präfix für ein UTF-32-Zeichen- oder String-Literal',
+        def: '`U`, z. B. `U\'😀\'`\n- Typ `char32_t`, 4 Byte (Header `<uchar.h>`)\n- jedes Zeichen passt',
+        ex: 'U\'😀\'\nU"ä"   // 8 Byte',
+      },
+      {
+        term: 'Präfix für ein wchar_t-Zeichen- oder String-Literal',
+        def: '`L`, z. B. `L\'ä\'`\n- Typ `wchar_t` (Header `<wchar.h>`)\n- Linux/macOS 4 Byte, Windows 2 Byte',
+        ex: 'L\'ä\'',
       },
       {
         term: 'Größe eines String-Literals',
@@ -671,20 +740,30 @@ window.DECKS = [
         ex: '// Aufruf: ./p eins zwei  →  argc = 3\nint main(int argc, char *argv[])\n{\n    printf("%s\\n", argv[1]);   // eins\n}',
       },
       {
-        term: 'Anweisung und Block',
-        def: '- **Anweisung:** endet immer mit einem Semikolon `;`\n- **Block:** `{ … }` fasst mehrere Anweisungen zu einer zusammen (z. B. Funktionsrumpf, Schleifenrumpf)',
-        ex: 'int a = 3;      // Anweisung\n{               // Block\n    a = a + 1;\n    a = a * 2;\n}',
+        term: 'Zeichen, das jede Anweisung beendet',
+        def: '`;` (Semikolon)',
+        ex: 'int a = 3;\na = a + 1;',
       },
       {
-        term: 'Kommentare in C',
-        def: '- `//` Zeilenkommentar: gilt bis zum Zeilenende\n- `/* … */` Blockkommentar: über mehrere Zeilen, **nicht schachtelbar** – das erste `*/` beendet ihn\n- der Compiler ersetzt jeden Kommentar durch ein Leerzeichen',
-        ex: '// Zeilenkommentar\n/* Blockkommentar:\n   über mehrere Zeilen */\nint/* x */a;    // wird zu: int a;',
+        term: 'Mehrere Anweisungen zu einer zusammenfassen',
+        def: 'Block mit geschweiften Klammern `{ … }`\n- z. B. Funktionsrumpf, Schleifenrumpf',
+        ex: '{\n    a = a + 1;\n    a = a * 2;\n}',
+      },
+      {
+        term: 'Zeilenkommentar in C',
+        def: '`//` – gilt bis zum Zeilenende',
+        ex: '// Zeilenkommentar\nint a;   // auch hinter Code',
+      },
+      {
+        term: 'Blockkommentar in C',
+        def: '`/* … */`\n- über mehrere Zeilen\n- **nicht schachtelbar**: das erste `*/` beendet ihn\n- der Compiler ersetzt jeden Kommentar durch ein Leerzeichen',
+        ex: '/* Blockkommentar:\n   über mehrere Zeilen */\nint/* x */a;    // wird zu: int a;',
       },
       { chapter: 'Variablen und Datentypen', group: 'Syntax' },
       {
-        term: 'Deklaration, Definition, Initialisierung',
-        def: '- **Deklaration + Definition:** Typ festlegen und Speicher reservieren\n- **Initialisierung:** Startwert direkt bei der Definition\n- **Zuweisung:** Wert später mit `=` ändern\n- nicht initialisierte lokale Variablen haben einen **unbestimmten** Wert → vor dem Lesen immer initialisieren',
-        ex: 'int i;          // Deklaration + Definition\nint n = 10;     // ... + Initialisierung\nint a, b = 2;   // nur b wird initialisiert\ni = 0;          // Zuweisung',
+        term: 'Wert einer nicht initialisierten lokalen Variable',
+        def: 'unbestimmt → vor dem ersten Lesen immer initialisieren',
+        ex: 'int i;          // Wert unbestimmt\nint n = 10;     // initialisiert\nint a, b = 2;   // nur b wird initialisiert',
       },
       {
         term: 'Initialisierung vs. Zuweisung',
@@ -702,14 +781,79 @@ window.DECKS = [
         ex: 'const double PI = 3.14159;\nPI = 3;   // Fehler',
       },
       {
-        term: 'Wichtige Datentypen',
-        def: 'Typische Größen auf dem PC:\n- `char` 1 Byte: Zeichen bzw. kleine Ganzzahl\n- `short` 2 Byte, `int` 4 Byte (auf dem 8-Bit-Mikrocontroller nur 2!)\n- `long` 4 oder 8 Byte (Linux 64 Bit: 8, Windows: 4), `long long` 8 Byte\n- `float` 4 Byte (ca. 7 Stellen), `double` 8 Byte (ca. 15–16 Stellen, Standard)\n- `void`: „nichts“ – kein Rückgabewert, keine Parameter',
-        ex: 'char c = \'A\';\nint n = 42;\nlong long big = 9000000000LL;\ndouble x = 3.14;',
+        term: 'Datentyp für ein Zeichen (1 Byte)',
+        def: '`char`\n- auch kleine Ganzzahl: Wert = Zeichencode\n- ob mit Vorzeichen, ist plattformabhängig (x86: ja)',
+        ex: 'char c = \'A\';   // 65',
       },
       {
-        term: 'unsigned, feste Breiten und bool',
-        def: '- `unsigned`: nur nicht-negative Werte, z. B. `unsigned char` 0 bis 255, `unsigned int` 0 bis 4294967295\n- `signed`: ausdrücklich mit Vorzeichen; ob `char` ein Vorzeichen hat, ist plattformabhängig (x86: ja, `0xff` = −1)\n- feste Breiten aus `<stdint.h>`: `int8_t`, `uint8_t`, `int16_t`, `int32_t`, `uint64_t` …\n- `bool` mit `true`/`false` (seit C23 eingebaut, vorher `<stdbool.h>`)\n- allgemein gilt: 0 = falsch, alles andere = wahr',
-        ex: '#include <stdint.h>\nuint8_t reg = 0xff;     // genau 8 Bit, 0 ... 255\nunsigned int u = 0;\nu = u - 1;              // 4294967295 (Überlauf)',
+        term: 'Kurze Ganzzahl (meist 2 Byte)',
+        def: '`short`\n- mindestens 16 Bit',
+        ex: 'short s = -300;',
+      },
+      {
+        term: 'Ganzzahl – Standardtyp (meist 4 Byte)',
+        def: '`int`\n- mindestens 16 Bit, auf dem PC 32 Bit\n- auf dem 8-Bit-Mikrocontroller nur 2 Byte',
+        ex: 'int n = 42;',
+      },
+      {
+        term: 'Lange Ganzzahl (Linux 8 Byte, Windows 4 Byte)',
+        def: '`long`\n- mindestens 32 Bit\n- Literal-Suffix `L`, Ausgabe mit `%ld`',
+        ex: 'long a = 100000L;',
+      },
+      {
+        term: 'Sehr lange Ganzzahl (8 Byte)',
+        def: '`long long`\n- mindestens 64 Bit\n- Literal-Suffix `LL`, Ausgabe mit `%lld`',
+        ex: 'long long big = 9000000000LL;',
+      },
+      {
+        term: 'Gleitkommazahl einfacher Genauigkeit (4 Byte)',
+        def: '`float`\n- ca. 7 Dezimalstellen\n- Literal mit Suffix `f`',
+        ex: 'float a = 2.5f;',
+      },
+      {
+        term: 'Gleitkommazahl doppelter Genauigkeit (8 Byte) – Standardtyp',
+        def: '`double`\n- ca. 15–16 Dezimalstellen\n- Literale wie `3.14` sind automatisch `double`',
+        ex: 'double x = 3.14;',
+      },
+      {
+        term: 'Gleitkommazahl mit erweiterter Genauigkeit',
+        def: '`long double`\n- plattformabhängig (x86: 80 Bit in 128 Bit Speicher)\n- Literal-Suffix `L`, Ausgabe mit `%Lf`',
+        ex: 'long double y = 1.1L;',
+      },
+      {
+        term: 'Typ für „nichts“',
+        def: '`void`\n- kein Rückgabewert: `void f(…)`\n- keine Parameter: `int main(void)`',
+        ex: 'void hallo(void) {\n    printf("Hallo\\n");\n}',
+      },
+      {
+        term: 'Ganzzahl ohne Vorzeichen',
+        def: '`unsigned`, z. B. `unsigned int`, `unsigned char`\n- nur Werte ≥ 0\n- `unsigned char`: 0 bis 255, `unsigned int` (32 Bit): 0 bis 4294967295',
+        ex: 'unsigned int u = 0;\nu = u - 1;   // 4294967295 (Überlauf)',
+      },
+      {
+        term: 'Ganzzahl ausdrücklich mit Vorzeichen',
+        def: '`signed`, z. B. `signed char`\n- wichtig bei `char`, dessen Vorzeichen plattformabhängig ist',
+        ex: 'signed char s = 0xff;   // -1',
+      },
+      {
+        term: 'Ganzzahl mit genau 8 Bit, ohne Vorzeichen',
+        def: '`uint8_t` aus `<stdint.h>`\n- Wertebereich 0 bis 255\n- `_t` = type',
+        ex: 'uint8_t reg = 0xff;',
+      },
+      {
+        term: 'Ganzzahl mit genau 32 Bit, mit Vorzeichen',
+        def: '`int32_t` aus `<stdint.h>`\n- ebenso `int8_t`, `int16_t`, `int64_t`\n- mit `u` davor ohne Vorzeichen: `uint32_t` …',
+        ex: 'int32_t a = -5;\nuint64_t b = UINT64_C(1) << 40;',
+      },
+      {
+        term: 'Wahrheitswert (wahr/falsch)',
+        def: '`bool` mit `true` und `false`\n- seit C23 eingebaut, vorher `<stdbool.h>` (C99: `_Bool`)',
+        ex: 'bool fertig = false;',
+      },
+      {
+        term: 'Wann gilt eine Zahl als wahr?',
+        def: 'Wenn sie ungleich 0 ist: 0 = falsch, alles andere = wahr.',
+        ex: 'if (5)   // wahr\nif (0)   // falsch',
       },
       {
         term: 'Wertebereich bei n Bit',
@@ -722,24 +866,29 @@ window.DECKS = [
         ex: 'printf("%zu\\n", sizeof(long) * 8);\n// Linux: 64, Windows: 32',
       },
       {
-        term: 'Gleitkommatypen',
-        def: '- `float`: 32 Bit, ca. 7 Dezimalstellen\n- `double`: 64 Bit, ca. 15–16 Stellen, **Standard**\n- `long double`: plattformabhängig (x86: 80 Bit in 128 Bit Speicher)\n- Zahlen wie 1.1 sind binär ein unendlicher Bruch → nur genähert\n- **nie mit `==` vergleichen**',
-        ex: 'double a = 1.1;\nif (a * a == 1.21) …   // falsch!\n// a * a = 1.21000000000000018652',
+        term: 'Gleitkommazahlen auf Gleichheit prüfen',
+        def: 'Nie mit `==`: Zahlen wie 1.1 sind binär ein unendlicher Bruch und nur genähert.\n- stattdessen Abstand mit kleiner Toleranz prüfen',
+        ex: 'double a = 1.1;\nif (a * a == 1.21) …   // falsch!\n// a * a = 1.21000000000000018652\nif (fabs(a * a - 1.21) < 1e-9) …   // ok',
       },
       {
-        term: '_Decimal32 / _Decimal64 / _Decimal128',
-        def: '- dezimale Gleitkommazahlen (C23): speichern Dezimalstellen exakt\n- Literale mit Suffix `DF`, `DD`, `DL`\n- Wozu: Rechnungen, bei denen 1.1 genau 1.1 sein muss (z. B. Geld)\n- bisher nur gcc unter x64-Linux, nicht clang, meist nicht Windows',
+        term: 'Dezimale Gleitkommazahl (exakt, C23)',
+        def: '`_Decimal32`, `_Decimal64`, `_Decimal128`\n- speichern Dezimalstellen exakt\n- Wozu: Rechnungen, bei denen 1.1 genau 1.1 sein muss (z. B. Geld)\n- bisher nur gcc unter x64-Linux, nicht clang, meist nicht Windows',
         ex: '_Decimal64 a = 1.1DD;\n_Decimal64 b = a * a;\nif (b == 1.21DD)   // wahr\n    printf("Passt\\n");',
       },
       {
-        term: '_BitInt(N)',
-        def: '- Ganzzahl mit **genau N Bit** (C23), mit `unsigned` davor ohne Vorzeichen\n- Wozu: Überlauf wie bei N Bit (Register mit 10/12 Bit, Kryptographie)\n- gespeichert im nächstgrößeren Standardtyp → `sizeof` in ganzen Bytes\n- `printf` hat keinen Spezifizierer und es gibt keine Integer Promotion → **immer casten**',
+        term: 'Ganzzahl mit genau N Bit (C23)',
+        def: '`_BitInt(N)`, mit `unsigned` davor ohne Vorzeichen\n- Wozu: Überlauf wie bei N Bit (Register mit 10/12 Bit, Kryptographie)\n- gespeichert im nächstgrößeren Standardtyp → `sizeof` in ganzen Bytes\n- `printf` hat keinen Spezifizierer und es gibt keine Integer Promotion → **immer casten**',
         ex: '_BitInt(4) b = 6;\nb = b + 4;     // 1010 → -6\n\nunsigned _BitInt(12) u = 0x801;\nu = u + u;     // 0x002\n\nprintf("%d\\n", (int) b);\nprintf("%#x\\n", (unsigned int) u);\n// -6\n// 0x2',
       },
       {
-        term: '_Complex',
-        def: '- komplexe Gleitkommazahl: `float _Complex`, `double _Complex`, `long double _Complex`\n- im Speicher Realteil + Imaginärteil → doppelte Größe\n- `<complex.h>`: `I` (imaginäre Einheit), `cabs`, `carg`, `csin` …',
+        term: 'Komplexe Gleitkommazahl',
+        def: '`double _Complex` (auch `float _Complex`, `long double _Complex`)\n- im Speicher Realteil + Imaginärteil → doppelte Größe\n- `<complex.h>`: `I` (imaginäre Einheit), `cabs`, `carg`, `csin` …',
         ex: '#include <complex.h>\n// z = 1 + 2i\ndouble _Complex z = 1.0 + 2.0 * I;\nprintf("%zu\\n", sizeof z);   // 16',
+      },
+      {
+        term: 'Typ für Größen in Byte (Ergebnis von sizeof)',
+        def: '`size_t`\n- vorzeichenlos\n- Ausgabe mit `%zu`',
+        ex: 'size_t n = sizeof(double);   // 8',
       },
       {
         term: 'sizeof-Operator',
@@ -757,9 +906,74 @@ window.DECKS = [
       },
       { chapter: 'Literale und Zeichen', group: 'Syntax' },
       {
-        term: 'Literale: Schreibweisen',
-        def: '- `123`, `-5`: dezimal (`int`)\n- `0x7b`: hexadezimal, `0173`: oktal (führende 0!), `0b1010`: binär (C23)\n- Suffixe: `123u` unsigned, `123L` long, `123LL` long long\n- `3.14`, `1e-3`: `double`; `2.5f`: `float`\n- `\'A\'`: Zeichen, Wert = ASCII-Code 65 (Typ `int`)\n- `"Hallo"`: Zeichenkette, endet automatisch mit `\'\\0\'`',
-        ex: 'int a = 0x7b;    // 123\nint b = 0173;    // 123 (oktal!)\nint c = \'A\';     // 65',
+        term: 'Präfix für ein hexadezimales Literal',
+        def: '`0x`',
+        ex: 'int a = 0x7b;   // 123',
+      },
+      {
+        term: 'Präfix für ein oktales Literal',
+        def: '`0` (führende Null)\n- Falle: `010` ist 8, nicht 10',
+        ex: 'int b = 0173;   // 123\nint c = 010;    // 8',
+      },
+      {
+        term: 'Präfix für ein binäres Literal (C23)',
+        def: '`0b`',
+        ex: 'int d = 0b01111011;   // 123',
+      },
+      {
+        term: 'Suffix für ein vorzeichenloses Ganzzahl-Literal',
+        def: '`u` bzw. `U`',
+        ex: 'unsigned int a = 4000000000u;',
+      },
+      {
+        term: 'Suffix für ein long-Literal',
+        def: '`l` bzw. `L`',
+        ex: 'long a = 100000L;',
+      },
+      {
+        term: 'Suffix für ein long-long-Literal',
+        def: '`ll` bzw. `LL`\n- kombinierbar mit `u`: `ull`',
+        ex: 'long long c = 0x75b2d0a5LL;\nunsigned long long d = 1ull << 40;',
+      },
+      {
+        term: 'Suffix für ein _BitInt-Literal',
+        def: '`wb` (ohne Vorzeichen: `uwb`)\n- Typ `_BitInt(N)` mit dem kleinsten passenden N',
+        ex: '_BitInt(12) a = 100wb;',
+      },
+      {
+        term: 'Suffix für ein float-Literal',
+        def: '`f` bzw. `F`',
+        ex: 'float a = 2.5f;',
+      },
+      {
+        term: 'Suffix für ein long-double-Literal',
+        def: '`l` bzw. `L` an einer Gleitkommazahl',
+        ex: 'long double y = 1.1L;',
+      },
+      {
+        term: 'Suffix für ein _Decimal32-Literal',
+        def: '`df` bzw. `DF`',
+        ex: '_Decimal32 a = 1.1DF;',
+      },
+      {
+        term: 'Suffix für ein _Decimal64-Literal',
+        def: '`dd` bzw. `DD`',
+        ex: '_Decimal64 a = 1.1DD;',
+      },
+      {
+        term: 'Suffix für ein _Decimal128-Literal',
+        def: '`dl` bzw. `DL`',
+        ex: '_Decimal128 a = 1.1DL;',
+      },
+      {
+        term: 'Literal für ein einzelnes Zeichen',
+        def: '`\'A\'` in einfachen Anführungszeichen\n- Typ `int`, Wert = Zeichencode (`\'A\'` = 65)\n- `\'ä\'` geht nicht: zu groß für ein Byte',
+        ex: 'int c = \'A\';   // 65',
+      },
+      {
+        term: 'Literal für eine Zeichenkette',
+        def: '`"Hallo"` in doppelten Anführungszeichen\n- endet automatisch mit `\'\\0\'`',
+        ex: 'sizeof "Hallo"   // 6\nsizeof "ä"       // 3 (C3 A4 00)',
       },
       {
         term: 'Typ eines Ganzzahl-Literals',
@@ -767,19 +981,24 @@ window.DECKS = [
         ex: '// int-Rechnung: Überlauf → 0x1\nint a = 0x12345678 * 0x12345678\n        / 0x12345678;\n\n// mit Suffix LL: richtig\nlong long c = 0x75b2d0a5LL\n            + 0xfc892401LL;\n// c = 0x1723bf4a6',
       },
       {
-        term: 'Zifferntrenner und Präfix-Fallen',
-        def: '- `\'` als Zifferntrenner seit C23: `123\'456` = 123456\n- `0b…` für binär seit C23\n- **führende 0 = oktal:** `010` ist 8!\n- ohne `-std=c23` hält ein älterer Compiler `\'` für den Beginn eines Zeichenliterals',
-        ex: 'int a = 1\'000\'000;   // C23\nint b = 0b01111011;  // 123\nint c = 010;         // 8',
+        term: 'Zifferntrenner (C23)',
+        def: '`\'` zwischen den Ziffern, z. B. `1\'000\'000`\n- ohne `-std=c23` hält ein älterer Compiler `\'` für den Beginn eines Zeichenliterals',
+        ex: 'int a = 1\'000\'000;   // 1000000',
       },
       {
-        term: 'Gleitkomma-Literale: e und p',
-        def: '- Ein Punkt **oder** ein Exponent macht ein Literal zur Gleitkommazahl\n- `e`: Exponent zur Basis **10** (`1.6e-19`)\n- hexadezimal mit `0x…p…`: Exponent zur Basis **2**, nicht 16!\n- Standardtyp `double`, Suffix `f` → `float`, `L` → `long double`',
-        ex: 'double e = 1.602176634e-19;\nfloat  a = 0xABC.Dp0;    // 2748.8125\nfloat  b = 0xABC.Dp4;    // a · 2^4\ndouble pi = 0x1.921fb54442d18p1;',
+        term: 'Woran erkennt der Compiler ein Gleitkomma-Literal?',
+        def: 'An einem Punkt **oder** einem Exponenten.\n- Standardtyp `double`',
+        ex: 'double a = 3.;     // Punkt\ndouble b = 1e3;    // Exponent',
       },
       {
-        term: 'Zeichen- und String-Literale mit Präfix',
-        def: '- `\'A\'`: ein Zeichen, Typ `int`; `\'ä\'` geht nicht (zu groß)\n- `"ä"`: geht, 3 Byte (2 für ä in UTF-8 + `\'\\0\'`)\n- Präfixe: `u8` UTF-8 (`char8_t`), `u` UTF-16 (`char16_t`), `U` UTF-32 (`char32_t`), `L` `wchar_t` (Windows 16, Linux 32 Bit)',
-        ex: 'sizeof "a"    // 2\nsizeof "ä"    // 3\nsizeof u"ä"   // 4\nsizeof U"ä"   // 8',
+        term: 'Exponent zur Basis 10 in einem Gleitkomma-Literal',
+        def: '`e` bzw. `E`',
+        ex: 'double e = 1.602176634e-19;',
+      },
+      {
+        term: 'Exponent in einem hexadezimalen Gleitkomma-Literal',
+        def: '`p` bzw. `P` – zur Basis **2**, nicht 16',
+        ex: 'float a = 0xABC.Dp0;    // 2748.8125\nfloat b = 0xABC.Dp4;    // a · 2^4\ndouble pi = 0x1.921fb54442d18p1;',
       },
       {
         term: 'UTF-8-Codierung',
@@ -788,14 +1007,124 @@ window.DECKS = [
       },
       { chapter: 'printf, scanf, Escapes', group: 'Syntax' },
       {
-        term: 'printf: Formatspezifizierer',
-        def: 'Aufbau: `%[Flags][Breite][.Genauigkeit][Länge]Spezifizierer`\n- `%d`/`%i` int, `%u` unsigned, `%x` hex, `%o` oktal, `%b` binär (C23)\n- `%f` double, `%e` Exponentialform, `%g` das Kürzere aus f und e\n- `%c` Zeichen, `%s` Zeichenkette, `%p` Adresse, `%zu` size_t, `%%` das Zeichen %\n- Längen: `hh` char, `h` short, `l` long, `ll` long long, `z` size_t, `L` long double',
-        ex: 'printf("%d + %d = %d\\n", 2, 3, 2 + 3);  // 2 + 3 = 5\nprintf("%x\\n", 123);                    // 7b\nprintf("%c%s\\n", 65, "bc");             // Abc\nprintf("%ld\\n", 100000L);               // 100000',
+        term: 'printf: Ganzzahl (int) dezimal ausgeben',
+        def: '`%d` (gleichwertig: `%i`)',
+        ex: 'printf("%d\\n", -42);   // -42',
       },
       {
-        term: 'printf: Breite, Flags, Genauigkeit',
-        def: '- **Breite** `%5d`: mindestens 5 Zeichen, rechtsbündig\n- **Flags:** `-` linksbündig, `0` mit Nullen auffüllen, `+` Vorzeichen immer, `#` `0x` voranstellen\n- **Genauigkeit** `.n`: bei `%f` Nachkommastellen, bei `%d` Mindestanzahl Ziffern, bei `%s` maximale Zeichenzahl',
-        ex: 'printf("[%5d]", 12);        // [   12]\nprintf("[%-5d]", 12);       // [12   ]\nprintf("[%05d]", 12);       // [00012]\nprintf("[%+d]", 12);        // [+12]\nprintf("[%#x]", 128);       // [0x80]\nprintf("[%8.2f]", 1.41421); // [    1.41]\nprintf("[%.2s]", "Hallo");  // [Ha]',
+        term: 'printf: vorzeichenlose Ganzzahl dezimal ausgeben',
+        def: '`%u`',
+        ex: 'printf("%u\\n", 4000000000u);   // 4000000000',
+      },
+      {
+        term: 'printf: Ganzzahl hexadezimal (Kleinbuchstaben)',
+        def: '`%x`',
+        ex: 'printf("%x\\n", 123);   // 7b',
+      },
+      {
+        term: 'printf: Ganzzahl hexadezimal (Großbuchstaben)',
+        def: '`%X`',
+        ex: 'printf("%X\\n", 123);   // 7B',
+      },
+      {
+        term: 'printf: Ganzzahl oktal',
+        def: '`%o`',
+        ex: 'printf("%o\\n", 123);   // 173',
+      },
+      {
+        term: 'printf: Ganzzahl binär (C23)',
+        def: '`%b`',
+        ex: 'printf("%b\\n", 5);   // 101',
+      },
+      {
+        term: 'printf: Gleitkommazahl mit Nachkommastellen',
+        def: '`%f`\n- Standard: 6 Nachkommastellen\n- für `double`; `float` wird bei der Übergabe zu `double`',
+        ex: 'printf("%f\\n", 3.5);   // 3.500000',
+      },
+      {
+        term: 'printf: Gleitkommazahl in Exponentialform',
+        def: '`%e`',
+        ex: 'printf("%e\\n", 1234.5);   // 1.234500e+03\nprintf("%.9e\\n", 1.602176634e-19);',
+      },
+      {
+        term: 'printf: das Kürzere aus %f und %e',
+        def: '`%g`',
+        ex: 'printf("%g\\n", 0.5);     // 0.5\nprintf("%g\\n", 1e-10);   // 1e-10',
+      },
+      {
+        term: 'printf: einzelnes Zeichen',
+        def: '`%c`',
+        ex: 'printf("%c\\n", 65);    // A\nprintf("%c\\n", \'b\');   // b',
+      },
+      {
+        term: 'printf: Zeichenkette',
+        def: '`%s`\n- Argument: Adresse des ersten Zeichens\n- liest bis zur terminierenden `\'\\0\'`',
+        ex: 'printf("%s\\n", "Hallo");',
+      },
+      {
+        term: 'printf: Adresse (Zeiger)',
+        def: '`%p`\n- Argument nach `void *` casten',
+        ex: 'int x;\nprintf("%p\\n", (void *) &x);',
+      },
+      {
+        term: 'printf: Wert vom Typ size_t (z. B. sizeof)',
+        def: '`%zu` (`z` = Längenangabe für size_t)',
+        ex: 'printf("%zu\\n", sizeof(double));   // 8',
+      },
+      {
+        term: 'printf: das Zeichen % selbst ausgeben',
+        def: '`%%`',
+        ex: 'printf("100 %%\\n");   // 100 %',
+      },
+      {
+        term: 'scanf: Formatspezifizierer für double',
+        def: '`%lf` (bei printf genügt `%f`)',
+        ex: 'double x;\nscanf("%lf", &x);',
+      },
+      {
+        term: 'printf-Längenangabe für char',
+        def: '`hh`, z. B. `%hhx`, `%hhd`',
+        ex: 'char b = 0xff;\nprintf("%hhx\\n", b);   // ff',
+      },
+      {
+        term: 'printf-Längenangabe für short',
+        def: '`h`, z. B. `%hd`, `%hx`',
+        ex: 'short s = -300;\nprintf("%hd\\n", s);   // -300',
+      },
+      {
+        term: 'printf-Längenangabe für long',
+        def: '`l`, z. B. `%ld`, `%lx`',
+        ex: 'printf("%ld\\n", 100000L);',
+      },
+      {
+        term: 'printf-Längenangabe für long long',
+        def: '`ll`, z. B. `%lld`, `%#llx`',
+        ex: 'printf("%lld\\n", 5LL);',
+      },
+      {
+        term: 'printf-Längenangabe für long double',
+        def: '`L`, z. B. `%Lf`',
+        ex: 'printf("%Lf\\n", 1.1L);',
+      },
+      {
+        term: 'printf: Gleitkommazahl mit 2 Nachkommastellen',
+        def: '`%.2f`',
+        ex: 'printf("%.2f\\n", 1.41421);   // 1.41',
+      },
+      {
+        term: 'printf: höchstens 2 Zeichen eines Strings ausgeben',
+        def: '`%.2s`',
+        ex: 'printf("[%.2s]\\n", "Hallo");   // [Ha]',
+      },
+      {
+        term: 'printf: Ganzzahl mit mindestens 8 Ziffern (führende Nullen)',
+        def: '`%.8d`',
+        ex: 'printf("%.8d\\n", 12);   // 00000012',
+      },
+      {
+        term: 'printf: mindestens 5 Zeichen breit, rechtsbündig',
+        def: '`%5d` (Breite = Zahl vor dem Spezifizierer)',
+        ex: 'printf("[%5d]\\n", 12);   // [   12]',
       },
       {
         term: 'printf: Aufbau eines Platzhalters',
@@ -803,19 +1132,34 @@ window.DECKS = [
         ex: '%#08x  →  %  #0  8  –  –  x\n%+.8d  →  %  +   –  .8 –  d\n%hhx   →  %  –   –  –  hh x',
       },
       {
-        term: 'printf-Flags',
-        def: '- `-` linksbündig\n- `+` Vorzeichen immer zeigen\n- `0` mit Nullen statt Leerzeichen auffüllen\n- `#` `0x` (hex) bzw. `0` (oktal) voranstellen\n- Leerzeichen: bei positiven Zahlen Leerzeichen statt `+`\n- mehrere Flags kombinierbar',
-        ex: 'printf("[%-5d]", 12);   // [12   ]\nprintf("[%+d]", 12);    // [+12]\nprintf("[%05d]", 12);   // [00012]\nprintf("[%#x]", 123);   // [0x7b]',
+        term: 'printf-Flag: linksbündig',
+        def: '`-`',
+        ex: 'printf("[%-5d]\\n", 12);   // [12   ]',
+      },
+      {
+        term: 'printf-Flag: Vorzeichen immer ausgeben',
+        def: '`+`',
+        ex: 'printf("[%+d]\\n", 12);   // [+12]',
+      },
+      {
+        term: 'printf-Flag: mit Nullen statt Leerzeichen auffüllen',
+        def: '`0`',
+        ex: 'printf("[%05d]\\n", 12);   // [00012]',
+      },
+      {
+        term: 'printf-Flag: 0x (hex) bzw. 0 (oktal) voranstellen',
+        def: '`#`',
+        ex: 'printf("%#x\\n", 123);   // 0x7b\nprintf("%#o\\n", 8);     // 010',
+      },
+      {
+        term: 'printf-Flag: Leerzeichen statt + bei positiven Zahlen',
+        def: '` ` (Leerzeichen)',
+        ex: 'printf("[% d]\\n", 12);    // [ 12]\nprintf("[% d]\\n", -12);   // [-12]',
       },
       {
         term: 'printf: Breite vs. Genauigkeit',
         def: '- **Breite** = Mindestanzahl **aller** Zeichen (inkl. Vorzeichen und `0x`), nie abschneiden\n- **Genauigkeit** zählt nur die **Ziffern** (bei `d x o u`), bei `f` die Nachkommastellen, bei `s` die maximale Zeichenzahl\n- `0x` als Text im Format zählt **nicht** zur Breite, das von `#` erzeugte schon',
         ex: 'printf("%+08d\\n", 12);  // +0000012\nprintf("%+.8d\\n", 12);  // +00000012\nprintf("%#08x\\n", 123);  // 0x00007b\nprintf("%#.8x\\n", 123);  // 0x0000007b\nprintf("0x%08x\\n", 123); // 0x0000007b',
-      },
-      {
-        term: 'printf: Längenangaben',
-        def: 'Länge + Spezifizierer bestimmen, welchen Typ printf erwartet:\n- `hh`: char · `h`: short · ohne: int · `l`: long · `ll`: long long\n- `z`: size_t · `L` (mit f): long double\n- mit `d` vorzeichenbehaftet, mit `u x o` vorzeichenlos',
-        ex: 'char b = 0xff;\nprintf("%x\\n", b);     // ffffffff\nprintf("%hhx\\n", b);   // ff\nprintf("%lld\\n", 5LL);  // 5',
       },
       {
         term: 'Umwandlungsspezifizierer, Typspezifizierer, Cast',
@@ -828,9 +1172,9 @@ window.DECKS = [
         ex: 'int a, b;\nprintf("Ha%nllo%n\\n", &a, &b);\n// Ausgabe: Hallo\n// a = 2, b = 5',
       },
       {
-        term: 'printf: Formate aus den Aufgaben',
-        def: '- `%X` hex groß, `%#o` oktal mit 0\n- `%hd` short, `%lld` / `%#llx` long long\n- `%lf` = `%f` in printf (bei scanf für double nötig)\n- `%.20lf` viele Nachkommastellen, z. B. um Rundungsfehler zu sehen\n- `%.9e` Exponentialform, `%Lf` long double',
-        ex: 'printf("%.9e\\n", 1.602176634e-19);\n// 1.602176634e-19\nprintf("%.20lf\\n", 1.1 * 1.1);\n// 1.21000000000000018652',
+        term: 'printf: Rundungsfehler einer Gleitkommazahl sichtbar machen',
+        def: 'Viele Nachkommastellen ausgeben, z. B. `%.20lf` (`%lf` = `%f` bei printf)',
+        ex: 'printf("%.20lf\\n", 1.1 * 1.1);\n// 1.21000000000000018652',
       },
       {
         term: 'Integer Promotion bei printf',
@@ -838,9 +1182,54 @@ window.DECKS = [
         ex: 'char b = 0xff;          // -1\nprintf("%x\\n", b);      // ffffffff\nprintf("%hhx\\n", b);    // ff',
       },
       {
-        term: 'Escape-Sequenzen in C',
-        def: '- `\\n` Zeilenumbruch, `\\t` Tabulator, `\\r` Wagenrücklauf\n- `\\0` Nullzeichen (Stringende), `\\a` Signalton\n- `\\"` Anführungszeichen, `\\\'` Apostroph, `\\\\` Backslash\n- `\\x41` Zeichen mit Hexwert (= A), `\\101` Zeichen mit Oktalwert (= A)\n- `\\x` ist „gierig“ und liest alle folgenden Hexziffern → String bei Bedarf trennen',
-        ex: 'printf("\\"Hallo!\\"\\n");   // "Hallo!"\nprintf("C:\\\\Code\\n");      // C:\\Code\nprintf("\\x61" "bc\\n");    // abc',
+        term: 'Escape-Sequenz: Zeilenumbruch',
+        def: '`\\n`',
+        ex: 'printf("Hallo\\n");',
+      },
+      {
+        term: 'Escape-Sequenz: Tabulator',
+        def: '`\\t`',
+        ex: 'printf("a\\tb\\n");   // a       b',
+      },
+      {
+        term: 'Escape-Sequenz: Wagenrücklauf (zurück an den Zeilenanfang)',
+        def: '`\\r`',
+        ex: 'printf("abc\\rX\\n");   // Xbc',
+      },
+      {
+        term: 'Escape-Sequenz: Nullzeichen (Stringende)',
+        def: '`\\0`',
+        ex: 'char s[] = "ab";   // \'a\' \'b\' \'\\0\'',
+      },
+      {
+        term: 'Escape-Sequenz: Signalton',
+        def: '`\\a`',
+        ex: 'printf("\\a");',
+      },
+      {
+        term: 'Escape-Sequenz: doppeltes Anführungszeichen',
+        def: '`\\"`',
+        ex: 'printf("\\"Hallo!\\"\\n");   // "Hallo!"',
+      },
+      {
+        term: 'Escape-Sequenz: Apostroph',
+        def: '`\\\'`',
+        ex: 'char c = \'\\\'\';',
+      },
+      {
+        term: 'Escape-Sequenz: Backslash',
+        def: '`\\\\`',
+        ex: 'printf("C:\\\\Code\\n");   // C:\\Code',
+      },
+      {
+        term: 'Escape-Sequenz: Zeichen über seinen Hexwert',
+        def: '`\\x41` (= A)\n- „gierig“: liest **alle** folgenden Hexziffern → String bei Bedarf trennen',
+        ex: 'printf("\\x61" "bc\\n");   // abc\n// "\\x61bc" wäre ein einziges Zeichen 0x61bc',
+      },
+      {
+        term: 'Escape-Sequenz: Zeichen über seinen Oktalwert',
+        def: '`\\101` (= A), höchstens 3 Oktalziffern',
+        ex: 'printf("\\101\\n");   // A',
       },
       {
         term: 'scanf',
@@ -849,9 +1238,14 @@ window.DECKS = [
       },
       { chapter: 'Operatoren', group: 'Syntax' },
       {
-        term: 'Arithmetische Operatoren',
-        def: '- `+` `-` `*` `/`\n- `%`: Rest der Ganzzahldivision\n- `/` mit zwei Ganzzahlen schneidet die Nachkommastellen ab',
-        ex: '7 / 2      // 3\n7 % 2      // 1\n7.0 / 2    // 3.5\n-7 / 2     // -3 (Richtung 0)',
+        term: 'Operator: Rest der Ganzzahldivision',
+        def: '`%` (Modulo)',
+        ex: '7 % 2     // 1\n-7 % 2    // -1',
+      },
+      {
+        term: 'Ergebnis von / bei zwei Ganzzahlen',
+        def: 'Ganzzahl: Nachkommastellen werden abgeschnitten (Richtung 0)',
+        ex: '7 / 2      // 3\n7.0 / 2    // 3.5\n-7 / 2     // -3',
       },
       {
         term: 'Operator-Rangfolge',
@@ -860,35 +1254,110 @@ window.DECKS = [
         calc: 'Ausdruck auswerten:\n- Klammern zuerst\n- dann nach Rangfolge: Punkt (`*` `/` `%`) vor Strich (`+` `-`)\n- gleich starke Operatoren von links nach rechts (Zuweisung von rechts)\n- bei `/` und `%` mit Ganzzahlen: Nachkommastellen abschneiden\n\n`7 - 6 / 3` → `6 / 3 = 2` → `7 - 2 = 5`',
       },
       {
-        term: 'Zuweisungsoperatoren',
-        def: '- `=`: Wert zuweisen\n- `+=` `-=` `*=` `/=` `%=`: Kurzform, `a += 3` bedeutet `a = a + 3`',
+        term: 'Kurzform für a = a + 3',
+        def: '`a += 3`\n- ebenso `-=`, `*=`, `/=`, `%=`, `&=`, `|=` …',
         ex: 'int a = 10;\na += 3;   // 13\na *= 2;   // 26\na %= 5;   // 1',
       },
       {
-        term: 'Inkrement und Dekrement',
-        def: '- `++` erhöht, `--` verringert um 1\n- **Postfix** `a++`: liefert den alten Wert, erhöht danach\n- **Präfix** `++a`: erhöht zuerst, liefert den neuen Wert',
-        ex: 'int a = 5;\nint b = a++;   // b = 5, a = 6\nint c = ++a;   // c = 7, a = 7',
+        term: 'Um 1 erhöhen – der Ausdruck liefert den alten Wert',
+        def: '`a++` (Postfix)\n- ebenso `a--` zum Verringern',
+        ex: 'int a = 5;\nint b = a++;   // b = 5, a = 6',
       },
       {
-        term: 'Vergleichsoperatoren',
-        def: '- `==` gleich, `!=` ungleich\n- `<` `>` `<=` `>=`\n- Ergebnis ist `int`: 1 (wahr) oder 0 (falsch)\n- Achtung: `=` weist zu, `==` vergleicht',
-        ex: 'int x = 3;\nx == 3     // 1\nx != 3     // 0\nif (x = 0) // Fehler: Zuweisung, immer falsch',
+        term: 'Um 1 erhöhen – der Ausdruck liefert den neuen Wert',
+        def: '`++a` (Präfix)\n- ebenso `--a` zum Verringern',
+        ex: 'int a = 5;\nint c = ++a;   // c = 6, a = 6',
       },
       {
-        term: 'Logische Operatoren',
-        def: '- `&&` UND, `||` ODER, `!` NICHT\n- 0 gilt als falsch, jeder andere Wert als wahr\n- Kurzschluss: rechter Teil wird nur ausgewertet, wenn nötig',
-        ex: 'if (x > 0 && x < 10) { … }\nif (n == 0 || a / n > 2) { … }  // kein /0\n!5   // 0',
+        term: 'Operator: auf Gleichheit prüfen',
+        def: '`==`\n- nicht mit `=` (Zuweisung) verwechseln',
+        ex: 'x == 3\nif (x = 0)   // Fehler: Zuweisung, immer falsch',
       },
       {
-        term: 'Bitoperatoren',
-        def: '- `&` UND, `|` ODER, `^` XOR, `~` invertieren\n- `<<` nach links schieben (× 2 je Stelle)\n- `>>` nach rechts schieben (÷ 2 je Stelle)\n- wirken auf jedes Bit einzeln, nicht wie `&&` auf Wahrheitswerte',
-        ex: '0x0C & 0x0A   // 0x08\n0x0C | 0x0A   // 0x0E\n0x0C ^ 0x0A   // 0x06\n1 << 4        // 16\nx & (1 << 3)  // Bit 3 testen',
-        calc: 'Bitoperation berechnen:\n- beide Operanden binär untereinander schreiben\n- Stelle für Stelle verknüpfen (`&`: beide 1, `|`: mind. eine 1, `^`: verschieden)\n- Ergebnis in Hex/Dezimal zurückwandeln\n\n- **Bit setzen:** `x |= 1 << n`\n- **Bit löschen:** `x &= ~(1 << n)`\n- **Bit umschalten:** `x ^= 1 << n`',
+        term: 'Operator: auf Ungleichheit prüfen',
+        def: '`!=`',
+        ex: 'x != 3',
       },
       {
-        term: 'Bit-Manipulation',
-        def: 'Einzelne Bits eines Registers ändern, ohne die anderen zu verändern (typisch für Mikrocontroller):\n- **setzen:** mit `|` und einer Maske\n- **löschen:** mit `&` und der invertierten Maske\n- **umschalten:** mit `^`\n- **testen:** mit `&`',
-        ex: 'x |= (1 << 3);      // Bit 3 setzen\nx &= ~(1 << 3);     // Bit 3 löschen\nx ^= (1 << 3);      // Bit 3 umschalten\nif (x & (1 << 3))   // Bit 3 testen',
+        term: 'Ergebnis eines Vergleichs in C',
+        def: '`int`: 1 (wahr) oder 0 (falsch)',
+        ex: 'int c = 1 + 2 == 3;   // 1\nint d = 5 < 2;        // 0',
+      },
+      {
+        term: 'Logisches UND',
+        def: '`&&`',
+        ex: 'if (x > 0 && x < 10) { … }',
+      },
+      {
+        term: 'Logisches ODER',
+        def: '`||`',
+        ex: 'if (x < 0 || x > 10) { … }',
+      },
+      {
+        term: 'Logisches NICHT',
+        def: '`!`',
+        ex: '!5   // 0\n!0   // 1',
+      },
+      {
+        term: 'Kurzschlussauswertung bei && und ||',
+        def: 'Der rechte Teil wird nur ausgewertet, wenn das Ergebnis noch nicht feststeht.\n- `&&`: links falsch → rechts wird übersprungen\n- `||`: links wahr → rechts wird übersprungen',
+        ex: 'if (n == 0 || a / n > 2) { … }   // kein Teilen durch 0',
+      },
+      {
+        term: 'Bitweises UND',
+        def: '`&` – Bit ist 1, wenn **beide** Bits 1 sind',
+        ex: '0x0C & 0x0A   // 0x08',
+      },
+      {
+        term: 'Bitweises ODER',
+        def: '`|` – Bit ist 1, wenn **mindestens ein** Bit 1 ist',
+        ex: '0x0C | 0x0A   // 0x0E',
+      },
+      {
+        term: 'Bitweises XOR',
+        def: '`^` – Bit ist 1, wenn die Bits **verschieden** sind',
+        ex: '0x0C ^ 0x0A   // 0x06',
+      },
+      {
+        term: 'Alle Bits invertieren',
+        def: '`~`',
+        ex: '~0x0F   // 0xFFFFFFF0 (bei 32-Bit-int)',
+      },
+      {
+        term: 'Bits nach links schieben',
+        def: '`<<` – jede Stelle verdoppelt den Wert',
+        ex: '1 << 4   // 16',
+      },
+      {
+        term: 'Bits nach rechts schieben',
+        def: '`>>` – jede Stelle halbiert den Wert (abgerundet)',
+        ex: '80 >> 2   // 20',
+      },
+      {
+        term: 'Bitoperatoren vs. logische Operatoren',
+        def: '- **Bitoperatoren** (`&`, `|`, `^`, `~`) verknüpfen jedes Bit einzeln\n- **logische Operatoren** (`&&`, `||`, `!`) nehmen ganze Werte als wahr/falsch und liefern 0 oder 1',
+        ex: '6 & 1    // 0\n6 && 1   // 1',
+        calc: 'Bitoperation berechnen:\n- beide Operanden binär untereinander schreiben\n- Stelle für Stelle verknüpfen (`&`: beide 1, `|`: mind. eine 1, `^`: verschieden)\n- Ergebnis in Hex/Dezimal zurückwandeln\n\n`0x0C & 0x0A`: `1100 & 1010 = 1000` → `0x08`',
+      },
+      {
+        term: 'Bit n setzen (die anderen bleiben)',
+        def: '`x |= (1 << n);`',
+        ex: 'x |= (1 << 3);',
+      },
+      {
+        term: 'Bit n löschen (die anderen bleiben)',
+        def: '`x &= ~(1 << n);`',
+        ex: 'x &= ~(1 << 3);',
+      },
+      {
+        term: 'Bit n umschalten',
+        def: '`x ^= (1 << n);`',
+        ex: 'x ^= (1 << 3);',
+      },
+      {
+        term: 'Bit n testen',
+        def: '`x & (1 << n)` – ungleich 0, wenn das Bit gesetzt ist',
+        ex: 'if (x & (1 << 3)) { … }',
       },
       {
         term: 'Bedingter Operator ?:',
@@ -896,9 +1365,14 @@ window.DECKS = [
         ex: 'int max = (a > b) ? a : b;',
       },
       {
-        term: 'Typumwandlung (Cast)',
-        def: '- **explizit:** `(Typ) Ausdruck`\n- **implizit:** bei gemischten Typen wird auf den „größeren“ Typ erweitert (`int` + `double` → `double`)\n- `double` → `int` schneidet Nachkommastellen ab',
-        ex: 'int a = 7, b = 2;\ndouble q = (double) a / b;  // 3.5\ndouble r = a / b;           // 3.0\nint n = (int) 3.9;          // 3',
+        term: 'Explizite Typumwandlung (Cast)',
+        def: '`(Typ) Ausdruck`\n- `double` → `int` schneidet die Nachkommastellen ab',
+        ex: 'int a = 7, b = 2;\ndouble q = (double) a / b;  // 3.5\nint n = (int) 3.9;          // 3',
+      },
+      {
+        term: 'Implizite Typumwandlung bei gemischten Typen',
+        def: 'Der Wert wird auf den „größeren“ Typ erweitert: `int` + `double` → `double`.\n- erst nach der Rechnung: `a / b` mit zwei `int` bleibt Ganzzahldivision',
+        ex: 'int a = 7, b = 2;\ndouble r = a / b;     // 3.0\ndouble s = a / 2.0;   // 3.5',
       },
       { chapter: 'Kontrollstrukturen', group: 'Syntax' },
       {
@@ -928,9 +1402,14 @@ window.DECKS = [
         calc: 'Anzahl der Durchläufe bestimmen:\n- Startwert, Endbedingung und Schrittweite ablesen\n- `for (i = a; i < b; i += s)`: $\\lceil (b - a) / s \\rceil$ Durchläufe (0, wenn $a \\ge b$)\n- bei `<=` statt `<`: $\\lfloor (b - a) / s \\rfloor + 1$\n- im Zweifel die ersten und letzten Werte von `i` ausschreiben\n\n`for (i = 0; i < 10; i += 3)` → 0, 3, 6, 9 → 4 Durchläufe',
       },
       {
-        term: 'break und continue',
-        def: '- `break`: verlässt die Schleife (bzw. `switch`) sofort\n- `continue`: springt zum nächsten Durchlauf (bei `for` zuerst zum Schritt)',
-        ex: 'for (int i = 0; i < 10; i++) {\n    if (i == 5) break;      // Ende bei 5\n    if (i % 2) continue;    // ungerade überspringen\n    printf("%d ", i);       // 0 2 4\n}',
+        term: 'Schleife (oder switch) sofort verlassen',
+        def: '`break`',
+        ex: 'for (int i = 0; i < 10; i++) {\n    if (i == 5) break;   // Ende bei 5\n}',
+      },
+      {
+        term: 'Sofort zum nächsten Schleifendurchlauf springen',
+        def: '`continue` (bei `for` zuerst zum Schritt)',
+        ex: 'for (int i = 0; i < 6; i++) {\n    if (i % 2) continue;   // ungerade überspringen\n    printf("%d ", i);      // 0 2 4\n}',
       },
       {
         term: 'Endlosschleife',
@@ -944,9 +1423,14 @@ window.DECKS = [
         ex: 'double quadrat(double x);       // Prototyp\n\nint main(void)\n{\n    double y = quadrat(3.0);    // Kopie: x = 3.0\n    printf("%f\\n", y);          // 9.000000\n}\n\ndouble quadrat(double x)        // Definition\n{\n    return x * x;\n}',
       },
       {
-        term: 'Globale und statische Variable',
-        def: '- **global:** außerhalb jeder Funktion definiert, überall sichtbar, lebt bis zum Programmende\n- **static lokal:** nur in der Funktion sichtbar, behält aber seinen Wert zwischen Aufrufen',
-        ex: 'int zaehler = 0;        // global\n\nvoid f(void) {\n    static int n = 0;   // behält Wert\n    n++;\n}',
+        term: 'Globale Variable',
+        def: 'Außerhalb jeder Funktion definiert: überall sichtbar, lebt bis zum Programmende.',
+        ex: 'int zaehler = 0;   // global\n\nvoid f(void) {\n    zaehler++;\n}',
+      },
+      {
+        term: 'Lokale Variable, die ihren Wert zwischen Aufrufen behält',
+        def: '`static` vor der lokalen Variable\n- nur in der Funktion sichtbar\n- wird nur einmal initialisiert',
+        ex: 'void f(void) {\n    static int n = 0;\n    n++;   // 1, 2, 3 …\n}',
       },
       {
         term: 'Array',
@@ -960,14 +1444,44 @@ window.DECKS = [
         ex: 'char s[] = "Hallo";            // \'H\' \'a\' \'l\' \'l\' \'o\' \'\\0\'\nchar t[] = "Hallo " "Welt!";   // "Hallo Welt!"\nprintf("%s\\n", s);',
       },
       {
-        term: 'string.h',
-        def: '- `strlen(s)`: Länge ohne `\\0`\n- `strcpy(ziel, quelle)`: kopieren\n- `strcat(ziel, quelle)`: anhängen\n- `strcmp(a, b)`: 0 bei Gleichheit\n- Strings **nie** mit `==` vergleichen – das vergleicht nur die Adressen',
-        ex: '#include <string.h>\nchar s[20] = "Hallo";\nstrlen(s);              // 5\nstrcat(s, "!");         // "Hallo!"\nif (strcmp(s, "Hallo!") == 0) { … }',
+        term: 'Länge eines Strings (ohne \\0)',
+        def: '`strlen(s)` aus `<string.h>`',
+        ex: 'strlen("Hallo")   // 5',
+      },
+      {
+        term: 'String kopieren',
+        def: '`strcpy(ziel, quelle)` aus `<string.h>`\n- Ziel muss groß genug sein',
+        ex: 'char s[20];\nstrcpy(s, "Hallo");',
+      },
+      {
+        term: 'String anhängen',
+        def: '`strcat(ziel, quelle)` aus `<string.h>`',
+        ex: 'char s[20] = "Hallo";\nstrcat(s, "!");   // "Hallo!"',
+      },
+      {
+        term: 'Zwei Strings vergleichen',
+        def: '`strcmp(a, b)` aus `<string.h>`\n- 0 bei Gleichheit\n- **nie** mit `==`: das vergleicht nur die Adressen',
+        ex: 'if (strcmp(s, "Hallo!") == 0) { … }',
       },
       {
         term: 'Zeiger',
-        def: 'Variable, die eine Adresse speichert:\n- `int *p;` Zeiger auf `int`\n- `&x`: Adresse von `x`\n- `*p`: Wert an der Adresse (Dereferenzieren)\n- `NULL`: zeigt auf nichts',
-        ex: 'int x = 5;\nint *p = &x;   // p zeigt auf x\n*p = 7;        // x ist jetzt 7\nprintf("%p", (void *) p);',
+        def: 'Variable, die eine Adresse speichert.\n- `int *p;` ist ein Zeiger auf `int`',
+        ex: 'int x = 5;\nint *p = &x;   // p zeigt auf x',
+      },
+      {
+        term: 'Adresse einer Variable x',
+        def: '`&x` (Adressoperator)',
+        ex: 'int *p = &x;\nscanf("%d", &x);',
+      },
+      {
+        term: 'Wert an der Adresse, auf die p zeigt',
+        def: '`*p` (Dereferenzieren)',
+        ex: 'int *p = &x;\n*p = 7;   // x ist jetzt 7',
+      },
+      {
+        term: 'Zeiger, der auf nichts zeigt',
+        def: '`NULL`',
+        ex: 'int *p = NULL;\nif (p != NULL) { … }',
       },
       {
         term: 'Zeiger als Parameter',
@@ -981,8 +1495,18 @@ window.DECKS = [
       },
       {
         term: 'struct',
-        def: 'Fasst mehrere Variablen verschiedener Typen zu einem Typ zusammen.\n- Zugriff mit `.`\n- über einen Zeiger mit `->`',
-        ex: 'struct punkt {\n    int x, y;\n};\n\nstruct punkt p = {1, 2};\np.x = 5;\nstruct punkt *q = &p;\nq->y = 7;          // = (*q).y',
+        def: 'Fasst mehrere Variablen verschiedener Typen zu einem Typ zusammen.',
+        ex: 'struct punkt {\n    int x, y;\n};\nstruct punkt p = {1, 2};',
+      },
+      {
+        term: 'Element einer Struktur ansprechen',
+        def: '`.` (Punkt)',
+        ex: 'p.x = 5;',
+      },
+      {
+        term: 'Element einer Struktur über einen Zeiger ansprechen',
+        def: '`->` (gleichbedeutend mit `(*q).y`)',
+        ex: 'struct punkt *q = &p;\nq->y = 7;',
       },
       {
         term: 'typedef',
@@ -990,15 +1514,49 @@ window.DECKS = [
         ex: 'typedef struct punkt Punkt;\n\nPunkt p = {1.0, 2.0};\ntypedef unsigned char byte;',
       },
       {
-        term: 'malloc und free',
-        def: 'Dynamischer Speicher auf dem Heap (`<stdlib.h>`):\n- `malloc(Größe)` fordert Speicher an, liefert `NULL` bei Fehlschlag → immer prüfen\n- jedes `malloc` braucht genau ein `free`, sonst entsteht ein **Speicherleck**\n- nach `free` den Zeiger nicht mehr benutzen',
-        ex: 'int *arr = malloc(n * sizeof(int));\nif (arr == NULL) {\n    return EXIT_FAILURE;\n}\narr[0] = 42;\nfree(arr);\narr = NULL;',
+        term: 'Speicher auf dem Heap anfordern',
+        def: '`malloc(Größe)` aus `<stdlib.h>`\n- liefert `NULL` bei Fehlschlag → immer prüfen',
+        ex: 'int *arr = malloc(n * sizeof(int));\nif (arr == NULL) {\n    return EXIT_FAILURE;\n}',
+      },
+      {
+        term: 'Speicher auf dem Heap freigeben',
+        def: '`free(p)`\n- jedes `malloc` braucht genau ein `free`\n- danach den Zeiger nicht mehr benutzen',
+        ex: 'free(arr);\narr = NULL;',
+      },
+      {
+        term: 'Speicherleck',
+        def: 'Mit `malloc` angeforderter Speicher wird nie mit `free` freigegeben.',
       },
       { chapter: 'Präprozessor, Header, Werkzeuge', group: 'Syntax' },
       {
-        term: 'Präprozessor-Anweisungen im Überblick',
-        def: 'Beginnen mit `#`, enden **ohne** Semikolon, werden zur Compile-Zeit ausgeführt.\n- `#include <stdio.h>`: System-Header (spitze Klammern)\n- `#include "meins.h"`: eigener Header (Anführungszeichen)\n- `#define N 10`: Textersetzung\n- `#if`, `#ifdef`, `#endif`: bedingtes Übersetzen\n- `\\` am Zeilenende: Zeile geht in der nächsten weiter\n- `clang -E p.c` zeigt den Code nach dem Präprozessor',
-        ex: '#include <stdio.h>\n#include "meins.h"\n#define N 10\n#ifdef DEBUG\n    printf("Test\\n");\n#endif',
+        term: 'System-Header einbinden',
+        def: '`#include <datei.h>` (spitze Klammern)\n- Präprozessor-Anweisungen enden **ohne** Semikolon',
+        ex: '#include <stdio.h>',
+      },
+      {
+        term: 'Eigenen Header einbinden',
+        def: '`#include "datei.h"` (Anführungszeichen)',
+        ex: '#include "meins.h"',
+      },
+      {
+        term: 'Textersetzung bzw. Konstante festlegen',
+        def: '`#define NAME Wert`',
+        ex: '#define N 10\nint a[N];',
+      },
+      {
+        term: 'Code nur übersetzen, wenn ein Makro definiert ist',
+        def: '`#ifdef NAME` … `#endif` (allgemein: `#if`)',
+        ex: '#ifdef DEBUG\n    printf("Test\\n");\n#endif',
+      },
+      {
+        term: 'Präprozessor-Zeile in der nächsten Zeile fortsetzen',
+        def: '`\\` am Zeilenende',
+        ex: '#define QUAD(x) \\\n    ((x)*(x))',
+      },
+      {
+        term: 'Nur den Präprozessor laufen lassen',
+        def: '`clang -E p.c` (bzw. `gcc -E p.c`)',
+        ex: 'clang -E p.c > a.txt',
       },
       {
         term: 'Makro mit Parameter',
@@ -1006,39 +1564,220 @@ window.DECKS = [
         ex: '#define QUAD(x) ((x)*(x))\nQUAD(1 + 2)          // ((1 + 2)*(1 + 2)) = 9\n\n#define SCHLECHT(x) x*x\nSCHLECHT(1 + 2)      // 1 + 2*1 + 2 = 5',
       },
       {
-        term: 'Wichtige Header',
-        def: '- `<stdio.h>`: printf, scanf, puts, putchar, getchar, fopen, fclose, fprintf\n- `<stdlib.h>`: malloc, free, exit, EXIT_SUCCESS, EXIT_FAILURE, abs, rand, atoi\n- `<string.h>`: strlen, strcpy, strcat, strcmp, memset, memcpy\n- `<math.h>`: sqrt, pow, sin, cos, fabs – unter Linux mit `-lm` linken\n- `<stdint.h>`: uint8_t, int32_t …\n- `<stdbool.h>`: bool, true, false (vor C23)',
-        ex: '#include <math.h>\ndouble r = sqrt(2.0);\n// clang -o p p.c -lm',
+        term: 'Header für printf, scanf, puts, getchar, fopen',
+        def: '`<stdio.h>`',
+        ex: '#include <stdio.h>',
       },
       {
-        term: 'Shell-Befehle fürs Praktikum',
-        def: '- `cd Ordner` / `cd ..` / `cd ~`: wechseln / nach oben / ins Home\n- `ls`, `pwd`, `mkdir Code`: Inhalt, aktueller Pfad, Ordner anlegen\n- `clang -o p p.c`: übersetzen (`-Wall` alle Warnungen, `-E` nur Präprozessor)\n- `./p eins zwei`: mit Argumenten starten, `echo $?`: Rückgabewert\n- `./p1 && ./p2`: p2 nur bei Erfolg von p1, `./p1 || ./p2`: nur bei Fehlschlag\n- `> a.txt`: Ausgabe in Datei umleiten',
-        ex: '$ clang -Wall -o p p.c\n$ ./p eins zwei\n$ echo $?\n0\n$ clang -E p.c > a.txt',
+        term: 'Header für malloc, free, exit, EXIT_SUCCESS, rand, atoi',
+        def: '`<stdlib.h>`',
+        ex: '#include <stdlib.h>',
       },
       {
-        term: 'git add / commit / pull',
-        def: '- `git add .`: Änderungen vormerken (Staging-Area)\n- `git commit -m "Text"`: vorgemerkte Änderungen lokal speichern\n- `git pull --rebase`: neue Aufgaben vom Server holen',
-        ex: '$ git add .\n$ git commit -m "Aufgabe 3 gelöst"\n$ git pull --rebase',
+        term: 'Header für strlen, strcpy, strcmp, memcpy',
+        def: '`<string.h>`',
+        ex: '#include <string.h>',
       },
       {
-        term: 'gcc-Optionen',
-        def: '- `-o p`: Name der ausführbaren Datei\n- `-std=c23` / `-std=c17`: C-Standard wählen\n- `-E`: nur Präprozessor\n- `-Wall`: alle Warnungen\n- `-lm`: Mathe-Bibliothek (Linux)\n- `gcc --version`: Version (ab gcc 15 ist C23 Standard)',
-        ex: 'gcc -std=c23 -Wall -o p p.c\n./p',
+        term: 'Header für sqrt, pow, sin, fabs',
+        def: '`<math.h>` – unter Linux mit `-lm` linken',
+        ex: '#include <math.h>\n// clang -o p p.c -lm',
       },
       {
-        term: 'git einrichten und Stand prüfen',
-        def: '- einmalig: `git config --global user.name "Name"` und `user.email "Mail"`\n- `git status`: geänderte Dateien\n- `git diff --stat @{u}`: alles, was von der Vorlage auf dem Server abweicht\n- `git log --oneline`: Verlauf\n- Blätteransicht mit `q` verlassen',
-        ex: 'cd ~/Code\ngit add .\ngit commit -m "Stand"\ngit pull --rebase',
+        term: 'Header für Ganzzahltypen fester Breite (uint8_t, int32_t)',
+        def: '`<stdint.h>`',
+        ex: '#include <stdint.h>',
       },
       {
-        term: 'VS Code-Tastenkürzel',
-        def: '- Strg + S: speichern\n- Strg + L: Zeile markieren\n- Strg + # (Strg + Shift + 7): auskommentieren\n- Strg + Shift + P: Befehlspalette (z. B. Hex Editor)\n- Strg + Shift + X: Erweiterungen\n- Strg + ö: Terminal',
+        term: 'Header für bool, true, false (vor C23)',
+        def: '`<stdbool.h>`',
+        ex: '#include <stdbool.h>',
+      },
+      {
+        term: 'Header für komplexe Zahlen (I, cabs)',
+        def: '`<complex.h>`',
+        ex: '#include <complex.h>',
+      },
+      {
+        term: 'Header mit den Grenzen der Ganzzahltypen (INT_MAX)',
+        def: '`<limits.h>`',
+        ex: '#include <limits.h>\nprintf("%d\\n", INT_MAX);',
+      },
+      {
+        term: 'Shell: ins übergeordnete Verzeichnis wechseln',
+        def: '`cd ..`',
+      },
+      {
+        term: 'Shell: ins Home-Verzeichnis wechseln',
+        def: '`cd ~` (oder nur `cd`)',
+      },
+      {
+        term: 'Shell: Inhalt des Verzeichnisses anzeigen',
+        def: '`ls`',
+      },
+      {
+        term: 'Shell: aktuellen Pfad anzeigen',
+        def: '`pwd`',
+      },
+      {
+        term: 'Shell: Ordner anlegen',
+        def: '`mkdir Name`',
+        ex: 'mkdir Code',
+      },
+      {
+        term: 'Shell: Programm p mit Argumenten starten',
+        def: '`./p eins zwei`',
+      },
+      {
+        term: 'Shell: Rückgabewert des zuletzt beendeten Programms anzeigen',
+        def: '`echo $?`',
+        ex: '$ ./p\n$ echo $?\n0',
+      },
+      {
+        term: 'Shell: Ausgabe in eine Datei umleiten',
+        def: '`>` (überschreibt die Datei)',
+        ex: 'clang -E p.c > a.txt',
+      },
+      {
+        term: 'git: alle Änderungen vormerken (Staging-Area)',
+        def: '`git add .`',
+      },
+      {
+        term: 'git: vorgemerkte Änderungen lokal speichern',
+        def: '`git commit -m "Text"`',
+        ex: 'git commit -m "Aufgabe 3 gelöst"',
+      },
+      {
+        term: 'git: neue Aufgaben vom Server holen',
+        def: '`git pull --rebase`',
+      },
+      {
+        term: 'gcc/clang: Namen der ausführbaren Datei festlegen',
+        def: '`-o name`',
+        ex: 'gcc -o p p.c',
+      },
+      {
+        term: 'gcc/clang: C-Standard wählen',
+        def: '`-std=c23` (bzw. `-std=c17` …)',
+        ex: 'gcc -std=c23 -o p p.c',
+      },
+      {
+        term: 'gcc/clang: alle Warnungen einschalten',
+        def: '`-Wall`',
+        ex: 'gcc -Wall -o p p.c',
+      },
+      {
+        term: 'gcc/clang: nur den Präprozessor ausführen',
+        def: '`-E`',
+        ex: 'gcc -E p.c',
+      },
+      {
+        term: 'gcc/clang: Mathe-Bibliothek linken (Linux)',
+        def: '`-lm`',
+        ex: 'gcc -o p p.c -lm',
+      },
+      {
+        term: 'Compiler-Version anzeigen',
+        def: '`gcc --version`\n- ab gcc 15 ist C23 der Standard',
+      },
+      {
+        term: 'git: Namen und E-Mail einmalig einrichten',
+        def: '`git config --global user.name "Name"`\n`git config --global user.email "Mail"`',
+      },
+      {
+        term: 'git: geänderte Dateien anzeigen',
+        def: '`git status`',
+      },
+      {
+        term: 'git: alles anzeigen, was von der Vorlage auf dem Server abweicht',
+        def: '`git diff --stat @{u}`',
+      },
+      {
+        term: 'git: Verlauf kurz anzeigen',
+        def: '`git log --oneline`',
+      },
+      {
+        term: 'git: Blätteransicht verlassen',
+        def: '`q`',
+      },
+      {
+        term: 'VS Code: Datei speichern',
+        def: 'Strg + S',
+      },
+      {
+        term: 'VS Code: Zeile markieren',
+        def: 'Strg + L',
+      },
+      {
+        term: 'VS Code: Zeile auskommentieren',
+        def: 'Strg + # (Strg + Shift + 7)',
+      },
+      {
+        term: 'VS Code: Befehlspalette öffnen (z. B. für den Hex Editor)',
+        def: 'Strg + Shift + P',
+      },
+      {
+        term: 'VS Code: Erweiterungen öffnen',
+        def: 'Strg + Shift + X',
+      },
+      {
+        term: 'VS Code: Terminal öffnen',
+        def: 'Strg + ö',
       },
       { chapter: 'Typische Fehler und Begriffe', group: 'Syntax' },
       {
-        term: 'Häufige Syntaxfehler',
-        def: '- `;` vergessen, oder `;` direkt nach `if (…)` / `for (…)` → leerer Rumpf\n- `=` statt `==`: `if (x = 0)` ist immer falsch und überschreibt x\n- Ganzzahldivision: `1 / 2` ist 0, richtig `1.0 / 2`\n- falscher Formatspezifizierer: `printf("%d", 3.5)` gibt Unsinn aus\n- `&` bei scanf vergessen\n- Array-Grenze überschritten: `i <= n` statt `i < n`\n- Header vergessen: printf ohne `#include <stdio.h>`\n- Variable vor der Initialisierung gelesen\n- `break` im `switch` vergessen\n- Überlauf, weil Literale ohne Suffix als `int` gerechnet werden\n- Ganzzahltyp für Kommazahlen: `long a = 1.5;` speichert 1\n- `_BitInt` ohne Cast an printf übergeben\n- `%s` mit einem Zeichen statt String → Absturz',
+        term: 'Fehler: `;` direkt nach `for (…)` oder `if (…)`',
+        def: 'Leerer Rumpf: Die folgende Anweisung gehört nicht mehr dazu und läuft nur einmal (bzw. immer).',
         ex: 'for (int i = 0; i < 3; i++);  // leerer Rumpf!\n    printf("x");              // nur einmal',
+      },
+      {
+        term: 'Fehler: `if (x = 0)`',
+        def: 'Zuweisung statt Vergleich: x wird 0, die Bedingung ist immer falsch. Richtig: `==`.',
+      },
+      {
+        term: 'Fehler: `1 / 2` ergibt 0',
+        def: 'Ganzzahldivision. Richtig: `1.0 / 2` = 0.5.',
+      },
+      {
+        term: 'Fehler: `printf("%d", 3.5)`',
+        def: 'Falscher Spezifizierer: gibt Unsinn aus. Für `double` gehört `%f`.',
+      },
+      {
+        term: 'Fehler: `scanf("%d", n)`',
+        def: '`&` vergessen: scanf bekommt den Wert statt der Adresse → Absturz oder Unsinn. Richtig: `&n`.',
+      },
+      {
+        term: 'Fehler: `for (i = 0; i <= n; i++)` über ein Array mit n Elementen',
+        def: 'Array-Grenze überschritten: `a[n]` gibt es nicht. Richtig: `i < n`.',
+      },
+      {
+        term: 'Fehler: printf ohne `#include <stdio.h>`',
+        def: 'printf ist nicht deklariert → Fehler bzw. Warnung beim Übersetzen.',
+      },
+      {
+        term: 'Fehler: Variable lesen, bevor sie einen Wert bekommen hat',
+        def: 'Lokale Variable ohne Initialisierung hat einen unbestimmten Wert.',
+      },
+      {
+        term: 'Fehler: `break` im `switch` vergessen',
+        def: 'Die Ausführung läuft in den nächsten `case` weiter.',
+      },
+      {
+        term: 'Fehler: Überlauf, obwohl das Ergebnis in eine `long long`-Variable geht',
+        def: 'Literale ohne Suffix sind `int` bzw. `unsigned int` → gerechnet wird vorher in 32 Bit. Abhilfe: Suffix `LL`.',
+        ex: 'long long a = 0x75b2d0a5 + 0xfc892401;     // Überlauf\nlong long c = 0x75b2d0a5LL + 0xfc892401LL; // 0x1723bf4a6',
+      },
+      {
+        term: 'Fehler: `long a = 1.5;`',
+        def: 'Ganzzahltyp für eine Kommazahl: gespeichert wird 1.',
+      },
+      {
+        term: 'Fehler: `_BitInt`-Variable direkt an printf übergeben',
+        def: 'printf hat keinen Spezifizierer dafür und es gibt keine Integer Promotion → vorher casten, z. B. `(int) b`.',
+      },
+      {
+        term: 'Fehler: `printf("%s", \'a\')`',
+        def: '`%s` erwartet die Adresse eines Strings; ein Zeichen führt zum Absturz. Für ein Zeichen: `%c`.',
       },
       {
         term: 'Token',
