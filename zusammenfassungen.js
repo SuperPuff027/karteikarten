@@ -702,97 +702,172 @@ window.SUMMARIES = [
       {
         "id": "zf-programmieren-c-syntax",
         "name": "C-Syntax-Überblick",
-        "description": "Die wichtigste C-Syntax mit Verweisen aufs Skript: Datentypen, printf/scanf, Operatoren, Kontrollstrukturen, Funktionen, Arrays, Zeiger, Strukturen, Heap, Präprozessor, Shell-Befehle, typische Fehler.",
+        "description": "Die wichtigste C-Syntax zum Lernen, Skript Kapitel 2–5: jeder Abschnitt mit „Kurz erklärt“ (was und wozu), Code, Merke- und Klausurfallen-Kästen. Neu: Datentypen und Literale aus Kapitel 5, printf mit farbigen Bausteinen.",
         "dir": "zusammenfassungen/programmieren/c-syntax/",
-        "pages": 9,
+        "pages": 11,
         "width": 1241,
         "height": 1754,
         "pdf": "zusammenfassungen/programmieren/c-syntax/C-Syntax_Ueberblick.pdf",
         "toc": [
           [
             0,
+            2,
+            "1 Grundgerüst eines Programms"
+          ],
+          [
             1,
-            "Grundgerüst eines Programms"
+            2,
+            "1.1 main mit Kommandozeilen-Argumenten"
           ],
           [
             0,
-            1,
-            "Kommentare"
+            2,
+            "2 Kommentare"
           ],
           [
             0,
-            1,
-            "Variablen und Datentypen"
+            2,
+            "3 Variablen und Datentypen"
           ],
           [
-            0,
+            1,
             3,
-            "Ausgabe mit printf"
+            "3.1 Deklaration, Definition, Initialisierung, Zuweisung"
+          ],
+          [
+            1,
+            3,
+            "3.2 Ganzzahltypen"
+          ],
+          [
+            1,
+            3,
+            "3.3 Gleitkommatypen"
+          ],
+          [
+            1,
+            3,
+            "3.4 bool, _BitInt(N), _Complex"
+          ],
+          [
+            1,
+            4,
+            "3.5 sizeof"
           ],
           [
             0,
             4,
-            "Escape-Sequenzen"
+            "4 Bezeichner (Namen)"
           ],
           [
             0,
             4,
-            "Eingabe mit scanf"
+            "5 Literale"
           ],
           [
-            0,
+            1,
             4,
-            "Operatoren"
+            "5.1 Ganzzahl-Literale"
+          ],
+          [
+            1,
+            5,
+            "5.2 Gleitkomma-Literale"
+          ],
+          [
+            1,
+            5,
+            "5.3 Zeichen und Zeichenketten"
           ],
           [
             0,
             5,
-            "Kontrollstrukturen"
+            "6 Ausgabe mit printf"
           ],
           [
-            0,
+            1,
+            5,
+            "6.1 Aufbau eines Platzhalters"
+          ],
+          [
+            1,
             6,
-            "Funktionen"
+            "6.2 Die Bausteine im Detail"
           ],
           [
-            0,
+            1,
             6,
-            "Arrays und Zeichenketten"
+            "6.3 Beispiele in Bausteine zerlegt"
+          ],
+          [
+            1,
+            7,
+            "6.4 Spezifizierer und erwarteter Typ"
           ],
           [
             0,
             7,
-            "Zeiger"
+            "7 Escape-Sequenzen"
           ],
           [
             0,
             7,
-            "Strukturen"
-          ],
-          [
-            0,
-            7,
-            "Dynamischer Speicher (Heap)"
+            "8 Eingabe mit scanf"
           ],
           [
             0,
             8,
-            "Präprozessor"
+            "9 Operatoren"
           ],
           [
             0,
             8,
-            "Wichtige Header und Funktionen"
-          ],
-          [
-            0,
-            8,
-            "Shell-Befehle für das Praktikum"
+            "10 Kontrollstrukturen"
           ],
           [
             0,
             9,
-            "Typische Fehler"
+            "11 Funktionen"
+          ],
+          [
+            0,
+            9,
+            "12 Arrays und Zeichenketten"
+          ],
+          [
+            0,
+            9,
+            "13 Zeiger"
+          ],
+          [
+            0,
+            10,
+            "14 Strukturen"
+          ],
+          [
+            0,
+            10,
+            "15 Dynamischer Speicher (Heap)"
+          ],
+          [
+            0,
+            10,
+            "16 Präprozessor"
+          ],
+          [
+            0,
+            10,
+            "17 Wichtige Header"
+          ],
+          [
+            0,
+            11,
+            "18 Shell-Befehle für das Praktikum"
+          ],
+          [
+            0,
+            11,
+            "19 Typische Fehler"
           ]
         ]
       },
