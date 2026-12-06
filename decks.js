@@ -14,7 +14,7 @@ window.DECKS = [
     id: 'programmierpraktikum',
     name: 'Programmierpraktikum',
     color: 'sky',
-    description: 'Skripte S. 13–111: das Wichtigste fürs Programmieren – Computer-Modell, Toolchain, git & Shell, Funktionen, printf – plus C-Syntax-Übersicht.',
+    description: 'Skripte S. 13–156: das Wichtigste fürs Programmieren – Computer-Modell, Toolchain, git & Shell, Funktionen, printf, Datentypen und Literale – plus C-Syntax-Übersicht.',
     cards: [
       { chapter: '2 Computer-Modelle und Programmausführung' },
       {
@@ -564,6 +564,16 @@ window.DECKS = [
         ex: 'int i;          // Deklaration + Definition\nint n = 10;     // ... + Initialisierung\nint a, b = 2;   // nur b wird initialisiert\ni = 0;          // Zuweisung',
       },
       {
+        term: 'Initialisierung vs. Zuweisung',
+        def: '- **Initialisierung:** Wert *bei* der Definition: `int a = 1;`\n- **Zuweisung:** Wert für eine *bestehende* Variable: `a = 1;`\n- `const`-Variablen und Arrays bekommen ihren Wert **nur** per Initialisierung\n- Teil-Initialisierung: der Rest wird 0\n- designierte Initialisierung: Elemente gezielt benennen',
+        ex: 'int a[3] = {1, 2, 3};   // ok\n// a = {1, 2, 3};  → Fehler\n\nint b[3] = {1};\n// b = {1, 0, 0}\n\nint c[5] = {[1] = 1, [3] = 3};\n// c = {0, 1, 0, 3, 0}',
+      },
+      {
+        term: 'Deklaration ohne Definition (extern)',
+        def: '- **Deklaration:** kündigt einen Bezeichner mit Typ an\n- **Definition:** Deklaration **und** Speicher reservieren\n- Jede Definition ist eine Deklaration, aber nicht umgekehrt\n- `extern`: nur deklarieren, die Variable ist in einer anderen Datei definiert',
+        ex: '// Datei a.c: nur Deklaration\nextern int zaehler;\n\n// Datei b.c: Definition\nint zaehler = 0;',
+      },
+      {
         term: 'const',
         def: 'Macht eine Variable unveränderlich; der Compiler meldet jeden Schreibversuch als Fehler.',
         ex: 'const double PI = 3.14159;\nPI = 3;   // Fehler',
@@ -579,14 +589,74 @@ window.DECKS = [
         ex: '#include <stdint.h>\nuint8_t reg = 0xff;     // genau 8 Bit, 0 ... 255\nunsigned int u = 0;\nu = u - 1;              // 4294967295 (Überlauf)',
       },
       {
+        term: 'Wertebereich bei n Bit',
+        def: '- ohne Vorzeichen: $0$ bis $2^n - 1$\n- mit Vorzeichen (Zweierkomplement): $-2^{n-1}$ bis $2^{n-1} - 1$\n- 8 Bit: 0…255 bzw. −128…127\n- 16 Bit: 0…65535 bzw. −32768…32767\n- Überlauf: Das Ergebnis „läuft im Kreis“, das oberste Bit fällt weg',
+        ex: 'unsigned char u = 255;\nu = u + 1;      // 0\nsigned char s = 127;\ns = s + 1;      // -128 (auf x86)',
+      },
+      {
+        term: 'Wortbreiten: Standard vs. ABI',
+        def: '- Der C-Standard schreibt nur **Mindestgrößen** vor: char 8, short 16, int 16, long 32, long long 64 Bit\n- Es gilt `sizeof(char) ≤ sizeof(short) ≤ sizeof(int) ≤ sizeof(long) ≤ sizeof(long long)`\n- Die echten Größen legt das **ABI** der Plattform fest\n- Beispiel: `long` ist unter Linux 64 Bit, unter Windows 32 Bit',
+        ex: 'printf("%zu\\n", sizeof(long) * 8);\n// Linux: 64, Windows: 32',
+      },
+      {
+        term: 'Gleitkommatypen',
+        def: '- `float`: 32 Bit, ca. 7 Dezimalstellen\n- `double`: 64 Bit, ca. 15–16 Stellen, **Standard**\n- `long double`: plattformabhängig (x86: 80 Bit in 128 Bit Speicher)\n- Zahlen wie 1.1 sind binär ein unendlicher Bruch → nur genähert\n- **nie mit `==` vergleichen**',
+        ex: 'double a = 1.1;\nif (a * a == 1.21) …   // falsch!\n// a * a = 1.21000000000000018652',
+      },
+      {
+        term: '_Decimal32 / _Decimal64 / _Decimal128',
+        def: '- dezimale Gleitkommazahlen (C23): speichern Dezimalstellen exakt\n- Literale mit Suffix `DF`, `DD`, `DL`\n- Wozu: Rechnungen, bei denen 1.1 genau 1.1 sein muss (z. B. Geld)\n- bisher nur gcc unter x64-Linux, nicht clang, meist nicht Windows',
+        ex: '_Decimal64 a = 1.1DD;\n_Decimal64 b = a * a;\nif (b == 1.21DD)   // wahr\n    printf("Passt\\n");',
+      },
+      {
+        term: '_BitInt(N)',
+        def: '- Ganzzahl mit **genau N Bit** (C23), mit `unsigned` davor ohne Vorzeichen\n- Wozu: Überlauf wie bei N Bit (Register mit 10/12 Bit, Kryptographie)\n- gespeichert im nächstgrößeren Standardtyp → `sizeof` in ganzen Bytes\n- `printf` hat keinen Spezifizierer und es gibt keine Integer Promotion → **immer casten**',
+        ex: '_BitInt(4) b = 6;\nb = b + 4;     // 1010 → -6\n\nunsigned _BitInt(12) u = 0x801;\nu = u + u;     // 0x002\n\nprintf("%d\\n", (int) b);\nprintf("%#x\\n", (unsigned int) u);\n// -6\n// 0x2',
+      },
+      {
+        term: '_Complex',
+        def: '- komplexe Gleitkommazahl: `float _Complex`, `double _Complex`, `long double _Complex`\n- im Speicher Realteil + Imaginärteil → doppelte Größe\n- `<complex.h>`: `I` (imaginäre Einheit), `cabs`, `carg`, `csin` …',
+        ex: '#include <complex.h>\n// z = 1 + 2i\ndouble _Complex z = 1.0 + 2.0 * I;\nprintf("%zu\\n", sizeof z);   // 16',
+      },
+      {
         term: 'sizeof-Operator',
         def: '- liefert die Größe eines Typs oder einer Variable in Byte\n- ist ein **Operator**, keine Funktion: der Compiler setzt den Wert schon beim Übersetzen ein\n- Ergebnistyp `size_t`, Ausgabe mit `%zu`',
         ex: 'short s = 0xffff;\nprintf("%zu\\n", sizeof s);         // 2\nprintf("%zu\\n", sizeof(double));   // 8',
       },
       {
+        term: 'Bezeichner: Regeln',
+        def: '- erlaubt: Buchstaben, Ziffern, `_`, seit C23 auch Unicode (`äbc`)\n- **erstes Zeichen keine Ziffer**, sonst nicht von Literalen wie `5u` zu unterscheiden\n- nicht erlaubt: `-`, `*`, `?`, Leerzeichen\n- **reserviert:** Beginn mit `__` oder `_` + Großbuchstabe (`__x`, `_Abc`)\n- keine Schlüsselwörter, Groß-/Kleinschreibung zählt',
+        ex: 'int _ab_c;   // ok\nint ab4c;    // ok\nint 4abc;    // Fehler\nint _ab-c;   // Fehler\nint __abc;   // reserviert',
+      },
+      {
         term: 'Literale: Schreibweisen',
         def: '- `123`, `-5`: dezimal (`int`)\n- `0x7b`: hexadezimal, `0173`: oktal (führende 0!), `0b1010`: binär (C23)\n- Suffixe: `123u` unsigned, `123L` long, `123LL` long long\n- `3.14`, `1e-3`: `double`; `2.5f`: `float`\n- `\'A\'`: Zeichen, Wert = ASCII-Code 65 (Typ `int`)\n- `"Hallo"`: Zeichenkette, endet automatisch mit `\'\\0\'`',
         ex: 'int a = 0x7b;    // 123\nint b = 0173;    // 123 (oktal!)\nint c = \'A\';     // 65',
+      },
+      {
+        term: 'Typ eines Ganzzahl-Literals',
+        def: '- Der Compiler nimmt den **kleinsten passenden Typ**, beginnend bei `int`\n- Hex/Oktal/Binär dürfen auch vorzeichenlos werden: `0xffffffff` → `unsigned int`\n- Suffixe: `u` unsigned, `l` long, `ll` long long, `wb` `_BitInt(N)` (kombinierbar: `ull`)\n- Gerechnet wird mit den Typen **rechts** vom `=`',
+        ex: '// int-Rechnung: Überlauf → 0x1\nint a = 0x12345678 * 0x12345678\n        / 0x12345678;\n\n// mit Suffix LL: richtig\nlong long c = 0x75b2d0a5LL\n            + 0xfc892401LL;\n// c = 0x1723bf4a6',
+      },
+      {
+        term: 'Zifferntrenner und Präfix-Fallen',
+        def: '- `\'` als Zifferntrenner seit C23: `123\'456` = 123456\n- `0b…` für binär seit C23\n- **führende 0 = oktal:** `010` ist 8!\n- ohne `-std=c23` hält ein älterer Compiler `\'` für den Beginn eines Zeichenliterals',
+        ex: 'int a = 1\'000\'000;   // C23\nint b = 0b01111011;  // 123\nint c = 010;         // 8',
+      },
+      {
+        term: 'Gleitkomma-Literale: e und p',
+        def: '- Ein Punkt **oder** ein Exponent macht ein Literal zur Gleitkommazahl\n- `e`: Exponent zur Basis **10** (`1.6e-19`)\n- hexadezimal mit `0x…p…`: Exponent zur Basis **2**, nicht 16!\n- Standardtyp `double`, Suffix `f` → `float`, `L` → `long double`',
+        ex: 'double e = 1.602176634e-19;\nfloat  a = 0xABC.Dp0;    // 2748.8125\nfloat  b = 0xABC.Dp4;    // a · 2^4\ndouble pi = 0x1.921fb54442d18p1;',
+      },
+      {
+        term: 'Zeichen- und String-Literale mit Präfix',
+        def: '- `\'A\'`: ein Zeichen, Typ `int`; `\'ä\'` geht nicht (zu groß)\n- `"ä"`: geht, 3 Byte (2 für ä in UTF-8 + `\'\\0\'`)\n- Präfixe: `u8` UTF-8 (`char8_t`), `u` UTF-16 (`char16_t`), `U` UTF-32 (`char32_t`), `L` `wchar_t` (Windows 16, Linux 32 Bit)',
+        ex: 'sizeof "a"    // 2\nsizeof "ä"    // 3\nsizeof u"ä"   // 4\nsizeof U"ä"   // 8',
+      },
+      {
+        term: 'UTF-8-Codierung',
+        def: '- 1 bis 4 Byte pro Zeichen, ASCII (0x00–0x7F) bleibt 1 Byte\n- 2 Byte: `110xxxxx 10xxxxxx` (bis U+07FF)\n- 3 Byte: `1110xxxx 10xxxxxx 10xxxxxx` (bis U+FFFF)\n- 4 Byte: `11110xxx` + drei Folgebytes\n- Folgebytes beginnen immer mit `10`',
+        ex: '\'a\'  U+0061 → 61\n\'ä\'  U+00E4 → C3 A4\n\'ß\'  U+00DF → C3 9F\nprintf("%s\\n", "\\xc3\\x9f");   // ß',
       },
       {
         term: 'printf: Formatspezifizierer',
@@ -597,6 +667,36 @@ window.DECKS = [
         term: 'printf: Breite, Flags, Genauigkeit',
         def: '- **Breite** `%5d`: mindestens 5 Zeichen, rechtsbündig\n- **Flags:** `-` linksbündig, `0` mit Nullen auffüllen, `+` Vorzeichen immer, `#` `0x` voranstellen\n- **Genauigkeit** `.n`: bei `%f` Nachkommastellen, bei `%d` Mindestanzahl Ziffern, bei `%s` maximale Zeichenzahl',
         ex: 'printf("[%5d]", 12);        // [   12]\nprintf("[%-5d]", 12);       // [12   ]\nprintf("[%05d]", 12);       // [00012]\nprintf("[%+d]", 12);        // [+12]\nprintf("[%#x]", 128);       // [0x80]\nprintf("[%8.2f]", 1.41421); // [    1.41]\nprintf("[%.2s]", "Hallo");  // [Ha]',
+      },
+      {
+        term: 'printf: Aufbau eines Platzhalters',
+        def: '`%` `[Flags]` `[Breite]` `[.Genauigkeit]` `[Länge]` `Spezifizierer`\n- Reihenfolge fest\n- nur `%` und Spezifizierer sind Pflicht\n- **Flags** gestalten, **Breite** reserviert Platz, **Genauigkeit** regelt den Detailgrad, **Länge** nennt die Größe des Arguments, **Spezifizierer** die Darstellungsart',
+        ex: '%#08x  →  %  #0  8  –  –  x\n%+.8d  →  %  +   –  .8 –  d\n%hhx   →  %  –   –  –  hh x',
+      },
+      {
+        term: 'printf-Flags',
+        def: '- `-` linksbündig\n- `+` Vorzeichen immer zeigen\n- `0` mit Nullen statt Leerzeichen auffüllen\n- `#` `0x` (hex) bzw. `0` (oktal) voranstellen\n- Leerzeichen: bei positiven Zahlen Leerzeichen statt `+`\n- mehrere Flags kombinierbar',
+        ex: 'printf("[%-5d]", 12);   // [12   ]\nprintf("[%+d]", 12);    // [+12]\nprintf("[%05d]", 12);   // [00012]\nprintf("[%#x]", 123);   // [0x7b]',
+      },
+      {
+        term: 'printf: Breite vs. Genauigkeit',
+        def: '- **Breite** = Mindestanzahl **aller** Zeichen (inkl. Vorzeichen und `0x`), nie abschneiden\n- **Genauigkeit** zählt nur die **Ziffern** (bei `d x o u`), bei `f` die Nachkommastellen, bei `s` die maximale Zeichenzahl\n- `0x` als Text im Format zählt **nicht** zur Breite, das von `#` erzeugte schon',
+        ex: 'printf("%+08d\\n", 12);  // +0000012\nprintf("%+.8d\\n", 12);  // +00000012\nprintf("%#08x\\n", 123);  // 0x00007b\nprintf("%#.8x\\n", 123);  // 0x0000007b\nprintf("0x%08x\\n", 123); // 0x0000007b',
+      },
+      {
+        term: 'printf: Längenangaben',
+        def: 'Länge + Spezifizierer bestimmen, welchen Typ printf erwartet:\n- `hh`: char · `h`: short · ohne: int · `l`: long · `ll`: long long\n- `z`: size_t · `L` (mit f): long double\n- mit `d` vorzeichenbehaftet, mit `u x o` vorzeichenlos',
+        ex: 'char b = 0xff;\nprintf("%x\\n", b);     // ffffffff\nprintf("%hhx\\n", b);   // ff\nprintf("%lld\\n", 5LL);  // 5',
+      },
+      {
+        term: 'Umwandlungsspezifizierer, Typspezifizierer, Cast',
+        def: '- **Umwandlungsspezifizierer** (`d`, `x`, …): steht im Format-String, sagt **wie** ausgegeben wird\n- **Typspezifizierer** (`int`, `unsigned`, `_BitInt(12)`): steht in einer Deklaration, legt fest, **was** gespeichert wird\n- **Cast** `(TYP) Wert`: wandelt ein Argument um, steht **außerhalb** des Format-Strings',
+        ex: '// Typspezifizierer: unsigned _BitInt(12)\nunsigned _BitInt(12) c = 2;\n\n// Umwandlungsspez.: %#x\n// Cast: (unsigned int)\nprintf("%#x\\n", (unsigned int) c);',
+      },
+      {
+        term: 'printf: %n',
+        def: '- gibt **nichts** aus\n- schreibt die Anzahl der bisher ausgegebenen Zeichen in die Variable, deren Adresse übergeben wird (`int *`)\n- Sicherheitslücke bei ungeprüften Format-Strings → unter Windows oft gesperrt',
+        ex: 'int a, b;\nprintf("Ha%nllo%n\\n", &a, &b);\n// Ausgabe: Hallo\n// a = 2, b = 5',
       },
       {
         term: 'Integer Promotion bei printf',
@@ -784,7 +884,7 @@ window.DECKS = [
       },
       {
         term: 'Häufige Syntaxfehler',
-        def: '- `;` vergessen, oder `;` direkt nach `if (…)` / `for (…)` → leerer Rumpf\n- `=` statt `==`: `if (x = 0)` ist immer falsch und überschreibt x\n- Ganzzahldivision: `1 / 2` ist 0, richtig `1.0 / 2`\n- falscher Formatspezifizierer: `printf("%d", 3.5)` gibt Unsinn aus\n- `&` bei scanf vergessen\n- Array-Grenze überschritten: `i <= n` statt `i < n`\n- Header vergessen: printf ohne `#include <stdio.h>`\n- Variable vor der Initialisierung gelesen\n- `break` im `switch` vergessen',
+        def: '- `;` vergessen, oder `;` direkt nach `if (…)` / `for (…)` → leerer Rumpf\n- `=` statt `==`: `if (x = 0)` ist immer falsch und überschreibt x\n- Ganzzahldivision: `1 / 2` ist 0, richtig `1.0 / 2`\n- falscher Formatspezifizierer: `printf("%d", 3.5)` gibt Unsinn aus\n- `&` bei scanf vergessen\n- Array-Grenze überschritten: `i <= n` statt `i < n`\n- Header vergessen: printf ohne `#include <stdio.h>`\n- Variable vor der Initialisierung gelesen\n- `break` im `switch` vergessen\n- Überlauf, weil Literale ohne Suffix als `int` gerechnet werden\n- Ganzzahltyp für Kommazahlen: `long a = 1.5;` speichert 1\n- `_BitInt` ohne Cast an printf übergeben\n- `%s` mit einem Zeichen statt String → Absturz',
         ex: 'for (int i = 0; i < 3; i++);  // leerer Rumpf!\n    printf("x");              // nur einmal',
       },
       {
