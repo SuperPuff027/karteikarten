@@ -702,9 +702,9 @@ window.SUMMARIES = [
       {
         "id": "zf-programmieren-c-syntax",
         "name": "C-Syntax-Überblick",
-        "description": "Die wichtigste C-Syntax zum Lernen, Skript Kapitel 2–5: jeder Abschnitt mit „Kurz erklärt“ (was und wozu), Code, Merke- und Klausurfallen-Kästen. Neu: Datentypen und Literale aus Kapitel 5, printf mit farbigen Bausteinen.",
+        "description": "Die wichtigste C-Syntax zum Lernen, Skript Kapitel 2–5: jeder Abschnitt mit „Kurz erklärt“ (was und wozu), Code, Merke- und Klausurfallen-Kästen. Mit Datentypen und Literalen aus Kapitel 5, printf mit farbigen Bausteinen, allen Formaten aus den Aufgaben, Schlüsselwörtern und Tabellen für Terminal, Compiler, git und VS Code.",
         "dir": "zusammenfassungen/programmieren/c-syntax/",
-        "pages": 11,
+        "pages": 15,
         "width": 1241,
         "height": 1754,
         "pdf": "zusammenfassungen/programmieren/c-syntax/C-Syntax_Ueberblick.pdf",
@@ -726,7 +726,7 @@ window.SUMMARIES = [
           ],
           [
             0,
-            2,
+            3,
             "3 Variablen und Datentypen"
           ],
           [
@@ -741,12 +741,12 @@ window.SUMMARIES = [
           ],
           [
             1,
-            3,
+            4,
             "3.3 Gleitkommatypen"
           ],
           [
             1,
-            3,
+            4,
             "3.4 bool, _BitInt(N), _Complex"
           ],
           [
@@ -756,117 +756,147 @@ window.SUMMARIES = [
           ],
           [
             0,
-            4,
+            5,
             "4 Bezeichner (Namen)"
           ],
           [
+            1,
+            5,
+            "4.1 Schlüsselwörter (C23) – nicht als Namen erlaubt"
+          ],
+          [
             0,
-            4,
+            5,
             "5 Literale"
           ],
           [
             1,
-            4,
+            6,
             "5.1 Ganzzahl-Literale"
           ],
           [
             1,
-            5,
+            6,
             "5.2 Gleitkomma-Literale"
           ],
           [
             1,
-            5,
+            6,
             "5.3 Zeichen und Zeichenketten"
           ],
           [
             0,
-            5,
+            7,
             "6 Ausgabe mit printf"
           ],
           [
             1,
-            5,
+            7,
             "6.1 Aufbau eines Platzhalters"
           ],
           [
             1,
-            6,
+            7,
             "6.2 Die Bausteine im Detail"
           ],
           [
             1,
-            6,
+            7,
             "6.3 Beispiele in Bausteine zerlegt"
           ],
           [
             1,
-            7,
+            8,
             "6.4 Spezifizierer und erwarteter Typ"
           ],
           [
+            1,
+            8,
+            "6.5 Weitere Formate aus den Aufgaben"
+          ],
+          [
             0,
-            7,
+            9,
             "7 Escape-Sequenzen"
           ],
           [
             0,
-            7,
+            9,
             "8 Eingabe mit scanf"
           ],
           [
             0,
-            8,
+            10,
             "9 Operatoren"
           ],
           [
             0,
-            8,
+            10,
             "10 Kontrollstrukturen"
           ],
           [
             0,
-            9,
+            11,
             "11 Funktionen"
           ],
           [
             0,
-            9,
+            11,
             "12 Arrays und Zeichenketten"
           ],
           [
             0,
-            9,
+            12,
             "13 Zeiger"
           ],
           [
             0,
-            10,
+            12,
             "14 Strukturen"
           ],
           [
             0,
-            10,
+            12,
             "15 Dynamischer Speicher (Heap)"
           ],
           [
             0,
-            10,
+            13,
             "16 Präprozessor"
           ],
           [
             0,
-            10,
+            13,
             "17 Wichtige Header"
           ],
           [
             0,
-            11,
-            "18 Shell-Befehle für das Praktikum"
+            14,
+            "18 Werkzeuge: Terminal, Compiler, git, VS Code"
+          ],
+          [
+            1,
+            14,
+            "18.1 Terminal (Shell)"
+          ],
+          [
+            1,
+            14,
+            "18.2 Compiler"
+          ],
+          [
+            1,
+            14,
+            "18.3 git"
+          ],
+          [
+            1,
+            14,
+            "18.4 VS Code"
           ],
           [
             0,
-            11,
+            15,
             "19 Typische Fehler"
           ]
         ]
