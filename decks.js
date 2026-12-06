@@ -14,9 +14,9 @@ window.DECKS = [
     id: 'programmierpraktikum',
     name: 'Programmierpraktikum',
     color: 'sky',
-    description: 'Skripte S. 13–156: das Wichtigste fürs Programmieren – Computer-Modell, Toolchain, git & Shell, Funktionen, printf, Datentypen und Literale – plus C-Syntax-Übersicht.',
+    description: 'Skripte S. 13–156. Skript: Kapitel 2–5 (Computer-Modell, Toolchain, Funktionen, printf, Datentypen und Literale). Syntax: C-Syntax nach Themen zum Nachschlagen und Üben.',
     cards: [
-      { chapter: '2 Computer-Modelle und Programmausführung' },
+      { chapter: '2 Computer-Modelle und Programmausführung', group: 'Skript' },
       {
         term: 'Befehl',
         def: 'Enthält die Information, welche Daten (Quelloperanden) wie verarbeitet werden (Operation) und wohin das Ergebnis geschrieben wird (Zieloperand).',
@@ -117,7 +117,7 @@ window.DECKS = [
         ex: "cd /home/ab12cde/Code   # absolut\ncd Code                  # relativ",
       },
 
-      { chapter: '3 Programmieren auf Hochsprachen-Ebene' },
+      { chapter: '3 Programmieren auf Hochsprachen-Ebene', group: 'Skript' },
       {
         term: 'Hochsprache',
         def: 'Programmiersprache auf höherer Abstraktionsebene als Maschinencode, z. B. C.\n- Code unabhängig von der Hardware schreibbar\n- automatisch für verschiedene Prozessoren übersetzbar',
@@ -259,7 +259,7 @@ window.DECKS = [
         ex: "clang -o p p.c && ./p",
       },
 
-      { chapter: '4 Programm-Strukturierung mit Funktionen' },
+      { chapter: '4 Programm-Strukturierung mit Funktionen', group: 'Skript' },
       {
         term: 'Funktion',
         def: 'Fasst die Anweisungen zur Lösung einer abgrenzbaren Teilaufgabe in einem zusammenhängenden Speicherbereich zusammen; bildet Eingangswerte auf Ausgangswerte ab.',
@@ -537,7 +537,129 @@ window.DECKS = [
         def: 'Beginnt mit `//`; alles bis zum Zeilenende wird ignoriert.\n- kein Verschachtelungsproblem → meist vorzuziehen',
         ex: "x++;  // bis Zeilenende",
       },
-      { chapter: 'C-Syntax' },
+      { chapter: '5 Datentypen und Variable', group: 'Skript' },
+      {
+        term: 'Objekt und Objektbezeichner',
+        def: '- **Objekt:** zusammenhängender Speicherbereich, dessen Inhalt einen Wert eines bestimmten Typs darstellt\n- **Objektbezeichner:** Name, über den man das Objekt anspricht, umgangssprachlich **Variable**\n- Register sind auf C-Ebene nicht sichtbar: Laden und Speichern erledigt der Compiler',
+      },
+      {
+        term: 'Was der Datentyp festlegt',
+        def: '- **Größe:** wie viele Bytes aus dem Speicher gelesen werden\n- **Codierung:** wie aus den Bits der Wert entsteht\n- daraus folgt der Maschinenbefehl: z. B. `ADD` für Ganzzahlen, `FADD` für Gleitkomma (Exponenten angleichen, Mantisse schieben)',
+        ex: 'a = b + c;   // int    → ADD\n             // double → FADD',
+      },
+      {
+        term: 'Definition = Deklaration + Speicher',
+        def: '- **Deklaration:** Name mit Typ ankündigen\n- **Definition:** zusätzlich Speicher reservieren (lokal: auf dem Stack)\n- jede Definition ist eine Deklaration, nicht umgekehrt\n- `extern`: Deklaration ohne Definition',
+      },
+      {
+        term: 'Wann geht nur Initialisierung?',
+        def: '- **Konstanten** (`const`): Zuweisung danach ist ein Fehler\n- **Arrays und Strukturen:** Initialisierungsliste nur bei der Definition\n- Teil-Initialisierung: Rest wird 0\n- designierte Initialisierung: `[1] = 1` bzw. `.x = 1`',
+        ex: 'const int a = 123;   // ok\nconst int b;\nb = 123;             // Fehler\nint c[3] = {1};      // {1, 0, 0}',
+      },
+      {
+        term: 'Little Endian',
+        def: 'Das **niederwertigste** Byte steht an der niedrigsten Adresse, also an der Adresse, über die die Zahl angesprochen wird.\n- x86-64 und meist ARM\n- Gegenteil: **Big Endian** (höchstwertiges Byte zuerst)',
+        ex: 'int a = 0x12345678;\n// Adresse  +0  +1  +2  +3\n// Inhalt    78  56  34  12',
+      },
+      {
+        term: 'Zeichenkette im Speicher',
+        def: '- Array aus `char`, Zeichen direkt hintereinander\n- am Ende die **terminierende Null** `\'\\0\'`\n- `char a[] = "Hallo";` reserviert 6 Byte (Compiler zählt selbst)\n- der Name `a` steht für die **Adresse des ersten Zeichens**',
+        ex: '// \'H\' \'a\' \'l\' \'l\' \'o\' \'\\0\'\n//  48  61  6c  6c  6f  00',
+      },
+      {
+        term: 'Basisadresse + Offset',
+        def: '- Zugriff auf Array-Elemente: Adresse des ersten Elements + Offset 0, 1, 2 …\n- `a[3]` liest das Zeichen an Adresse `a + 3`\n- eine Adresse, die „auf etwas zeigt“, heißt **Zeiger**',
+        ex: 'char a[] = "Hallo";\na[3]   // \'l\' an Adresse a + 3',
+      },
+      {
+        term: 'Warum die terminierende Null?',
+        def: '- Funktionen wie `printf` bekommen nur den **Zeiger** auf das erste Zeichen\n- sie lesen weiter, bis sie auf `0` treffen → so kennen sie das Ende\n- 0 ist kein druckbares Zeichen und in Hardware leicht zu erkennen (NOR-Gatter)',
+      },
+      {
+        term: 'Mindestgrößen und ABI',
+        def: '- Der Standard nennt nur Mindestgrößen (`<limits.h>`): char 8, short 16, int 16, long 32, long long 64 Bit\n- die echten Größen stehen im **ABI** der Plattform\n- `sizeof(char) ≤ sizeof(short) ≤ sizeof(int) ≤ sizeof(long) ≤ sizeof(long long)`\n- Beispiel: `long` unter Linux 64, unter Windows 32 Bit',
+      },
+      {
+        term: 'Gleitkommazahl: was wird gespeichert?',
+        def: '- Binärzahl wird auf die Form $1{,}f$ gebracht (Komma verschieben)\n- gespeichert: **Vorzeichen**, Bruchteil **f** und **Exponent** (+ Offset)\n- Mindestgenauigkeit laut Standard: `float` 6, `double`/`long double` 10 Dezimalstellen, Exponent ±37\n- `sizeof(float) ≤ sizeof(double) ≤ sizeof(long double)`',
+      },
+      {
+        term: 'bool: Entwicklung in C',
+        def: '- C89/C90: nur Ganzzahlen (0 = falsch, sonst wahr)\n- C99: Typ `_Bool`, dazu `<stdbool.h>` mit `bool`, `true`, `false`\n- **C23:** `bool`, `true`, `false` sind Schlüsselwörter\n- ältere Voreinstellung im Compiler → mit `-std=c23` übersetzen',
+      },
+      {
+        term: '_BitInt(N): wozu?',
+        def: 'Ganzzahl mit genau N Bit (C23), N muss zur Compile-Zeit feststehen.\n- Register mit ungewöhnlicher Breite (z. B. 10-Bit-A/D-Wandler)\n- bitweise definierte Datenstrukturen\n- Kryptographie mit festen Wortbreiten',
+      },
+      {
+        term: '_BitInt(N): was macht der Compiler?',
+        def: '- rechnet mit dem nächstgrößeren Standardtyp (8/16/32/64 Bit)\n- fügt Befehle hinzu (z. B. Maskierung mit UND), damit das Ergebnis im N-Bit-Bereich bleibt\n- das konnte man vorher von Hand: `_BitInt` verlagert die Arbeit nur in den Compiler\n- `sizeof` liefert ganze Bytes; bei N > 64 eine Struktur',
+        ex: '_BitInt(4) b = 6;\nb = b + 4;   // 1010 → -6\n// von Hand: (6 + 4) & 0xf',
+      },
+      {
+        term: '_Complex und _Imaginary',
+        def: '- `_Complex`: Realteil, direkt dahinter Imaginärteil → doppelte Größe\n- `<complex.h>`: `I`, `cabs` (Betrag), `carg` (Phase), `csin` …\n- seit C11 nur „conditional feature“, also optional\n- `_Imaginary` (rein imaginär) ist nur reserviert, meist nicht umgesetzt',
+      },
+      {
+        term: 'Dezimale Gleitkommazahlen: warum?',
+        def: '- 1.1 ist binär ein unendlicher Bruch → mit 64 Bit nur genähert\n- `_Decimal32/64/128` (C23) codieren die Dezimalstellen bitweise → exakt\n- ohne eigene Rechenwerke rechnet der Compiler in Software\n- bisher z. B. gcc auf x64-Linux, nicht clang',
+        ex: '1.1 * 1.1 == 1.21          // double: falsch\n1.1DD * 1.1DD == 1.21DD    // _Decimal64: wahr',
+      },
+      {
+        term: 'Bezeichner und Unicode (C23)',
+        def: '- seit C23 sind Unicode-Zeichen in Namen erlaubt: `int äöüß;`\n- erstes Zeichen aus der Klasse **XID_Start**, Folgezeichen aus **XID_Continue** (Unicode-Anhang 31)\n- zusammengesetzte Zeichen gelten als gleich: à als `C3 A0` oder als a + Akzent `61 CC 80` ist derselbe Name',
+      },
+      {
+        term: 'Bezeichner: wie viele Zeichen zählen?',
+        def: '- Länge ist nicht begrenzt\n- unterschieden werden mindestens die ersten **63** Zeichen bei internen Bezeichnern (innerhalb einer Datei)\n- und die ersten **31** bei externen (global, über Dateien hinweg)',
+      },
+      {
+        term: 'Literal',
+        def: 'Ein Wert, der als Zeichenfolge direkt im Quelltext steht (lat. *littera* = Buchstabe).\n- Syntaxregeln (Punkt, Präfix, Suffix) legen Typ und Basis fest\n- im Quelltext ASCII-Zeichen, im fertigen Programm Binärzahl',
+        ex: 'int a = 123;\n// Quelltext: 31 32 33\n// Programm:  mov w8, #0x7b',
+      },
+      {
+        term: 'Präfix und Suffix',
+        def: '- **Präfix** (lat. *prae* = vor): vorne angeheftet, legt die **Basis** fest: `0` oktal, `0x` hex, `0b` binär\n- **Suffix**: hinten angehängt, legt die **Typklasse** fest: `u`, `l`, `ll`, `wb`; bei Gleitkomma `f`, `l`, `df`, `dd`, `dl`',
+      },
+      {
+        term: 'Warum ein Suffix?',
+        def: '- **Überlauf:** Der Literal-Typ bestimmt, in welcher Breite gerechnet wird\n- **Portabilität:** Wortbreiten sind ABI-abhängig → `<stdint.h>` mit `int32_t`, `uint64_t` (`_t` = type) und Makros `INT32_C`, `UINT64_C` (`_C` = constant)',
+        ex: '0x12345678  * 0x12345678  / 0x12345678   // 0x1\n0x12345678L * 0x12345678L / 0x12345678L  // ok (Linux)',
+      },
+      {
+        term: 'Codepoint und Codeunit',
+        def: '- **Codepoint:** eindeutige Nummer eines Unicode-Zeichens, 0 bis `0x10FFFF` (z. B. `U+00E4` = ä)\n- **Codeunit:** kleinste Speichereinheit einer Codierung: 8 Bit (UTF-8), 16 Bit (UTF-16), 32 Bit (UTF-32)',
+      },
+      {
+        term: 'UTF-8',
+        def: '- variable Länge: 1 bis 4 Byte\n- ASCII (`0x00`–`0x7F`): 1 Byte, MSB = 0\n- erstes Byte: Anzahl führender Einsen = Anzahl Bytes (`110…`, `1110…`, `11110…`)\n- Folgebytes beginnen mit `10`',
+        ex: 'a  U+0061  → 61\nä  U+00E4  → C3 A4\nα  U+03B1  → CE B1\n😀 U+1F600 → F0 9F 98 80',
+      },
+      {
+        term: 'UTF-16 und Surrogate-Paare',
+        def: '- `U+0000`–`U+D7FF` und `U+E000`–`U+FFFD`: direkt ein 16-Bit-Wort\n- `U+D800`–`U+DFFF` sind reserviert für Surrogate\n- ab `U+10000`: zwei Wörter $W_1$, $W_2$',
+        more: '1. $U\' = U - \\mathtt{0x10000}$ (20 Bit)\n2. $W_1 = \\mathtt{0xD800} + (U\' \\gg 10)$\n3. $W_2 = \\mathtt{0xDC00} + (U\' \\,\\&\\, \\mathtt{0x3FF})$\n\nBeispiel 😀 `U+1F600`: $U\' = \\mathtt{0xF600}$, $W_1 = \\mathtt{0xD83D}$, $W_2 = \\mathtt{0xDE00}$ → Little Endian `3D D8 00 DE`',
+        moreLabel: 'Berechnung',
+      },
+      {
+        term: 'Byte-Reihenfolge bei Text, BOM',
+        def: '- Mehrbyte-Codeunits werden in der Endianness der CPU gespeichert (x86-64: Little Endian)\n- ä in UTF-16LE: `E4 00`, in UTF-16BE: `00 E4`\n- Surrogate-Paar: $W_1$ bleibt vor $W_2$, nur die Bytes **innerhalb** jedes Wortes tauschen\n- **BOM** am Dateianfang: UTF-16LE `FF FE`, UTF-16BE `FE FF`, UTF-32LE `FF FE 00 00`, UTF-32BE `00 00 FE FF`',
+      },
+      {
+        term: 'Zeichenliteral ohne Präfix',
+        def: '- Typ `int` („integer character constant“), 4 Byte\n- `\'abcd\'` ist erlaubt: 4 Zeichen in einem `int`, aber **kein** String\n- `\'ä\'`, `\'α\'`: Fehler „character too large“ (braucht mehr als 1 Byte)',
+      },
+      {
+        term: 'Zeichenliterale mit Präfix',
+        def: '- `u8\'a\'`: `char8_t` (C23), 1 Byte → nur ASCII\n- `u\'ä\'`: `char16_t`, 2 Byte, UTF-16 → kein Smiley (bräuchte 2 Wörter)\n- `U\'😀\'`: `char32_t`, 4 Byte, UTF-32 → alles\n- `L\'ä\'`: `wchar_t`, Linux/macOS 4, Windows 2 Byte\n- Header: `<uchar.h>` bzw. `<wchar.h>`',
+      },
+      {
+        term: 'Größe eines String-Literals',
+        def: '(Anzahl Codeunits + 1 für `\'\\0\'`) · Größe einer Codeunit\n- ohne Präfix / `u8`: UTF-8, 1 Byte\n- `u`: UTF-16, 2 Byte\n- `U`: UTF-32, 4 Byte\n- `L`: wie `U` unter Linux',
+        ex: 'sizeof "ä"      // 3  (C3 A4 00)\nsizeof u"abcd"  // 10 ((4 + 1) · 2)\nsizeof U"ä"     // 8\nsizeof "😀"      // 5',
+      },
+      { chapter: 'Grundgerüst und Kommentare', group: 'Syntax' },
       {
         term: 'Grundgerüst eines C-Programms',
         def: '- `#include <datei.h>`: Präprozessor fügt den Header ein (zur Compile-Zeit)\n- `int main(void)`: Einsprungspunkt, Rückgabetyp immer `int`, `void` = keine Parameter\n- `{ … }`: Block, hier der Funktionsrumpf\n- `;` beendet jede Anweisung\n- `return 0;` meldet Erfolg (darf seit C99 fehlen → automatisch 0)\n\nÜbersetzen: `clang -o p p.c` (oder `gcc`), starten: `./p`, Rückgabewert: `echo $?`',
@@ -558,6 +680,7 @@ window.DECKS = [
         def: '- `//` Zeilenkommentar: gilt bis zum Zeilenende\n- `/* … */` Blockkommentar: über mehrere Zeilen, **nicht schachtelbar** – das erste `*/` beendet ihn\n- der Compiler ersetzt jeden Kommentar durch ein Leerzeichen',
         ex: '// Zeilenkommentar\n/* Blockkommentar:\n   über mehrere Zeilen */\nint/* x */a;    // wird zu: int a;',
       },
+      { chapter: 'Variablen und Datentypen', group: 'Syntax' },
       {
         term: 'Deklaration, Definition, Initialisierung',
         def: '- **Deklaration + Definition:** Typ festlegen und Speicher reservieren\n- **Initialisierung:** Startwert direkt bei der Definition\n- **Zuweisung:** Wert später mit `=` ändern\n- nicht initialisierte lokale Variablen haben einen **unbestimmten** Wert → vor dem Lesen immer initialisieren',
@@ -629,6 +752,11 @@ window.DECKS = [
         ex: 'int _ab_c;   // ok\nint ab4c;    // ok\nint 4abc;    // Fehler\nint _ab-c;   // Fehler\nint __abc;   // reserviert',
       },
       {
+        term: 'Schlüsselwörter (C23)',
+        def: 'Dürfen nicht als Namen verwendet werden, u. a.:\n- Typen: `void char short int long float double signed unsigned bool _BitInt _Complex _Decimal32/64/128`\n- Steuerung: `if else switch case default for while do break continue goto return`\n- sonst: `const constexpr static extern auto register volatile inline sizeof typedef typeof struct union enum true false nullptr alignas alignof static_assert thread_local`\n- alte Schreibweisen ebenfalls verboten: `_Bool`, `_Alignas`, `_Static_assert` …',
+      },
+      { chapter: 'Literale und Zeichen', group: 'Syntax' },
+      {
         term: 'Literale: Schreibweisen',
         def: '- `123`, `-5`: dezimal (`int`)\n- `0x7b`: hexadezimal, `0173`: oktal (führende 0!), `0b1010`: binär (C23)\n- Suffixe: `123u` unsigned, `123L` long, `123LL` long long\n- `3.14`, `1e-3`: `double`; `2.5f`: `float`\n- `\'A\'`: Zeichen, Wert = ASCII-Code 65 (Typ `int`)\n- `"Hallo"`: Zeichenkette, endet automatisch mit `\'\\0\'`',
         ex: 'int a = 0x7b;    // 123\nint b = 0173;    // 123 (oktal!)\nint c = \'A\';     // 65',
@@ -658,6 +786,7 @@ window.DECKS = [
         def: '- 1 bis 4 Byte pro Zeichen, ASCII (0x00–0x7F) bleibt 1 Byte\n- 2 Byte: `110xxxxx 10xxxxxx` (bis U+07FF)\n- 3 Byte: `1110xxxx 10xxxxxx 10xxxxxx` (bis U+FFFF)\n- 4 Byte: `11110xxx` + drei Folgebytes\n- Folgebytes beginnen immer mit `10`',
         ex: '\'a\'  U+0061 → 61\n\'ä\'  U+00E4 → C3 A4\n\'ß\'  U+00DF → C3 9F\nprintf("%s\\n", "\\xc3\\x9f");   // ß',
       },
+      { chapter: 'printf, scanf, Escapes', group: 'Syntax' },
       {
         term: 'printf: Formatspezifizierer',
         def: 'Aufbau: `%[Flags][Breite][.Genauigkeit][Länge]Spezifizierer`\n- `%d`/`%i` int, `%u` unsigned, `%x` hex, `%o` oktal, `%b` binär (C23)\n- `%f` double, `%e` Exponentialform, `%g` das Kürzere aus f und e\n- `%c` Zeichen, `%s` Zeichenkette, `%p` Adresse, `%zu` size_t, `%%` das Zeichen %\n- Längen: `hh` char, `h` short, `l` long, `ll` long long, `z` size_t, `L` long double',
@@ -699,6 +828,11 @@ window.DECKS = [
         ex: 'int a, b;\nprintf("Ha%nllo%n\\n", &a, &b);\n// Ausgabe: Hallo\n// a = 2, b = 5',
       },
       {
+        term: 'printf: Formate aus den Aufgaben',
+        def: '- `%X` hex groß, `%#o` oktal mit 0\n- `%hd` short, `%lld` / `%#llx` long long\n- `%lf` = `%f` in printf (bei scanf für double nötig)\n- `%.20lf` viele Nachkommastellen, z. B. um Rundungsfehler zu sehen\n- `%.9e` Exponentialform, `%Lf` long double',
+        ex: 'printf("%.9e\\n", 1.602176634e-19);\n// 1.602176634e-19\nprintf("%.20lf\\n", 1.1 * 1.1);\n// 1.21000000000000018652',
+      },
+      {
         term: 'Integer Promotion bei printf',
         def: '`char` und `short` werden an `printf` als `int` übergeben. Ein `char` mit Vorzeichen und Wert `0xff` ist −1 und wird dabei auf 32 Bit erweitert.\n\nAbhilfe: `unsigned char` verwenden oder `%hhx`.',
         ex: 'char b = 0xff;          // -1\nprintf("%x\\n", b);      // ffffffff\nprintf("%hhx\\n", b);    // ff',
@@ -713,6 +847,7 @@ window.DECKS = [
         def: 'Liest formatierte Eingaben von der Tastatur.\n- braucht die **Adresse** der Variablen (`&n`), sonst bekäme scanf nur eine Kopie\n- `double` braucht `%lf` (bei printf: `%f`)\n- Arrays ohne `&` übergeben, maximale Länge angeben\n- Rückgabewert = Anzahl erfolgreich gelesener Werte',
         ex: 'int n;\ndouble x;\nchar name[20];\nscanf("%d", &n);\nscanf("%lf", &x);\nscanf("%19s", name);   // max. 19 Zeichen + \'\\0\'',
       },
+      { chapter: 'Operatoren', group: 'Syntax' },
       {
         term: 'Arithmetische Operatoren',
         def: '- `+` `-` `*` `/`\n- `%`: Rest der Ganzzahldivision\n- `/` mit zwei Ganzzahlen schneidet die Nachkommastellen ab',
@@ -765,6 +900,7 @@ window.DECKS = [
         def: '- **explizit:** `(Typ) Ausdruck`\n- **implizit:** bei gemischten Typen wird auf den „größeren“ Typ erweitert (`int` + `double` → `double`)\n- `double` → `int` schneidet Nachkommastellen ab',
         ex: 'int a = 7, b = 2;\ndouble q = (double) a / b;  // 3.5\ndouble r = a / b;           // 3.0\nint n = (int) 3.9;          // 3',
       },
+      { chapter: 'Kontrollstrukturen', group: 'Syntax' },
       {
         term: 'if / else',
         def: '- Bedingung in runden Klammern\n- `else` optional, `else if` für weitere Fälle\n- geschweifte Klammern auch bei einer Anweisung empfohlen',
@@ -801,6 +937,7 @@ window.DECKS = [
         def: 'Schleife ohne Abbruchbedingung – typisch auf dem Mikrocontroller, wo das Programm nie enden soll. Verlassen nur mit `break` oder `return`.',
         ex: 'for (;;) {\n    // läuft für immer\n}\n\nwhile (1) {\n    // ebenso\n}',
       },
+      { chapter: 'Funktionen, Arrays, Zeiger, Strukturen', group: 'Syntax' },
       {
         term: 'Funktionen in C',
         def: '- **Prototyp:** Kopf + `;` – die Funktion muss vor ihrem Aufruf deklariert sein\n- **Definition:** Kopf + Rumpf\n- Argumente werden **kopiert** (call by value): die Funktion kann Variablen des Aufrufers nur über Zeiger ändern\n- lokale Variablen gibt es nur innerhalb der Funktion\n- kein Überladen: jeder Funktionsname nur einmal',
@@ -857,6 +994,7 @@ window.DECKS = [
         def: 'Dynamischer Speicher auf dem Heap (`<stdlib.h>`):\n- `malloc(Größe)` fordert Speicher an, liefert `NULL` bei Fehlschlag → immer prüfen\n- jedes `malloc` braucht genau ein `free`, sonst entsteht ein **Speicherleck**\n- nach `free` den Zeiger nicht mehr benutzen',
         ex: 'int *arr = malloc(n * sizeof(int));\nif (arr == NULL) {\n    return EXIT_FAILURE;\n}\narr[0] = 42;\nfree(arr);\narr = NULL;',
       },
+      { chapter: 'Präprozessor, Header, Werkzeuge', group: 'Syntax' },
       {
         term: 'Präprozessor-Anweisungen im Überblick',
         def: 'Beginnen mit `#`, enden **ohne** Semikolon, werden zur Compile-Zeit ausgeführt.\n- `#include <stdio.h>`: System-Header (spitze Klammern)\n- `#include "meins.h"`: eigener Header (Anführungszeichen)\n- `#define N 10`: Textersetzung\n- `#if`, `#ifdef`, `#endif`: bedingtes Übersetzen\n- `\\` am Zeilenende: Zeile geht in der nächsten weiter\n- `clang -E p.c` zeigt den Code nach dem Präprozessor',
@@ -882,6 +1020,21 @@ window.DECKS = [
         def: '- `git add .`: Änderungen vormerken (Staging-Area)\n- `git commit -m "Text"`: vorgemerkte Änderungen lokal speichern\n- `git pull --rebase`: neue Aufgaben vom Server holen',
         ex: '$ git add .\n$ git commit -m "Aufgabe 3 gelöst"\n$ git pull --rebase',
       },
+      {
+        term: 'gcc-Optionen',
+        def: '- `-o p`: Name der ausführbaren Datei\n- `-std=c23` / `-std=c17`: C-Standard wählen\n- `-E`: nur Präprozessor\n- `-Wall`: alle Warnungen\n- `-lm`: Mathe-Bibliothek (Linux)\n- `gcc --version`: Version (ab gcc 15 ist C23 Standard)',
+        ex: 'gcc -std=c23 -Wall -o p p.c\n./p',
+      },
+      {
+        term: 'git einrichten und Stand prüfen',
+        def: '- einmalig: `git config --global user.name "Name"` und `user.email "Mail"`\n- `git status`: geänderte Dateien\n- `git diff --stat @{u}`: alles, was von der Vorlage auf dem Server abweicht\n- `git log --oneline`: Verlauf\n- Blätteransicht mit `q` verlassen',
+        ex: 'cd ~/Code\ngit add .\ngit commit -m "Stand"\ngit pull --rebase',
+      },
+      {
+        term: 'VS Code-Tastenkürzel',
+        def: '- Strg + S: speichern\n- Strg + L: Zeile markieren\n- Strg + # (Strg + Shift + 7): auskommentieren\n- Strg + Shift + P: Befehlspalette (z. B. Hex Editor)\n- Strg + Shift + X: Erweiterungen\n- Strg + ö: Terminal',
+      },
+      { chapter: 'Typische Fehler und Begriffe', group: 'Syntax' },
       {
         term: 'Häufige Syntaxfehler',
         def: '- `;` vergessen, oder `;` direkt nach `if (…)` / `for (…)` → leerer Rumpf\n- `=` statt `==`: `if (x = 0)` ist immer falsch und überschreibt x\n- Ganzzahldivision: `1 / 2` ist 0, richtig `1.0 / 2`\n- falscher Formatspezifizierer: `printf("%d", 3.5)` gibt Unsinn aus\n- `&` bei scanf vergessen\n- Array-Grenze überschritten: `i <= n` statt `i < n`\n- Header vergessen: printf ohne `#include <stdio.h>`\n- Variable vor der Initialisierung gelesen\n- `break` im `switch` vergessen\n- Überlauf, weil Literale ohne Suffix als `int` gerechnet werden\n- Ganzzahltyp für Kommazahlen: `long a = 1.5;` speichert 1\n- `_BitInt` ohne Cast an printf übergeben\n- `%s` mit einem Zeichen statt String → Absturz',

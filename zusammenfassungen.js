@@ -565,7 +565,7 @@ window.SUMMARIES = [
     "id": "zf-programmieren",
     "name": "Programmieren",
     "color": "sky",
-    "description": "Programmieren in C (Modul Computertechnik und Programmieren): Skript-Zusammenfassung Kapitel 2–4, C-Syntax-Überblick und die Programmieraufgaben 04/05 ohne Lösungen.",
+    "description": "Programmieren in C (Modul Computertechnik und Programmieren): Skript-Zusammenfassungen Kapitel 2–4 und Kapitel 5, C-Syntax-Überblick und die Programmieraufgaben 04/05 ohne Lösungen.",
     "docs": [
       {
         "id": "zf-programmieren-zusammenfassung",
@@ -700,11 +700,148 @@ window.SUMMARIES = [
         ]
       },
       {
+        "id": "zf-programmieren-kapitel5",
+        "name": "Zusammenfassung Kapitel 5",
+        "description": "Skript S. 112–156, Datentypen und Variable: Objekte, Deklaration und Initialisierung, Typen im Speicher (Little Endian, Strings, Wortbreiten, bool, _BitInt, _Complex, _Decimal), Bezeichner, Literale und Unicode (UTF-8/16/32). Mit „Kurz erklärt“-Kästen, Klausurfallen, Fehlerliste des Skripts und Spickzettel.",
+        "dir": "zusammenfassungen/programmieren/kapitel5/",
+        "pages": 8,
+        "width": 1241,
+        "height": 1754,
+        "pdf": "zusammenfassungen/programmieren/kapitel5/Zusammenfassung_Kapitel5.pdf",
+        "toc": [
+          [
+            0,
+            1,
+            "5.1 Objekte und Variable"
+          ],
+          [
+            0,
+            2,
+            "5.2 Variablen-Deklaration und -Definition"
+          ],
+          [
+            0,
+            2,
+            "5.3 Initialisierung"
+          ],
+          [
+            0,
+            2,
+            "5.4 Typspezifizierer – Datentypen"
+          ],
+          [
+            1,
+            3,
+            "5.4.1 void"
+          ],
+          [
+            1,
+            3,
+            "5.4.2 Ganzzahltypen und Little Endian"
+          ],
+          [
+            1,
+            3,
+            "5.4.3 char, Zeichenketten und Zeiger"
+          ],
+          [
+            1,
+            3,
+            "5.4.4 Wortbreiten und sizeof"
+          ],
+          [
+            1,
+            3,
+            "5.4.5 Gleitkommatypen"
+          ],
+          [
+            1,
+            4,
+            "5.4.6 bool"
+          ],
+          [
+            1,
+            4,
+            "5.4.7 _BitInt(N) – Ganzzahlen mit beliebiger Breite"
+          ],
+          [
+            1,
+            4,
+            "5.4.8 Komplexe Zahlen – _Complex"
+          ],
+          [
+            1,
+            4,
+            "5.4.9 Dezimale Gleitkommazahlen – _Decimal32/64/128"
+          ],
+          [
+            0,
+            5,
+            "5.5 Bezeichner und Schlüsselwörter"
+          ],
+          [
+            0,
+            5,
+            "5.6 Literale"
+          ],
+          [
+            1,
+            5,
+            "5.6.1 Vom Text zur Binärzahl"
+          ],
+          [
+            1,
+            5,
+            "5.6.2 Präfixe: Basis festlegen"
+          ],
+          [
+            1,
+            6,
+            "5.6.3 Suffixe: Typklasse festlegen"
+          ],
+          [
+            1,
+            6,
+            "5.6.4 Gleitkomma-Literale"
+          ],
+          [
+            1,
+            6,
+            "5.6.5 Unicode: Codepoints und Codeunits"
+          ],
+          [
+            1,
+            7,
+            "5.6.6 Zeichen-Literale"
+          ],
+          [
+            1,
+            7,
+            "5.6.7 String-Literale"
+          ],
+          [
+            0,
+            7,
+            "Aufgaben in Kapitel 5"
+          ],
+          [
+            0,
+            8,
+            "Fehler und Ungenauigkeiten im Skript"
+          ],
+          [
+            0,
+            8,
+            "Spickzettel Kapitel 5"
+          ]
+        ]
+      },
+      {
         "id": "zf-programmieren-c-syntax",
         "name": "C-Syntax-Überblick",
         "description": "Die wichtigste C-Syntax zum Lernen, Skript Kapitel 2–5: jeder Abschnitt mit „Kurz erklärt“ (was und wozu), Code, Merke- und Klausurfallen-Kästen. Mit Datentypen und Literalen aus Kapitel 5, printf mit farbigen Bausteinen, allen Formaten aus den Aufgaben, Schlüsselwörtern und Tabellen für Terminal, Compiler, git und VS Code.",
         "dir": "zusammenfassungen/programmieren/c-syntax/",
-        "pages": 15,
+        "pages": 14,
         "width": 1241,
         "height": 1754,
         "pdf": "zusammenfassungen/programmieren/c-syntax/C-Syntax_Ueberblick.pdf",
@@ -721,7 +858,7 @@ window.SUMMARIES = [
           ],
           [
             0,
-            2,
+            3,
             "2 Kommentare"
           ],
           [
@@ -771,7 +908,7 @@ window.SUMMARIES = [
           ],
           [
             1,
-            6,
+            5,
             "5.1 Ganzzahl-Literale"
           ],
           [
@@ -786,12 +923,12 @@ window.SUMMARIES = [
           ],
           [
             0,
-            7,
+            6,
             "6 Ausgabe mit printf"
           ],
           [
             1,
-            7,
+            6,
             "6.1 Aufbau eines Platzhalters"
           ],
           [
@@ -846,7 +983,7 @@ window.SUMMARIES = [
           ],
           [
             0,
-            12,
+            11,
             "13 Zeiger"
           ],
           [
@@ -861,32 +998,32 @@ window.SUMMARIES = [
           ],
           [
             0,
-            13,
+            12,
             "16 Präprozessor"
           ],
           [
             0,
-            13,
+            12,
             "17 Wichtige Header"
           ],
           [
             0,
-            14,
+            13,
             "18 Werkzeuge: Terminal, Compiler, git, VS Code"
           ],
           [
             1,
-            14,
+            13,
             "18.1 Terminal (Shell)"
           ],
           [
             1,
-            14,
+            13,
             "18.2 Compiler"
           ],
           [
             1,
-            14,
+            13,
             "18.3 git"
           ],
           [
@@ -896,7 +1033,7 @@ window.SUMMARIES = [
           ],
           [
             0,
-            15,
+            14,
             "19 Typische Fehler"
           ]
         ]

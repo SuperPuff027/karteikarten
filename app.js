@@ -91,7 +91,7 @@
     const id = d.id || 'deck-' + i, color = d.color || COLORS[i % COLORS.length];
     const cards = [], chapters = [], seen = {};
     for (const orig of d.cards || []) {
-      if (orig.chapter) { chapters.push({ name: orig.chapter, cards: [] }); continue; }
+      if (orig.chapter) { chapters.push({ name: orig.chapter, group: orig.group || '', cards: [] }); continue; }
       // Schlüssel für eigene Änderungen: Lernset + ursprünglicher Begriff (+ Nummer bei gleichen Begriffen)
       const base = id + '|' + orig.term + '|' + (orig.img ? 'img' : '');
       const editKey = base + '|' + (seen[base] = (seen[base] || 0) + 1);
@@ -102,7 +102,7 @@
     return {
       id, name: d.name, color, cards, builtin: true, description: d.description || '',
       chapters: chapters.map((ch, k) => ({
-        id: id + '::' + k, name: ch.name, color, cards: ch.cards, builtin: true,
+        id: id + '::' + k, name: ch.name, group: ch.group, color, cards: ch.cards, builtin: true,
         parentId: id, statId: id, isChapter: true,
       })),
     };
@@ -430,6 +430,18 @@
     </form>`;
   }
 
+  // Kapitel nach ihrer Gruppe (z. B. „Skript“, „Syntax“) zusammenfassen; ohne Gruppe: „Kapitel“
+  function chapterGroups(chs) {
+    const groups = [];
+    for (const ch of chs) {
+      const name = ch.group || 'Kapitel';
+      let g = groups.find(x => x.name === name);
+      if (!g) groups.push(g = { name, chapters: [] });
+      g.chapters.push(ch);
+    }
+    return groups;
+  }
+
   function viewFolder() {
     const f = folderById(state.folderId);
     if (!f) { state.view = 'home'; return viewHome(); }
@@ -480,8 +492,8 @@
 
       <div style="margin-top:22px"><button class="btn primary block" data-action="study" ${total ? '' : 'disabled'}>${hasChapters ? 'Alle Kapitel zusammen lernen' : 'Lernen'}</button></div>
 
-      ${hasChapters ? `<div class="section-label">Kapitel</div>
-      <div class="list">${f.chapters.map(chapterRow).join('')}</div>` : `
+      ${hasChapters ? chapterGroups(f.chapters).map(g => `<div class="section-label">${esc(g.name)}</div>
+      <div class="list">${g.chapters.map(chapterRow).join('')}</div>`).join('') : `
       <div class="section-label">Karten</div>
       <div class="list">${cs.length ? cs.map((c, i) => `<div class="row card-preview" data-action="view-card" data-idx="${i}" role="button" tabindex="0">
           <span class="dot" style="background:${dotFor(stats[statKey(sid(f), c.term, c.img ? 'Schaltbild' : null)])}"></span>
