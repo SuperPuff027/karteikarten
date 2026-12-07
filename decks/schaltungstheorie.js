@@ -943,21 +943,21 @@ window.DECKS.push({
     },
     {
       term: 'Multiplizierer',
-      def: 'Nichtlineares Dreitor, Baustein von Analogrechnern:\n- $u_3 = \\frac{u_1 u_2}{U_M}$ mit Multipliziererkonstante $U_M$\n- Eingangsströme $i_1 = i_2 = 0$',
+      def: 'Nichtlineares Dreitor (Baustein von Analogrechnern) mit Hybridbeschreibung:\n$$\\begin{bmatrix}i_1\\\\ i_2\\\\ u_3\\end{bmatrix} = \\boldsymbol{h}\\left(\\begin{bmatrix}u_1\\\\ u_2\\\\ i_3\\end{bmatrix}\\right) = \\begin{bmatrix}0\\\\ 0\\\\ \\frac{u_1 u_2}{U_M}\\end{bmatrix}$$\n- $U_M$: Multipliziererkonstante\n- $u_3$ hängt nicht von $i_3$ ab',
     },
     {
       term: 'Multiplizierer',
       img: 'schaltbilder/multiplizierer.svg',
-      def: '$u_3 = \\frac{u_1 \\cdot u_2}{U_M}$, $i_1 = i_2 = 0$.',
+      def: '$$\\begin{bmatrix}i_1\\\\ i_2\\\\ u_3\\end{bmatrix} = \\boldsymbol{h}\\left(\\begin{bmatrix}u_1\\\\ u_2\\\\ i_3\\end{bmatrix}\\right) = \\begin{bmatrix}0\\\\ 0\\\\ \\frac{u_1 u_2}{U_M}\\end{bmatrix}$$',
     },
     {
       term: 'Dividierer',
-      def: 'Nichtlineares Dreitor: $u_3 = U_D \\frac{u_1}{u_2}$; realisierbar mit einem Multiplizierer im Rückkoppelzweig eines Op-Amps.',
+      def: 'Nichtlineares Dreitor mit Hybridbeschreibung:\n$$\\begin{bmatrix}i_1\\\\ i_2\\\\ u_3\\end{bmatrix} = \\boldsymbol{h}\\left(\\begin{bmatrix}u_1\\\\ u_2\\\\ i_3\\end{bmatrix}\\right) = \\begin{bmatrix}0\\\\ 0\\\\ U_D \\frac{u_1}{u_2}\\end{bmatrix}$$\n- $U_D$: Dividiererkonstante\n- realisierbar mit einem Multiplizierer im Rückkopplungszweig eines Op-Amps',
     },
     {
       term: 'Dividierer',
       img: 'schaltbilder/dividierer.svg',
-      def: '$u_3 = U_D\\, \\frac{u_1}{u_2}$, $i_1 = i_2 = 0$.',
+      def: '$$\\begin{bmatrix}i_1\\\\ i_2\\\\ u_3\\end{bmatrix} = \\boldsymbol{h}\\left(\\begin{bmatrix}u_1\\\\ u_2\\\\ i_3\\end{bmatrix}\\right) = \\begin{bmatrix}0\\\\ 0\\\\ U_D \\frac{u_1}{u_2}\\end{bmatrix}$$',
     },
     {
       term: 'Multipliziererkonstante $U_M$',
