@@ -797,18 +797,24 @@ window.DECKS = [
       },
       {
         term: 'Lange Ganzzahl (Linux 8 Byte, Windows 4 Byte)',
-        def: '`long`\n- mindestens 32 Bit\n- Literal-Suffix `L`, Ausgabe mit `%ld`',
+        def: '`long`\n- mindestens 32 Bit\n- Ausgabe mit `%ld`',
         ex: 'long a = 100000L;',
+        more: '`L` bzw. `l`, z. B. `100000L`',
+        moreLabel: 'Suffix?',
       },
       {
         term: 'Sehr lange Ganzzahl (8 Byte)',
-        def: '`long long`\n- mindestens 64 Bit\n- Literal-Suffix `LL`, Ausgabe mit `%lld`',
+        def: '`long long`\n- mindestens 64 Bit\n- Ausgabe mit `%lld`',
         ex: 'long long big = 9000000000LL;',
+        more: '`LL` bzw. `ll`, z. B. `9000000000LL`',
+        moreLabel: 'Suffix?',
       },
       {
         term: 'Gleitkommazahl einfacher Genauigkeit (4 Byte)',
-        def: '`float`\n- ca. 7 Dezimalstellen\n- Literal mit Suffix `f`',
+        def: '`float`\n- ca. 7 Dezimalstellen',
         ex: 'float a = 2.5f;',
+        more: '`f` bzw. `F`, z. B. `2.5f`\n- ohne Suffix wäre `2.5` ein `double`',
+        moreLabel: 'Suffix?',
       },
       {
         term: 'Gleitkommazahl doppelter Genauigkeit (8 Byte) – Standardtyp',
@@ -817,8 +823,10 @@ window.DECKS = [
       },
       {
         term: 'Gleitkommazahl mit erweiterter Genauigkeit',
-        def: '`long double`\n- plattformabhängig (x86: 80 Bit in 128 Bit Speicher)\n- Literal-Suffix `L`, Ausgabe mit `%Lf`',
+        def: '`long double`\n- plattformabhängig (x86: 80 Bit in 128 Bit Speicher)\n- Ausgabe mit `%Lf`',
         ex: 'long double y = 1.1L;',
+        more: '`L` bzw. `l` an einer Gleitkommazahl, z. B. `1.1L`',
+        moreLabel: 'Suffix?',
       },
       {
         term: 'Typ für „nichts“',
@@ -829,6 +837,8 @@ window.DECKS = [
         term: 'Ganzzahl ohne Vorzeichen',
         def: '`unsigned`, z. B. `unsigned int`, `unsigned char`\n- nur Werte ≥ 0\n- `unsigned char`: 0 bis 255, `unsigned int` (32 Bit): 0 bis 4294967295',
         ex: 'unsigned int u = 0;\nu = u - 1;   // 4294967295 (Überlauf)',
+        more: '`u` bzw. `U`, z. B. `4000000000u`\n- kombinierbar: `ul`, `ull`',
+        moreLabel: 'Suffix?',
       },
       {
         term: 'Ganzzahl ausdrücklich mit Vorzeichen',
@@ -874,11 +884,15 @@ window.DECKS = [
         term: 'Dezimale Gleitkommazahl (exakt, C23)',
         def: '`_Decimal32`, `_Decimal64`, `_Decimal128`\n- speichern Dezimalstellen exakt\n- Wozu: Rechnungen, bei denen 1.1 genau 1.1 sein muss (z. B. Geld)\n- bisher nur gcc unter x64-Linux, nicht clang, meist nicht Windows',
         ex: '_Decimal64 a = 1.1DD;\n_Decimal64 b = a * a;\nif (b == 1.21DD)   // wahr\n    printf("Passt\\n");',
+        more: '- `_Decimal32`: `DF`\n- `_Decimal64`: `DD`\n- `_Decimal128`: `DL`\n\nz. B. `1.1DD` (klein geschrieben ebenso)',
+        moreLabel: 'Suffix?',
       },
       {
         term: 'Ganzzahl mit genau N Bit (C23)',
         def: '`_BitInt(N)`, mit `unsigned` davor ohne Vorzeichen\n- Wozu: Überlauf wie bei N Bit (Register mit 10/12 Bit, Kryptographie)\n- gespeichert im nächstgrößeren Standardtyp → `sizeof` in ganzen Bytes\n- `printf` hat keinen Spezifizierer und es gibt keine Integer Promotion → **immer casten**',
         ex: '_BitInt(4) b = 6;\nb = b + 4;     // 1010 → -6\n\nunsigned _BitInt(12) u = 0x801;\nu = u + u;     // 0x002\n\nprintf("%d\\n", (int) b);\nprintf("%#x\\n", (unsigned int) u);\n// -6\n// 0x2',
+        more: '`wb` (ohne Vorzeichen: `uwb`), z. B. `100wb`\n- Typ: `_BitInt(N)` mit dem kleinsten passenden N',
+        moreLabel: 'Suffix?',
       },
       {
         term: 'Komplexe Gleitkommazahl',
@@ -919,51 +933,6 @@ window.DECKS = [
         term: 'Präfix für ein binäres Literal (C23)',
         def: '`0b`',
         ex: 'int d = 0b01111011;   // 123',
-      },
-      {
-        term: 'Suffix für ein vorzeichenloses Ganzzahl-Literal',
-        def: '`u` bzw. `U`',
-        ex: 'unsigned int a = 4000000000u;',
-      },
-      {
-        term: 'Suffix für ein long-Literal',
-        def: '`l` bzw. `L`',
-        ex: 'long a = 100000L;',
-      },
-      {
-        term: 'Suffix für ein long-long-Literal',
-        def: '`ll` bzw. `LL`\n- kombinierbar mit `u`: `ull`',
-        ex: 'long long c = 0x75b2d0a5LL;\nunsigned long long d = 1ull << 40;',
-      },
-      {
-        term: 'Suffix für ein _BitInt-Literal',
-        def: '`wb` (ohne Vorzeichen: `uwb`)\n- Typ `_BitInt(N)` mit dem kleinsten passenden N',
-        ex: '_BitInt(12) a = 100wb;',
-      },
-      {
-        term: 'Suffix für ein float-Literal',
-        def: '`f` bzw. `F`',
-        ex: 'float a = 2.5f;',
-      },
-      {
-        term: 'Suffix für ein long-double-Literal',
-        def: '`l` bzw. `L` an einer Gleitkommazahl',
-        ex: 'long double y = 1.1L;',
-      },
-      {
-        term: 'Suffix für ein _Decimal32-Literal',
-        def: '`df` bzw. `DF`',
-        ex: '_Decimal32 a = 1.1DF;',
-      },
-      {
-        term: 'Suffix für ein _Decimal64-Literal',
-        def: '`dd` bzw. `DD`',
-        ex: '_Decimal64 a = 1.1DD;',
-      },
-      {
-        term: 'Suffix für ein _Decimal128-Literal',
-        def: '`dl` bzw. `DL`',
-        ex: '_Decimal128 a = 1.1DL;',
       },
       {
         term: 'Literal für ein einzelnes Zeichen',
