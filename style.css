@@ -239,6 +239,7 @@ button.row:active { background: var(--press); }
 }
 .face .content:has(> .term) { overflow: visible; }
 .face .term { font-size: clamp(22px, 5.2vh, 44px); font-weight: 600; letter-spacing: -.015em; line-height: 1.2; }
+.face .term .ask { display: block; font-size: .55em; font-weight: 400; opacity: .6; margin-top: .45em; letter-spacing: 0; }
 .face .term-sub { margin-top: 10px; font-size: clamp(13px, 2.4vh, 17px); opacity: .6; }
 .face .text { font-size: clamp(15px, 3.4vh, 24px); line-height: 1.5; }
 .face .text.long { font-size: clamp(14px, 2.7vh, 19px); text-align: left; }

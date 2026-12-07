@@ -58,7 +58,7 @@
       if (all || prefs.images) out.push({ term: c.term, img: c.img, text: c.def || '', label: 'Schaltbild' });
       return out;
     }
-    if (c.def) out.push({ term: c.term, text: c.def, ex: c.ex, label: null });
+    if (c.def) out.push({ term: c.term, text: c.def, ex: c.ex, label: null, ask: c.ask });
     if (c.more && (all || prefs.extended)) out.push({ term: c.term, text: c.more, label: c.moreLabel || 'Methode' });
     // Rechenweg-Karte: Vorderseite „Begriff: Berechnung“, Rückseite die Schritte
     if (c.calc) out.push({ term: c.term, text: c.calc, ex: c.calcEx, label: 'Berechnung' });
@@ -741,7 +741,9 @@
     // kurzes Codebeispiel: immer auf der Rückseite (im umgekehrten Modus also beim Begriff)
     const ex = side === 'back' && item.ex ? `<pre class="ex"><code>${esc(item.ex)}</code></pre>` : '';
     if (showTerm) {
-      inner = `<div class="term">${fmt(item.term)}${item.label ? `<span style="font-weight:400;opacity:.55">: ${esc(item.label)}</span>` : ''}</div>`;
+      // „ask“: was auf der Rückseite gefragt ist (z. B. Datentyp) – nur, wenn es nicht schon im Begriff steht
+      const ask = !item.label && item.ask && !norm(item.term).includes(norm(item.ask)) ? `<span class="ask">(→ ${esc(item.ask)})</span>` : '';
+      inner = `<div class="term">${fmt(item.term)}${item.label ? `<span style="font-weight:400;opacity:.55">: ${esc(item.label)}</span>` : ''}${ask}</div>`;
       if (ex) inner = `<div class="text">${inner}${ex}</div>`;
     } else if (item.img) {
       inner = `<div class="figure"><img src="${esc(item.img)}" alt="${esc(item.term)}">${item.text ? `<div class="cap">${fmt(item.text)}</div>` : ''}</div>`;
