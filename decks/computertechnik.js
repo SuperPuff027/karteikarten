@@ -88,6 +88,7 @@ window.DECKS.push({
       term: 'Oktale Darstellung',
       def: 'Je 3 Bit werden zu einer Ziffer 0–7 zusammengefasst. Präfix `0` (führende Null).',
       ex: '001 110 000  =  0160',
+      calc: '- **binär → oktal:** von rechts in 3er-Gruppen teilen, jede Gruppe durch 0–7 ersetzen\n- **oktal → binär:** jede Ziffer durch ihre 3 Bits ersetzen\n\n**Beispiel:** $110\\,101\\,011_2 = 653_8$ = `0653` $= 6 \\cdot 64 + 5 \\cdot 8 + 3 = 427$',
     },
     {
       term: 'ASCII',
@@ -106,6 +107,7 @@ window.DECKS.push({
       term: 'UTF-8',
       def: 'Codierung von Unicode mit variabler Wortbreite (1–4 Byte): häufige Zeichen kurz, seltene lang. `0x00`–`0x7F` entspricht ASCII.',
       ex: '0xxxxxxx                     (ASCII)\n110xxxxx 10xxxxxx\n1110xxxx 10xxxxxx 10xxxxxx\n11110xxx 10xxxxxx 10xxxxxx 10xxxxxx',
+      calc: '- Codepunkt binär schreiben, passende Länge wählen:\n- bis U+007F: `0xxxxxxx`\n- bis U+07FF: `110xxxxx 10xxxxxx`\n- bis U+FFFF: `1110xxxx 10xxxxxx 10xxxxxx`\n- darüber: `11110xxx` + 3 × `10xxxxxx`\n- Bits von rechts in die `x` einfüllen\n\n**Beispiel:** ä = U+00E4 = $000\\,1110\\,0100_2$ → `11000011 10100100` = `0xC3 0xA4`',
     },
     {
       term: 'UTF-32',
@@ -126,6 +128,7 @@ window.DECKS.push({
       def: '$$v = \\left(\\sum_{i=0}^{n-1} a_i \\cdot b^i\\right) \\cdot b^r$$ $n$: Stellenzahl, $b$: Basis, $a_i$: Ziffern, $r$: Position des Kommas.',
       more: '- $r = 0$: Normalfall, ganze Zahlen $0 \\ldots b^n - 1$\n- $r > 0$: Ziffern um $r$ Stellen nach links geschoben, rechts Nullen → größere Zahlen, geringere Genauigkeit (z. B. `xxxxxxxx000`)\n- $r < 0$: Komma um $|r|$ Stellen nach links → höhere Genauigkeit, kleinerer Wertebereich (z. B. `xxxxx,xxx`)',
       moreLabel: 'Radix-Punkt r',
+      calc: '- Ziffern ohne Komma als ganze Zahl lesen: $\\sum a_i b^i$\n- mit $b^r$ multiplizieren ($r$ = Kommaposition, negativ bei Nachkommastellen)\n\n**Beispiel:** $1011{,}01_2$: ganzzahlig $101101_2 = 45$, $r = -2$ → $45 \\cdot 2^{-2} = 11{,}25$',
     },
     {
       term: 'Wertebereich vorzeichenlos',
@@ -134,6 +137,7 @@ window.DECKS.push({
     {
       term: 'Überlauf (vorzeichenlos)',
       def: 'Liegt vor, wenn das Carry-Out-Bit (Stelle MSB + 1) gesetzt ist.',
+      calc: '- Zahlen binär addieren\n- entsteht ein Übertrag aus dem MSB (Carry-Out = 1) → Überlauf, Ergebnis falsch\n\n**Beispiel** (4 Bit): $1100 + 0110 = 1\\,0010$ → Carry-Out 1 → Überlauf ($12 + 6 = 18 > 15$)',
     },
     {
       term: 'Vorzeichen und Betrag',
@@ -144,6 +148,7 @@ window.DECKS.push({
       term: 'Einer-Komplement',
       def: 'Negation durch Invertieren aller Bits.\n- Addition funktioniert wie im Dezimalsystem\n- Problem: doppelte Null\n- Wertebereich $-(2^{n-1}-1) \\ldots 2^{n-1}-1$',
       ex: '+5 = 0000 0101\n−5 = 1111 1010',
+      calc: '- **negieren:** Betrag mit $n$ Bit schreiben, alle Bits invertieren\n- **lesen:** MSB 0 → normal lesen; MSB 1 → invertieren, Betrag ablesen, Vorzeichen minus\n\n**Beispiel** (8 Bit): $5 = 0000\\,0101$ → $-5 = 1111\\,1010$; $\\;1111\\,1111 = -0$',
     },
     {
       term: 'Zweier-Komplement',
@@ -154,6 +159,7 @@ window.DECKS.push({
     {
       term: 'Überlauf im Zweier-Komplement',
       def: 'Tritt auf, wenn zwei positive Zahlen addiert ein negatives Ergebnis liefern oder zwei negative Zahlen ein positives.',
+      calc: '- binär addieren, Carry-Out des MSB ignorieren\n- Überlauf, wenn beide Summanden dasselbe Vorzeichen haben und das Ergebnis ein anderes\n- gleichwertig: Übertrag **in** das MSB ≠ Übertrag **aus** dem MSB\n\n**Beispiel** (8 Bit): $100 + 50$: $0110\\,0100 + 0011\\,0010 = 1001\\,0110$ → MSB 1 bei zwei positiven Summanden → Überlauf ($150 > 127$)',
     },
     {
       term: 'Subtraktion im Zweier-Komplement',
@@ -185,6 +191,7 @@ window.DECKS.push({
     {
       term: 'Denormalisierte Gleitkommazahl',
       def: 'Exponent $e = 0$ und $f > 0$; vor dem Bruchteil steht „0,“. Damit lassen sich um 0 herum betragsmäßig viel kleinere Zahlen darstellen.',
+      calc: '- erkennen: Exponent $e = 0$, $f \\neq 0$\n- Wert: $v = (-1)^s \\cdot 0{,}f \\cdot 2^{1-K}$ (32 Bit: $2^{-126}$)\n\n**Beispiel** (32 Bit): kleinste positive Zahl, $f = 0\\ldots01$: $v = 2^{-23} \\cdot 2^{-126} = 2^{-149}$',
     },
     {
       term: 'NaN',
@@ -276,6 +283,7 @@ window.DECKS.push({
     {
       term: 'Carry-Look-Ahead',
       def: 'Die Überträge werden mit Zusatzlogik im Voraus aus Generate- und Propagate-Signalen berechnet, statt durchzurippeln → schneller. $$c_i = g_i \\vee (p_i \\wedge g_{i-1}) \\vee (p_i \\wedge p_{i-1} \\wedge g_{i-2}) \\vee \\ldots$$',
+      calc: '- $g_i = x_i \\wedge y_i$ und $p_i = x_i \\oplus y_i$ für alle Stellen\n- $c_0 = g_0$ (bei $c_{-1} = 0$), $\\;c_1 = g_1 \\vee p_1 g_0$, $\\;c_2 = g_2 \\vee p_2 g_1 \\vee p_2 p_1 g_0$, …\n- Summe $s_i = p_i \\oplus c_{i-1}$\n\n**Beispiel:** $x = 1011$, $y = 0110$:\n- $g = 0010$, $p = 1101$\n- $c_0 = 0$, $c_1 = 1$, $c_2 = p_2 g_1 = 1$, $c_3 = p_3 p_2 g_1 = 1$\n- $s = 0001$ mit Carry-Out 1 → $10001_2 = 17 = 11 + 6$',
     },
     {
       term: 'Generate / Propagate',
@@ -295,16 +303,19 @@ window.DECKS.push({
       term: 'Gleitkomma-Addition',
       def: 'Größeren Exponenten übernehmen, Mantisse der kleineren Zahl (mit „1,“) um die Exponentendifferenz nach rechts schieben, Mantissen addieren, ggf. renormalisieren.',
       ex: '  1,1101 · 2¹   (3,625)\n→ 0,011101 · 2³\n+ 1,1011 · 2³   (13,5)\n= 10,001001 · 2³\n= 1,0001001 · 2⁴ (17,125)',
+      calc: '- beide Zahlen als $1{,}f \\cdot 2^E$ schreiben\n- kleineren Exponenten an den größeren angleichen: Mantisse um die Differenz nach rechts schieben\n- Mantissen addieren\n- renormalisieren (auf $1{,}\\ldots$ bringen, Exponent anpassen)\n\n**Beispiel:**\n- $1{,}1_2 \\cdot 2^1 + 1{,}0_2 \\cdot 2^{-1}$: zweite → $0{,}01_2 \\cdot 2^1$; Summe $1{,}11_2 \\cdot 2^1 = 3{,}5$\n- $1{,}1_2 \\cdot 2^0 + 1{,}1_2 \\cdot 2^0 = 11{,}0_2 \\cdot 2^0 = 1{,}1_2 \\cdot 2^1 = 3$',
     },
     {
       term: 'Kombinatorischer Multiplizierer',
       def: 'Berechnet das $2n$ Bit breite Produkt als Summe von $n$ Teilprodukten: $x_i \\cdot y_j$ per UND-Gatter, Addition mit Halb- und Volladdierern. Aufwand wächst mit ca. $n^2$.',
+      calc: '- für jedes Bit $y_j = 1$ den Multiplikanden $x$ um $j$ Stellen nach links geschoben aufschreiben\n- alle Teilprodukte addieren\n\n**Beispiel:** $101 \\cdot 011$ ($5 \\cdot 3$): Teilprodukte $101$ ($y_0$), $1010$ ($y_1$), $0$ ($y_2$) → $1111_2 = 15$',
     },
     {
       term: 'Sequentieller Multiplizierer',
       def: 'Multipliziert in $n$ Runden mit einem Addierer: Multiplikand im Register MR, Multiplikator in den unteren Bits des Produktregisters PR. Wenig Hardware, dafür mehrere Takte.',
       more: '- Start: MR = Multiplikand, PR unten = Multiplikator, Rest 0\n- $n$-mal:\n- wenn $PR_0 = 1$: MR zu den oberen Bits von PR addieren (Überlauf ins oberste Bit)\n- PR um eine Stelle nach rechts schieben, links 0 nachschieben\n- nach $n$ Runden steht das Produkt in PR',
       moreLabel: 'Ablauf',
+      calc: 'Pro Runde:\n- $PR_0 = 1$ → MR zur oberen Hälfte von PR addieren\n- PR um eine Stelle nach rechts schieben\n\n**Beispiel** ($n = 3$): MR $= 101$ (5), PR $= 000\\,011$ (3):\n- Runde 1: $PR_0 = 1$ → $101\\,011$ → schieben $010\\,101$\n- Runde 2: $PR_0 = 1$ → $111\\,101$ → schieben $011\\,110$\n- Runde 3: $PR_0 = 0$ → schieben $001\\,111 = 15$',
     },
     {
       term: 'Zustandsautomat (Steuerung)',
@@ -317,10 +328,12 @@ window.DECKS.push({
     {
       term: 'Vorzeichenbehaftete Multiplikation',
       def: 'Negative Zahlen zuerst negieren, vorzeichenlos multiplizieren, Vorzeichen separat per XOR bestimmen und Ergebnis ggf. negieren. Alternative: Baugh-Wooley-Multiplizierer.',
+      calc: '- Vorzeichen merken: $s = s_x \\oplus s_y$\n- negative Operanden ins Positive negieren (Zweier-Komplement)\n- vorzeichenlos multiplizieren\n- bei $s = 1$ Ergebnis negieren\n\n**Beispiel** (4 Bit): $(-3) \\cdot 5$: $1101 \\to 0011$; $0011 \\cdot 0101 = 0000\\,1111$; $s = 1$ → $1111\\,0001 = -15$',
     },
     {
       term: 'Gleitkomma-Multiplikation',
       def: 'Mantissen (mit „1,“) als Festkommazahlen multiplizieren, Exponenten addieren und einmal $K$ abziehen (sonst doppelt gezählt), dann renormalisieren.',
+      calc: '- Vorzeichen: $s = s_1 \\oplus s_2$\n- Mantissen (mit „1,“) multiplizieren\n- gespeicherte Exponenten addieren und einmal $K$ abziehen: $e = e_1 + e_2 - K$\n- renormalisieren\n\n**Beispiel:** $3 \\cdot 5$: $1{,}1_2 \\cdot 2^1$ und $1{,}01_2 \\cdot 2^2$:\n- Mantisse $1{,}1 \\cdot 1{,}01 = 1{,}111_2$\n- $e = 128 + 129 - 127 = 130$ → $E = 3$\n- $1{,}111_2 \\cdot 2^3 = 15$',
     },
     {
       term: 'Halbsubtrahierer',
@@ -339,6 +352,7 @@ window.DECKS.push({
       def: 'Start: Dividend in der rechten Hälfte des $2n$ Bit Restregisters R, Divisor in D. Dann $n$ Runden:\n- R nach links schieben\n- $R_{oben} - D$ prüfen\n- wenn positiv: $R_0 = 1$ und Differenz übernehmen',
       more: 'Am Ende:\n- **Quotient** in der rechten Hälfte $R_{n-1 \\ldots 0}$\n- **Rest** in der linken Hälfte $R_{2n-1 \\ldots n}$',
       moreLabel: 'Ergebnis',
+      calc: 'Pro Runde:\n- R nach links schieben\n- $R_{oben} - D \\ge 0$? → Differenz übernehmen, $R_0 = 1$; sonst $R_0 = 0$\n\n**Beispiel** $7 : 2$ ($n = 3$): R $= 000\\,111$, D $= 010$:\n- Runde 1: $001\\,110$; $001 - 010 < 0$ → $001\\,110$\n- Runde 2: $011\\,100$; $011 - 010 = 001$ → $001\\,101$\n- Runde 3: $011\\,010$; $011 - 010 = 001$ → $001\\,011$\n- Quotient $011 = 3$, Rest $001 = 1$',
     },
 
     {
@@ -450,6 +464,7 @@ window.DECKS.push({
       term: 'Vorzeichenerweiterung',
       def: 'Das MSB einer kurzen Zahl wird auf die oberen Bits kopiert. So bleibt der Wert einer Zahl im Zweier-Komplement beim Erweitern der Wortbreite gleich.',
       ex: '8 Bit:  1100 0000         (−64)\n64 Bit: 0xFFFFFFFFFFFFFFC0 (−64)',
+      calc: '- MSB der kurzen Zahl ablesen\n- alle neuen oberen Bits mit diesem MSB füllen\n\n**Beispiel** 4 → 8 Bit: $1011$ ($-5$) → $1111\\,1011$ ($-5$); $\\;0101$ ($5$) → $0000\\,0101$',
     },
     {
       term: 'Maximale Taktfrequenz',
@@ -660,6 +675,7 @@ window.DECKS.push({
     {
       term: 'Ausführungszeit (ν, μ)',
       def: '- $\\nu$ = 1 Takt\n- $\\mu$ = Takte für einen Speicherzugriff\n\nDie meisten MMIX-Befehle brauchen $1\\nu$; am langsamsten ist DIV ($60\\nu$).',
+      calc: '- für jeden Befehl die Zeit aus der Tabelle ablesen\n- Speicherbefehle (LDO, STO, …): $\\mu + \\nu$\n- Schleifen: Befehle im Rumpf × Anzahl Durchläufe\n- alle Zeiten addieren\n\n**Beispiel:** LDO, ADD, STO: $(\\mu + \\nu) + \\nu + (\\mu + \\nu) = 2\\mu + 3\\nu$',
     },
     {
       term: 'ADD / ADDU',
@@ -701,6 +717,7 @@ window.DECKS.push({
       term: 'Schiebebefehle',
       def: '- **SL / SLU:** nach links, rechts mit 0 auffüllen (SL mit Überlauf)\n- **SR:** nach rechts, mit dem Vorzeichenbit auffüllen\n- **SRU:** nach rechts, mit 0 auffüllen',
       ex: 'SRU s,fpn,63   // Vorzeichen\nSLU e,fpn,1\nSRU e,e,53     // Exponent',
+      calc: '- Linksschieben um $k$: $\\cdot 2^k$\n- SRU um $k$: $\\lfloor x / 2^k \\rfloor$ (vorzeichenlos)\n- SR um $k$: Division durch $2^k$ mit Abrunden, Vorzeichen bleibt\n\n**Beispiel** (8 Bit):\n- $0001\\,0110$ (22) SL 2 → $0101\\,1000$ (88)\n- $1111\\,0000$ ($-16$) SR 2 → $1111\\,1100$ ($-4$)\n- $1111\\,0000$ (240) SRU 2 → $0011\\,1100$ (60)',
     },
     {
       term: 'Bitweise logische Befehle',
@@ -710,6 +727,7 @@ window.DECKS.push({
       term: 'Bits löschen und setzen',
       def: '- **löschen:** UND-artige Befehle (AND, ANDN)\n- **setzen:** ODER-Befehle (OR, ORML …)\n- **invertieren:** XOR',
       ex: 'ANDNML a,#20   // Bit 21 löschen\nORML   a,#10   // Bit 20 setzen\nNEG    b,0,1\nXOR    a,a,b   // alle Bits invertieren',
+      calc: '- **löschen:** AND mit Maske, die an den zu löschenden Stellen 0 hat (oder ANDN mit 1 an diesen Stellen)\n- **setzen:** OR mit Maske, die an den Stellen 1 hat\n- **invertieren:** XOR mit Maske, die an den Stellen 1 hat\n\n**Beispiel** $x = 1010\\,1100$:\n- Bits 0–3 setzen: OR $0000\\,1111$ → $1010\\,1111$\n- Bit 7 löschen: AND $0111\\,1111$ → $0010\\,1100$\n- Bits 4–7 invertieren: XOR $1111\\,0000$ → $0101\\,1100$',
     },
     {
       term: 'Ladebefehle (LDB, LDW, LDT, LDO)',
@@ -726,6 +744,7 @@ window.DECKS.push({
       term: 'Basisadresse + Offset',
       def: 'Das Befehlswort hat keinen Platz für 64 Bit Adressen: Y adressiert ein Register mit der Basisadresse (meist per GREG angelegt), Z bzw. `$Z` liefert den Offset.',
       ex: '     GREG @         // $254 = Basis\nA    OCTA 5\n     LDO  $1,A      // = LDO $1,$254,0',
+      calc: '- Basisadresse aus dem Register `$Y` lesen\n- Offset (Direktoperand Z oder Register `$Z`) addieren\n\n**Beispiel:** `$1` = `#2000000000000000`, `LDO $0,$1,16` → Adresse `#2000000000000010`',
     },
     {
       term: 'Speicherbefehle (STB, STW, STT, STO)',
@@ -741,6 +760,7 @@ window.DECKS.push({
       term: 'GETA',
       def: 'Lädt eine Adresse relativ zum Befehlszähler: `$X ← @ + 4·s(YZ)`.',
       ex: 'GETA $0,Main',
+      calc: 'Befehlswort berechnen:\n- Abstand in Befehlen: $\\frac{\\text{Ziel} - @}{4}$\n- als 16 Bit Zweier-Komplement in YZ schreiben\n- Opcode `F4` (vorwärts) bzw. `F5` (rückwärts)\n\n**Beispiel:** `GETA $1,Ziel` bei @ = `#100`, Ziel = `#10C`: YZ = 3 → `F4 01 00 03`',
     },
     {
       term: 'JMP',
@@ -853,6 +873,7 @@ window.DECKS.push({
     {
       term: 'Durchsatz einer Pipeline',
       def: 'Bei $n$ Stufen bis zu $n$-mal so viele Befehle pro Zeit.\n- Voraussetzung: alle Stufen dauern möglichst gleich lang (die langsamste bestimmt den Takt)',
+      calc: '- $k$ Stufen, $n$ Befehle, ein Takt pro Stufe\n- ohne Pipelining: $n \\cdot k$ Takte\n- mit Pipelining: $k + (n - 1)$ Takte (füllen, dann ein Befehl pro Takt)\n- Beschleunigung $\\frac{nk}{k + n - 1} \\to k$ für große $n$\n\n**Beispiel:** $k = 5$, $n = 100$: $500$ statt $104$ Takte → Faktor $\\approx 4{,}8$',
     },
     {
       term: 'Pipeline-Füll-Diagramm',
@@ -963,6 +984,7 @@ window.DECKS.push({
     {
       term: 'LRU',
       def: 'Least Recently Used: Der am längsten nicht verwendete Rahmen wird verdrängt. Aufwendig zu implementieren.',
+      calc: '- Zugriffe der Reihe nach durchgehen, für jeden Rahmen den letzten Zugriff merken\n- Hit: nur Zeitpunkt aktualisieren\n- Miss bei vollem Cache: Rahmen mit dem ältesten letzten Zugriff verdrängen\n\n**Beispiel** (3 Rahmen), Zugriffe A B C A D B:\n- A, B, C: Miss; A: Hit\n- D: Miss, verdrängt B (am längsten unbenutzt)\n- B: Miss, verdrängt C → 5 Misses, 1 Hit',
     },
     {
       term: 'LFU',
@@ -971,6 +993,7 @@ window.DECKS.push({
     {
       term: 'FIFO (Cache)',
       def: 'First In First Out: Rahmen werden in der Reihenfolge verdrängt, in der sie in den Cache geschrieben wurden.',
+      calc: '- Rahmen in Ladereihenfolge in einer Warteschlange führen\n- Hit ändert die Reihenfolge **nicht**\n- Miss bei vollem Cache: den zuerst geladenen Rahmen verdrängen\n\n**Beispiel** (3 Rahmen), Zugriffe A B C A D B:\n- A, B, C: Miss; A: Hit\n- D: Miss, verdrängt A (zuerst geladen)\n- B: Hit → 4 Misses, 2 Hits (LRU hier: 5 Misses)',
     },
     {
       term: 'Random (Verdrängung)',

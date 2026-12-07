@@ -133,6 +133,7 @@ window.DECKS.push({
     {
       term: 'Rückwärtseinsetzen',
       def: '**In Worten:** Ein LGS in Dreiecksform, dessen Diagonaleinträge alle ungleich 0 sind, hat genau eine Lösung. Man berechnet sie von unten nach oben.\n\n**Formal:** $a_{1,1}, \\ldots, a_{n,n} \\neq 0$ $\\Rightarrow$ genau eine Lösung:\n- $x_n = \\frac{b_n}{a_{n,n}}$\n- $x_i = \\frac{1}{a_{i,i}}\\left(b_i - a_{i,i+1}x_{i+1} - \\dots - a_{i,n}x_n\\right)$ für $i = n-1, \\ldots, 1$',
+      calc: '- letzte Gleichung nach $x_n$ auflösen\n- Wert in die vorletzte Gleichung einsetzen und nach $x_{n-1}$ auflösen\n- so weiter bis $x_1$\n\n**Beispiel:** $2x_1 + x_2 - x_3 = 3$, $\\;x_2 + 2x_3 = 5$, $\\;3x_3 = 6$:\n- $x_3 = 2$\n- $x_2 = 5 - 2 \\cdot 2 = 1$\n- $x_1 = \\frac{1}{2}(3 - 1 + 2) = 2$',
     },
 
     { chapter: '4 Gauß-Elimination' },
@@ -153,6 +154,7 @@ window.DECKS.push({
       def: '- erweiterte Koeffizientenmatrix aufstellen\n- mit elementaren Zeilenumformungen in Zeilenstufenform bringen\n- durch Rückwärtseinsetzen lösen oder feststellen, dass das LGS nicht lösbar ist',
       more: '- am weitesten linke Spalte suchen, die nicht nur Nullen enthält\n- eine Zeile mit Eintrag $\\neq 0$ in dieser Spalte nach oben tauschen\n- diese Zeile so multiplizieren, dass der Eintrag 1 wird\n- Vielfache davon von den Zeilen darunter abziehen → darunter nur Nullen\n- erste Zeile abdecken und mit der Restmatrix weitermachen',
       moreLabel: 'Vorgehen',
+      calc: '- $(A \\mid b)$ aufschreiben\n- erste Spalte: Vielfache der ersten Zeile von den Zeilen darunter abziehen\n- mit der Restmatrix weitermachen, bis Zeilenstufenform erreicht ist\n- Widerspruchszeile $(0 \\ldots 0 \\mid \\beta \\neq 0)$? → nicht lösbar\n- sonst rückwärts einsetzen\n\n**Beispiel:** $x_1 + 2x_2 = 5$, $\\;3x_1 + 4x_2 = 11$:\n$$\\begin{aligned} &\\left(\\begin{array}{cc|c} 1 & 2 & 5 \\\\ 3 & 4 & 11 \\end{array}\\right) \\\\ \\xrightarrow{\\text{II} - 3\\,\\text{I}} &\\left(\\begin{array}{cc|c} 1 & 2 & 5 \\\\ 0 & -2 & -4 \\end{array}\\right) \\end{aligned}$$\n$x_2 = 2$, $\\;x_1 = 5 - 2 \\cdot 2 = 1$',
     },
     {
       term: 'Rang einer Matrix',
@@ -187,6 +189,7 @@ window.DECKS.push({
     {
       term: 'Gauß-Jordan-Elimination',
       def: '- erweiterte Koeffizientenmatrix aufschreiben\n- in strenge Zeilenstufenform bringen\n- Variablen zu führenden Einsen mithilfe der freien Variablen ausdrücken → Lösungsmenge',
+      calc: '- Gauß-Elimination bis zur Zeilenstufenform\n- jede Stufenzeile durch ihren ersten Eintrag teilen (führende 1)\n- von unten nach oben auch **oberhalb** der führenden Einsen Nullen erzeugen\n- Spalten ohne führende 1 = freie Variablen → Parameter $t, s, \\ldots$\n- führende Variablen ablesen\n\n**Beispiel:**\n$$\\begin{aligned} &\\left(\\begin{array}{ccc|c} 1 & 2 & 1 & 4 \\\\ 2 & 4 & 3 & 9 \\end{array}\\right) \\\\ \\to &\\left(\\begin{array}{ccc|c} 1 & 2 & 1 & 4 \\\\ 0 & 0 & 1 & 1 \\end{array}\\right) \\\\ \\to &\\left(\\begin{array}{ccc|c} 1 & 2 & 0 & 3 \\\\ 0 & 0 & 1 & 1 \\end{array}\\right) \\end{aligned}$$\n$x_2 = t$ frei: $x_1 = 3 - 2t$, $x_3 = 1$, also $x = (3, 0, 1)^{\\mathrm{T}} + t\\,(-2, 1, 0)^{\\mathrm{T}}$',
     },
 
     { chapter: '6 Anwendung: GPS' },
@@ -234,6 +237,7 @@ window.DECKS.push({
     {
       term: 'Matrixaddition und Skalarmultiplikation',
       def: '- **Summe** $A + B$: eintragsweise addieren (gleiche Größe nötig)\n- **Skalarmultiplikation** $\\lambda A$: jeden Eintrag mit $\\lambda$ multiplizieren\n\n$-A := (-1) A$, $\\;A - B := A + (-B)$.',
+      calc: '- Größen prüfen (bei $A + B$ gleich)\n- zuerst jeden Eintrag mit dem Skalar multiplizieren, dann eintragsweise addieren\n\n$$\\begin{aligned} &2\\begin{pmatrix} 1 & 0 \\\\ 2 & -1 \\end{pmatrix} + \\begin{pmatrix} 0 & 3 \\\\ 1 & 1 \\end{pmatrix} \\\\ = &\\begin{pmatrix} 2 & 0 \\\\ 4 & -2 \\end{pmatrix} + \\begin{pmatrix} 0 & 3 \\\\ 1 & 1 \\end{pmatrix} = \\begin{pmatrix} 2 & 3 \\\\ 5 & -1 \\end{pmatrix} \\end{aligned}$$',
     },
     {
       term: 'Matrizenmultiplikation',
@@ -249,6 +253,7 @@ window.DECKS.push({
     {
       term: 'Elementare Matrizen',
       def: 'Einheitsmatrix mit einer kleinen Änderung ($\\lambda \\neq 0$). Multiplikation von links mit $A$ bewirkt eine Zeilenumformung:\n- Zeilen $i$ und $j$ getauscht → vertauscht Zeilen $i$ und $j$ von $A$\n- $\\lambda$ an Stelle $(i,i)$ → multipliziert Zeile $i$ mit $\\lambda$\n- $\\lambda$ an Stelle $(i,j)$ → addiert das $\\lambda$-fache von Zeile $j$ zu Zeile $i$',
+      calc: '- die gewünschte Zeilenumformung auf die Einheitsmatrix $I$ anwenden → $E$\n- $EA$ führt dieselbe Umformung an $A$ aus\n- Inverse: Umformung rückgängig machen ($\\lambda \\to -\\lambda$ bei Addition, $\\lambda \\to \\frac{1}{\\lambda}$ bei Multiplikation, Tausch bleibt Tausch)\n\n**Beispiel** „Zeile 2 minus 3 · Zeile 1“ im $\\mathbb{R}^{2 \\times 2}$:\n$$E = \\begin{pmatrix} 1 & 0 \\\\ -3 & 1 \\end{pmatrix}$$ $$E^{-1} = \\begin{pmatrix} 1 & 0 \\\\ 3 & 1 \\end{pmatrix}$$',
     },
 
     { chapter: '10 Matrix-Algebra' },
@@ -278,6 +283,7 @@ window.DECKS.push({
     {
       term: 'Matrixpotenzen',
       def: '$A^k = A \\cdot A \\cdots A$ ($k$-mal), $A^0 = I$.\n- $A^p A^q = A^{p+q}$\n- $(A^p)^q = A^{pq}$\n- $(A^p)^{\\mathrm{T}} = (A^{\\mathrm{T}})^p$',
+      calc: '- $A^2$, $A^3$ ausrechnen und ein Muster erkennen\n- Muster per Induktion beweisen\n- Diagonalmatrix: einfach jeden Diagonaleintrag potenzieren\n\n$A = \\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix}$: $A^2 = \\begin{pmatrix} 1 & 2 \\\\ 0 & 1 \\end{pmatrix}$, $A^3 = \\begin{pmatrix} 1 & 3 \\\\ 0 & 1 \\end{pmatrix}$ → $A^k = \\begin{pmatrix} 1 & k \\\\ 0 & 1 \\end{pmatrix}$',
     },
 
     { chapter: '11 Inverse Matrizen' },
@@ -289,10 +295,12 @@ window.DECKS.push({
     {
       term: 'LGS mit invertierbarer Matrix',
       def: '**In Worten:** Ist die Koeffizientenmatrix invertierbar, hat das LGS genau eine Lösung, nämlich $A^{-1} b$.\n\n**Formal:** $$\\begin{aligned} &A \\text{ invertierbar} \\\\ \\Rightarrow\\ &Ax = b \\text{ hat genau die Lösung } x = A^{-1} b \\end{aligned}$$',
+      calc: '- $A^{-1}$ berechnen (bei $2 \\times 2$ mit der Formel)\n- $x = A^{-1} b$ ausmultiplizieren\n- lohnt sich bei mehreren rechten Seiten $b$; sonst ist Gauß schneller\n\n**Beispiel:** $\\begin{pmatrix} 2 & 1 \\\\ 1 & 1 \\end{pmatrix} x = \\begin{pmatrix} 3 \\\\ 2 \\end{pmatrix}$: $A^{-1} = \\begin{pmatrix} 1 & -1 \\\\ -1 & 2 \\end{pmatrix}$, $x = \\begin{pmatrix} 3 - 2 \\\\ -3 + 4 \\end{pmatrix} = \\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix}$',
     },
     {
       term: 'Inverse einer 2×2-Matrix',
       def: 'Für $ad - bc \\neq 0$: $$\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}^{-1} = \\frac{1}{ad - bc}\\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix}$$',
+      calc: '- $ad - bc$ berechnen; ist es 0 → nicht invertierbar\n- $a$ und $d$ vertauschen\n- bei $b$ und $c$ das Vorzeichen wechseln\n- durch $ad - bc$ teilen\n- Probe: $AA^{-1} = I$\n\n$$\\begin{aligned} \\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}^{-1} &= \\frac{1}{4 - 6}\\begin{pmatrix} 4 & -2 \\\\ -3 & 1 \\end{pmatrix} \\\\ &= \\begin{pmatrix} -2 & 1 \\\\ \\frac32 & -\\frac12 \\end{pmatrix} \\end{aligned}$$',
     },
     {
       term: 'Rechenregeln Inverse',
@@ -311,6 +319,7 @@ window.DECKS.push({
     {
       term: 'Lineares Erzeugnis (Span)',
       def: '$\\text{span}(\\{v^1, \\ldots, v^k\\})$: Menge aller Linearkombinationen von $v^1, \\ldots, v^k$. Ist immer ein Unterraum.',
+      calc: 'Liegt $b$ in $\\text{span}(\\{v^1, \\ldots, v^k\\})$?\n- Ansatz $\\lambda_1 v^1 + \\dots + \\lambda_k v^k = b$\n- als LGS mit den Spalten $v^1, \\ldots, v^k$ schreiben und mit Gauß lösen\n- lösbar ⇔ $b$ liegt im Span\n\n**Beispiel:** $v^1 = (1, 1, 0)$, $v^2 = (0, 1, 1)$, $b = (1, 3, 2)$:\n- $\\lambda_1 = 1$, $\\lambda_1 + \\lambda_2 = 3$, $\\lambda_2 = 2$ → widerspruchsfrei\n- $b = v^1 + 2v^2 \\in \\text{span}$',
     },
     {
       term: 'Lösbarkeit über den Span',
@@ -319,6 +328,7 @@ window.DECKS.push({
     {
       term: 'Unterraum',
       def: '$U \\subseteq \\mathbb{R}^n$ mit:\n- $O \\in U$\n- $v, w \\in U \\Rightarrow v + w \\in U$\n- $v \\in U$, $\\lambda \\in \\mathbb{R} \\Rightarrow \\lambda v \\in U$',
+      calc: 'Unterraum-Nachweis:\n- $O \\in U$ prüfen – fehlt der Nullvektor, ist $U$ kein Unterraum\n- $v, w \\in U$ allgemein ansetzen und zeigen: $v + w$ erfüllt die Bedingung von $U$\n- $\\lambda v$ erfüllt die Bedingung\n- zum Widerlegen genügt ein konkretes Gegenbeispiel\n\n**Beispiel:** $U = \\{x \\in \\mathbb{R}^3 : x_1 + x_2 = x_3\\}$: $O \\in U$; $(v_1 + w_1) + (v_2 + w_2) = v_3 + w_3$; $\\lambda v_1 + \\lambda v_2 = \\lambda v_3$ → Unterraum. $\\{x : x_1 + x_2 = 1\\}$: $O \\notin U$ → kein Unterraum.',
     },
     {
       term: 'Kern',
@@ -350,6 +360,7 @@ window.DECKS.push({
     {
       term: 'Rangsatz',
       def: '**In Worten:** Rang und Dimension des Kerns einer Matrix ergeben zusammen die Anzahl ihrer Spalten.\n\n**Formal:** Für jedes $A \\in \\mathbb{R}^{m \\times n}$: $$\\text{rang}(A) + \\dim(\\text{kern}(A)) = n$$',
+      calc: '- $A$ in Zeilenstufenform bringen\n- $\\text{rang}(A)$ = Anzahl Nicht-Nullzeilen\n- $\\dim(\\text{kern}(A)) = n - \\text{rang}(A)$ mit $n$ = Anzahl **Spalten**\n\n**Beispiel:** $A \\in \\mathbb{R}^{3 \\times 5}$ mit $\\text{rang}(A) = 2$ → $\\dim(\\text{kern}(A)) = 5 - 2 = 3$ (drei freie Variablen)',
     },
     {
       term: 'Zeilenrang = Spaltenrang',
@@ -360,6 +371,7 @@ window.DECKS.push({
     {
       term: 'Lineare Abbildung',
       def: '$f : \\mathbb{R}^n \\to \\mathbb{R}^m$ mit:\n- $f(v + w) = f(v) + f(w)$\n- $f(\\lambda v) = \\lambda f(v)$\n\nFolgt immer: $f(O) = O$.',
+      calc: 'Linearität prüfen:\n- $f(O) = O$? Sonst sofort nicht linear\n- $f(v + w)$ und $f(v) + f(w)$ allgemein ausrechnen und vergleichen\n- $f(\\lambda v)$ und $\\lambda f(v)$ vergleichen\n- Terme wie $x_1 x_2$, $x_1^2$, $|x_1|$ oder Konstanten zerstören die Linearität\n\n**Beispiel:** $f(x) = (x_1 + 2x_2,\\ 3x_1)$ ist linear; $g(x) = (x_1 + 1,\\ x_2)$ nicht, da $g(O) = (1, 0) \\neq O$',
     },
     {
       term: 'Matrizen und lineare Abbildungen',
@@ -373,6 +385,7 @@ window.DECKS.push({
     {
       term: 'Kern und Bild einer linearen Abbildung',
       def: '- **Kern** $\\text{kern}(f) = \\text{kern}([f])$\n- **Bild** $\\text{im}(f) = \\text{col}([f])$',
+      calc: '- Abbildungsmatrix $[f]$ aufstellen (Spalten = Bilder der Einheitsvektoren)\n- **Kern:** $[f]\\,x = O$ mit Gauß lösen, freie Variablen als Parameter → Basis\n- **Bild:** Spalten von $[f]$ an den Pivot-Positionen der Zeilenstufenform bilden eine Basis\n- Probe: $\\dim \\text{kern} + \\dim \\text{im} = n$\n\n**Beispiel:** $[f] = \\begin{pmatrix} 1 & 2 \\\\ 2 & 4 \\end{pmatrix} \\to \\begin{pmatrix} 1 & 2 \\\\ 0 & 0 \\end{pmatrix}$: $\\text{kern}(f) = \\text{span}\\{(-2, 1)\\}$, $\\text{im}(f) = \\text{span}\\{(1, 2)\\}$, $1 + 1 = 2$',
     },
     {
       term: 'Injektiv / surjektiv / bijektiv bei linearen Abbildungen',
@@ -382,6 +395,7 @@ window.DECKS.push({
     {
       term: 'Festlegung durch eine Basis',
       def: '**In Worten:** Eine lineare Abbildung ist durch ihre Werte auf einer Basis vollständig festgelegt.\n\n**Formal:** Ist $b^1, \\ldots, b^n$ eine Basis: $$\\begin{aligned} &f, g \\text{ linear},\\ f(b^i) = g(b^i) \\ (i = 1, \\ldots, n) \\\\ \\Rightarrow\\ &f(v) = g(v) \\text{ für alle } v \\end{aligned}$$',
+      calc: '$f(v)$ aus den Werten auf einer Basis berechnen:\n- $v = \\mu_1 b^1 + \\dots + \\mu_n b^n$ schreiben (LGS für die $\\mu_i$)\n- Linearität: $f(v) = \\mu_1 f(b^1) + \\dots + \\mu_n f(b^n)$\n\n**Beispiel:** $f(1, 1) = (3, 0)$, $f(1, -1) = (1, 2)$, gesucht $f(2, 0)$:\n- $(2, 0) = (1, 1) + (1, -1)$\n- $f(2, 0) = (3, 0) + (1, 2) = (4, 2)$',
     },
 
     {
@@ -423,6 +437,7 @@ window.DECKS.push({
     {
       term: 'Grenzverteilung',
       def: 'Für große $k$ konvergiert $A^k x$ gegen eine feste Verteilung – im Beispiel $(\\tfrac{1}{5}, \\tfrac{2}{5}, \\tfrac{2}{5})^{\\mathrm{T}}$.\n- alle Spalten von $\\lim A^k$ sind gleich\n- daher landet jede Startverteilung (z. B. $(\\tfrac13, \\tfrac13, \\tfrac13)^{\\mathrm{T}}$) bei derselben Verteilung',
+      calc: '- konvergiert $A^k x \\to x^*$, folgt aus $A^{k+1}x = A(A^k x)$: $Ax^* = x^*$\n- LGS $(I - A)\\,x^* = O$ lösen (Eigenvektor zum Eigenwert 1)\n- so skalieren, dass die Summe der Einträge 1 ist (Verteilung)\n\n**Beispiel:** $A = \\begin{pmatrix} 0{,}9 & 0{,}2 \\\\ 0{,}1 & 0{,}8 \\end{pmatrix}$: $(I - A)x = O$ ⇔ $0{,}1x_1 = 0{,}2x_2$ → $x_1 = 2x_2$ → $x^* = \\left(\\frac23, \\frac13\\right)^{\\mathrm{T}}$',
     },
     {
       term: 'Markov-Kette (Autovermietung)',

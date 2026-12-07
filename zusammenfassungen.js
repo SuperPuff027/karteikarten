@@ -11,7 +11,7 @@ window.SUMMARIES = [
     id: 'zf-analysis1',
     name: 'Analysis 1',
     color: 'rose',
-    description: 'Analysis 1 (EI, TUM, WS 26/27): Zusammenfassung von Kapitel 1–2 mit den Themen aus Übungsblatt 1–5 und das Rezeptbuch mit Lösungsrezepten für jeden Aufgabentyp.',
+    description: 'Analysis 1 (EI, TUM, WS 26/27): Zusammenfassungen von Kapitel 1–2 (mit den Themen aus Übungsblatt 1–5) und Kapitel 3–4 sowie das Rezeptbuch mit Lösungsrezepten für jeden Aufgabentyp.',
     docs: [
       {
         id: 'zf-analysis1-zusammenfassung',
@@ -34,6 +34,26 @@ window.SUMMARIES = [
           [1, 13, "2.2 Grenzwertbestimmung"],
           [1, 15, "2.3 Unendliche Reihen und Konvergenzkriterien"],
           [0, 16, "Spickzettel"]
+        ],
+      },
+      {
+        id: 'zf-analysis1-kapitel3-4',
+        name: 'Zusammenfassung Kapitel 3–4',
+        description: 'Skript Kapitel 3–4 (Funktionengrenzwerte, Stetigkeit, Zwischenwertsatz, Bisektion, Folgen und Reihen in ℂ, komplexe Exponentialfunktion, Potenzreihen, Konvergenzradius) mit allen Beispielen durchgerechnet und Spickzettel. Grün = Kapitel, lila = Unterabschnitte, gelb = Definitionen und Sätze.',
+        dir: 'zusammenfassungen/analysis1/kapitel3-4/',
+        pages: 8,
+        width: 1241, height: 1754,
+        pdf: 'zusammenfassungen/analysis1/kapitel3-4/Analysis1_Zusammenfassung_Kap3-4.pdf',
+        toc: [
+          [0, 1, "3 Funktionengrenzwerte, Stetigkeit"],
+          [1, 1, "3.1 Funktionengrenzwerte"],
+          [1, 3, "3.2 Stetige Funktionen"],
+          [0, 4, "4 Folgen und Reihen in ℂ, Potenzreihen"],
+          [1, 4, "4.1 Folgen und Grenzwerte in ℂ"],
+          [1, 5, "4.2 Reihen in ℂ"],
+          [1, 5, "4.3 Komplexe Exponentialfunktion"],
+          [1, 6, "4.4 Potenzreihen"],
+          [0, 8, "Spickzettel"]
         ],
       },
       {

@@ -1,4 +1,4 @@
-/* Lernset Analysis 1 (Skript Kapitel 1 Grundlagen, Kapitel 2 Folgen und Reihen).
+/* Lernset Analysis 1 (Skript Kapitel 1 Grundlagen, 2 Folgen und Reihen, 3 Funktionengrenzwerte und Stetigkeit, 4 Folgen und Reihen in C, Potenzreihen).
  * Format wie in decks.js: def (Stichpunkte pro Ding), more, calc (Rechenweg), img.
  */
 window.DECKS = window.DECKS || [];
@@ -6,7 +6,7 @@ window.DECKS.push({
   id: 'analysis-1',
   name: 'Analysis1',
   color: 'rose',
-  description: 'Kapitel 1–2: Mengen, Induktion, Zahlbereiche, Ungleichungen, Supremum, Summen, Binomialformel, Trigonometrie, komplexe Zahlen, Folgen, Grenzwerte, Reihen.',
+  description: 'Kapitel 1–4: Mengen, Induktion, Zahlbereiche, Ungleichungen, Supremum, Summen, Binomialformel, Trigonometrie, komplexe Zahlen, Folgen, Grenzwerte, Reihen, Funktionsgrenzwerte, Stetigkeit, Folgen und Reihen in ℂ, komplexe Exponentialfunktion, Potenzreihen.',
   cards: [
     { chapter: '1.1 Mengen' },
     {
@@ -67,10 +67,12 @@ window.DECKS.push({
     {
       term: 'Gaußsche Summenformel',
       def: '**In Worten:** Die Summe der ersten $n$ natürlichen Zahlen ist $n$ mal $(n + 1)$, geteilt durch 2.\n\n**Formal:** $$\\sum_{i=1}^{n} i = 1 + 2 + \\dots + n = \\frac{n(n + 1)}{2}$$ für alle $n \\in \\mathbb{N}$',
+      calc: '- Summe auf die Form $\\sum_{k=1}^{n} k$ bringen (Konstanten ausklammern, Startindex über Differenz)\n- $\\frac{n(n + 1)}{2}$ einsetzen\n\n$\\sum_{k=11}^{20} k = \\sum_{k=1}^{20} k - \\sum_{k=1}^{10} k = 210 - 55 = 155$',
     },
     {
       term: 'Geometrische Summenformel',
       def: '**In Worten:** Die Summe der Potenzen $q^0, q^1, \\dots, q^n$ ist für $q \\neq 1$ gleich $1 - q^{n+1}$ geteilt durch $1 - q$; für $q = 1$ ist sie $n + 1$.\n\n**Formal:** $$\\sum_{i=0}^{n} q^i = \\begin{cases} \\dfrac{1 - q^{n+1}}{1 - q}, & q \\neq 1 \\\\[4pt] n + 1, & q = 1 \\end{cases}$$',
+      calc: '- Startindex auf 0 bringen (Faktor ausklammern)\n- $q$ und die Anzahl der Glieder ablesen\n- $\\frac{1 - q^{n+1}}{1 - q}$ einsetzen\n\n- $\\sum_{k=0}^{5} 2^k = \\frac{1 - 2^6}{1 - 2} = 63$\n- $\\sum_{k=2}^{4} 3^k = 3^2 \\sum_{k=0}^{2} 3^k = 9 \\cdot \\frac{1 - 27}{1 - 3} = 117$',
     },
     {
       term: 'Ordnung auf ℕ',
@@ -255,6 +257,7 @@ window.DECKS.push({
     {
       term: 'Additionstheorem',
       def: '**In Worten:** Kosinus und Sinus einer Winkelsumme lassen sich durch Sinus und Kosinus der einzelnen Winkel ausdrücken.\n\n**Formal:** Für alle $x, y \\in \\mathbb{R}$:\n- $\\cos(x + y) = \\cos x \\cos y - \\sin x \\sin y$\n- $\\sin(x + y) = \\sin x \\cos y + \\cos x \\sin y$\n\nFolgt z. B.: $\\sin(x + \\frac{\\pi}{2}) = \\cos x$.',
+      calc: '- Winkel als Summe/Differenz bekannter Winkel schreiben\n- Additionstheorem einsetzen\n- bekannte Werte einsetzen\n\n$\\cos\\frac{5\\pi}{12} = \\cos\\left(\\frac{\\pi}{4} + \\frac{\\pi}{6}\\right) = \\frac{\\sqrt2}{2}\\cdot\\frac{\\sqrt3}{2} - \\frac{\\sqrt2}{2}\\cdot\\frac12 = \\frac{\\sqrt6 - \\sqrt2}{4}$',
     },
     {
       term: 'Tangens und Kotangens',
@@ -320,6 +323,7 @@ window.DECKS.push({
     {
       term: 'Realteil, Imaginärteil, Konjugation, Betrag',
       def: 'Für $z = a + bi$:\n- $\\text{Re}(z) = a$\n- $\\text{Im}(z) = b$\n- $\\bar z = a - bi$\n- $|z| = \\sqrt{a^2 + b^2}$, $\\;z \\bar z = |z|^2$',
+      calc: '$z = 3 - 4i$:\n- $\\text{Re}(z) = 3$\n- $\\text{Im}(z) = -4$ (reell, ohne $i$!)\n- $\\bar z = 3 + 4i$\n- $|z| = \\sqrt{9 + 16} = 5$, $\\;z\\bar z = 25 = |z|^2$',
     },
     {
       term: 'Division komplexer Zahlen',
@@ -343,6 +347,7 @@ window.DECKS.push({
     {
       term: 'Multiplikation in Polardarstellung',
       def: '- Beträge multiplizieren\n- Argumente addieren\n\n$z w = |z||w|\\,e^{i(\\varphi + \\psi)}$; $\\;\\frac{1}{z} = \\frac{1}{r} e^{-i\\varphi}$',
+      calc: '- beide Zahlen in Polardarstellung bringen\n- Beträge multiplizieren (dividieren), Winkel addieren (subtrahieren)\n- Winkel ggf. in $(-\\pi, \\pi]$ zurückholen\n\n$z = 2e^{i\\pi/6}$, $w = 3e^{i\\pi/3}$: $zw = 6e^{i\\pi/2} = 6i$, $\\;\\frac{z}{w} = \\frac23 e^{-i\\pi/6}$',
     },
     {
       term: 'Potenz einer komplexen Zahl',
@@ -359,6 +364,7 @@ window.DECKS.push({
     {
       term: 'Einheitswurzeln',
       def: 'Die Lösungen von $z^n = 1$ in $\\mathbb{C}$: $$z_k = e^{2\\pi i k/n}, \\quad k = 0, 1, \\ldots, n - 1$$\n- liegen als regelmäßiges $n$-Eck auf dem Einheitskreis\n- ihre Summe ist 0 (für $n \\ge 2$), z. B. Drehstrom: $1 + e^{2\\pi i/3} + e^{4\\pi i/3} = 0$',
+      calc: '- $z_k = e^{2\\pi i k/n}$ für $k = 0, \\ldots, n - 1$ aufschreiben\n- mit $\\cos$ und $\\sin$ in kartesische Form bringen\n- liegen als regelmäßiges $n$-Eck auf dem Einheitskreis; Summe $= 0$ (für $n \\ge 2$)\n\n- $n = 4$: $1, i, -1, -i$\n- $n = 3$: $1$, $-\\frac12 + \\frac{\\sqrt3}{2}i$, $-\\frac12 - \\frac{\\sqrt3}{2}i$',
     },
     {
       term: 'Komplexe Gleichung mit Re und Im',
@@ -373,6 +379,7 @@ window.DECKS.push({
     {
       term: 'Betrag eines Quotienten',
       def: '$$\\left|\\frac{z}{w}\\right| = \\frac{|z|}{|w|}, \\qquad |z w| = |z|\\,|w|$$ Spart bei Ungleichungen wie $\\left|\\frac{a + 3i}{i - 1}\\right| > 1$ das Ausrechnen des Bruchs.',
+      calc: '- Beträge von Zähler und Nenner einzeln berechnen\n- teilen – ohne vorher komplex zu dividieren\n\n$\\left|\\frac{3 + 4i}{1 - i}\\right| = \\frac{|3 + 4i|}{|1 - i|} = \\frac{5}{\\sqrt2}$',
     },
 
     { chapter: '2.1 Folgen und Grenzwert' },
@@ -416,72 +423,86 @@ window.DECKS.push({
     {
       term: 'ε-N-Kriterium (Nachweis per Definition)',
       use: 'Grenzwert beweisen (wenn er schon vermutet ist)',
-      def: '**In Worten:** Eine Folge konvergiert gegen $a$, wenn für jede noch so kleine Toleranz $\\varepsilon$ ab einem Index alle Glieder näher als $\\varepsilon$ an $a$ liegen.\n\n**Formal:** $$a_n \\to a \\;:\\Leftrightarrow\\; \\forall \\varepsilon > 0\\ \\exists N_\\varepsilon\\ \\forall n > N_\\varepsilon: |a_n - a| < \\varepsilon$$\n\n**Anwendung:** nur, wenn der Grenzwert $a$ schon vermutet wird.\n- $|a_n - a|$ vereinfachen bzw. nach oben abschätzen\n- $< \\varepsilon$ nach $n$ auflösen → $N_\\varepsilon$ angeben\n\n$a_n = \\frac{n+1}{n}$: $|a_n - 1| = \\frac1n < \\varepsilon$ für $n > \\frac{1}{\\varepsilon}$ → $a_n \\to 1$',
+      def: '**In Worten:** Eine Folge konvergiert gegen $a$, wenn für jede noch so kleine Toleranz $\\varepsilon$ ab einem Index alle Glieder näher als $\\varepsilon$ an $a$ liegen.\n\n**Formal:** $$a_n \\to a \\;:\\Leftrightarrow\\; \\forall \\varepsilon > 0\\ \\exists N_\\varepsilon\\ \\forall n > N_\\varepsilon: |a_n - a| < \\varepsilon$$',
+      calc: '**Anwendung:** nur, wenn der Grenzwert $a$ schon vermutet wird.\n- $|a_n - a|$ vereinfachen bzw. nach oben abschätzen\n- $< \\varepsilon$ nach $n$ auflösen → $N_\\varepsilon$ angeben\n\n$a_n = \\frac{n+1}{n}$: $|a_n - 1| = \\frac1n < \\varepsilon$ für $n > \\frac{1}{\\varepsilon}$ → $a_n \\to 1$',
     },
     {
       term: 'Grenzwertsätze (Rechenregeln) anwenden',
       use: 'Grenzwert berechnen',
-      def: '**In Worten:** Summe, Differenz, Produkt, Quotient, Betrag und Wurzel konvergenter Folgen konvergieren gegen die entsprechende Verknüpfung der Grenzwerte (beim Quotienten muss der Grenzwert des Nenners $\\neq 0$ sein).\n\n**Formal:** Aus $a_n \\to a$ und $b_n \\to b$ folgt\n- $a_n \\pm b_n \\to a \\pm b$, $\\;a_n b_n \\to ab$\n- $\\frac{a_n}{b_n} \\to \\frac{a}{b}$, falls $b \\neq 0$\n- $|a_n| \\to |a|$, $\\;\\sqrt{a_n} \\to \\sqrt{a}$, falls $a_n \\ge 0$\n\n**Anwendung:**\n- Folge in bekannte Bausteine zerlegen: $\\frac1n \\to 0$, $q^n \\to 0$ ($|q| < 1$), $\\sqrt[n]{n} \\to 1$\n- bei Brüchen die höchste Potenz im Nenner ausklammern\n- Voraussetzung: **beide** Teilfolgen konvergieren; bei $\\infty - \\infty$, $0 \\cdot \\infty$, $\\frac{\\infty}{\\infty}$ erst umformen\n\n$\\frac{2n^2 + 1}{n^2 - n} = \\frac{2 + 1/n^2}{1 - 1/n} \\to 2$',
+      def: '**In Worten:** Summe, Differenz, Produkt, Quotient, Betrag und Wurzel konvergenter Folgen konvergieren gegen die entsprechende Verknüpfung der Grenzwerte (beim Quotienten muss der Grenzwert des Nenners $\\neq 0$ sein).\n\n**Formal:** Aus $a_n \\to a$ und $b_n \\to b$ folgt\n- $a_n \\pm b_n \\to a \\pm b$, $\\;a_n b_n \\to ab$\n- $\\frac{a_n}{b_n} \\to \\frac{a}{b}$, falls $b \\neq 0$\n- $|a_n| \\to |a|$, $\\;\\sqrt{a_n} \\to \\sqrt{a}$, falls $a_n \\ge 0$',
+      calc: '**Anwendung:**\n- Folge in bekannte Bausteine zerlegen: $\\frac1n \\to 0$, $q^n \\to 0$ ($|q| < 1$), $\\sqrt[n]{n} \\to 1$\n- bei Brüchen die höchste Potenz im Nenner ausklammern\n- Voraussetzung: **beide** Teilfolgen konvergieren; bei $\\infty - \\infty$, $0 \\cdot \\infty$, $\\frac{\\infty}{\\infty}$ erst umformen\n\n$\\frac{2n^2 + 1}{n^2 - n} = \\frac{2 + 1/n^2}{1 - 1/n} \\to 2$',
     },
     {
       term: 'Sandwich-Kriterium (Einschließungskriterium)',
       use: 'Grenzwert bestimmen durch Einschließen',
-      def: '**In Worten:** Liegt eine Folge ab einem Index zwischen zwei Folgen mit demselben Grenzwert, hat sie auch diesen Grenzwert.\n\n**Formal:** $$\\begin{aligned} &a_n \\le c_n \\le b_n \\ (n \\ge N),\\ a_n, b_n \\to L \\\\ \\Rightarrow\\ &c_n \\to L \\end{aligned}$$\n\n**Anwendung:** wenn $c_n$ zu kompliziert für die Grenzwertsätze ist (Wurzeln, $\\sin$, Summen).\n- $c_n$ nach unten und oben durch einfachere Folgen abschätzen\n- beide Schranken müssen **denselben** Grenzwert haben\n\n$c_n = \\sqrt[n]{2^n + 3^n}$: $3 \\le c_n \\le \\sqrt[n]{2 \\cdot 3^n} = 3\\sqrt[n]{2} \\to 3$ → $c_n \\to 3$',
+      def: '**In Worten:** Liegt eine Folge ab einem Index zwischen zwei Folgen mit demselben Grenzwert, hat sie auch diesen Grenzwert.\n\n**Formal:** $$\\begin{aligned} &a_n \\le c_n \\le b_n \\ (n \\ge N),\\ a_n, b_n \\to L \\\\ \\Rightarrow\\ &c_n \\to L \\end{aligned}$$',
+      calc: '**Anwendung:** wenn $c_n$ zu kompliziert für die Grenzwertsätze ist (Wurzeln, $\\sin$, Summen).\n- $c_n$ nach unten und oben durch einfachere Folgen abschätzen\n- beide Schranken müssen **denselben** Grenzwert haben\n\n$c_n = \\sqrt[n]{2^n + 3^n}$: $3 \\le c_n \\le \\sqrt[n]{2 \\cdot 3^n} = 3\\sqrt[n]{2} \\to 3$ → $c_n \\to 3$',
     },
     {
       term: 'Vergleich mit einer Nullfolge',
       use: 'Grenzwert beweisen durch Abschätzen des Abstands',
-      def: '**In Worten:** Ist der Abstand zu $a$ ab einem Index höchstens ein festes Vielfaches einer Nullfolge, konvergiert die Folge gegen $a$.\n\n**Formal:** $$\\begin{aligned} &|a_n - a| \\le C\\, b_n \\ (n \\ge N),\\ b_n \\to 0 \\\\ \\Rightarrow\\ &a_n \\to a \\end{aligned}$$ mit einer Konstanten $C > 0$.\n\n**Anwendung:** einseitige Form des Sandwich-Kriteriums – nur der Abstand zum vermuteten Grenzwert muss nach oben abgeschätzt werden.\n\n$\\left|\\frac{n}{n+1} - 1\\right| = \\frac{1}{n+1} \\le \\frac1n \\to 0$ → $\\frac{n}{n+1} \\to 1$',
+      def: '**In Worten:** Ist der Abstand zu $a$ ab einem Index höchstens ein festes Vielfaches einer Nullfolge, konvergiert die Folge gegen $a$.\n\n**Formal:** $$\\begin{aligned} &|a_n - a| \\le C\\, b_n \\ (n \\ge N),\\ b_n \\to 0 \\\\ \\Rightarrow\\ &a_n \\to a \\end{aligned}$$ mit einer Konstanten $C > 0$.',
+      calc: '**Anwendung:** einseitige Form des Sandwich-Kriteriums – nur der Abstand zum vermuteten Grenzwert muss nach oben abgeschätzt werden.\n\n$\\left|\\frac{n}{n+1} - 1\\right| = \\frac{1}{n+1} \\le \\frac1n \\to 0$ → $\\frac{n}{n+1} \\to 1$',
     },
     {
       term: 'Beschränkt mal Nullfolge (Kriterium)',
       use: 'Nullfolge zeigen (Faktor $\\sin n$, $(-1)^n$ …)',
-      def: '**In Worten:** Das Produkt einer beschränkten Folge mit einer Nullfolge ist eine Nullfolge.\n\n**Formal:** $$|a_n| \\le K \\ \\forall n,\\quad b_n \\to 0 \\;\\Rightarrow\\; a_n b_n \\to 0$$ denn $|a_n b_n| \\le K\\,|b_n|$.\n\n**Anwendung:** bei Faktoren wie $\\sin(n)$, $\\cos(n)$, $(-1)^n$, die selbst nicht konvergieren.\n\n$\\frac{\\sin n}{n} = \\sin n \\cdot \\frac1n \\to 0$',
+      def: '**In Worten:** Das Produkt einer beschränkten Folge mit einer Nullfolge ist eine Nullfolge.\n\n**Formal:** $$|a_n| \\le K \\ \\forall n,\\quad b_n \\to 0 \\;\\Rightarrow\\; a_n b_n \\to 0$$ denn $|a_n b_n| \\le K\\,|b_n|$.',
+      calc: '**Anwendung:** bei Faktoren wie $\\sin(n)$, $\\cos(n)$, $(-1)^n$, die selbst nicht konvergieren.\n\n$\\frac{\\sin n}{n} = \\sin n \\cdot \\frac1n \\to 0$',
     },
     {
       term: 'Bestimmte Divergenz durch Minorante',
       use: 'Divergenz gegen $\\pm\\infty$ zeigen',
-      def: '**In Worten:** Liegt eine Folge ab einem Index oberhalb einer Folge, die gegen $+\\infty$ strebt, strebt sie selbst gegen $+\\infty$ (analog für $-\\infty$ mit $\\le$).\n\n**Formal:** $$\\begin{aligned} &a_n \\ge b_n \\ (n \\ge N),\\ b_n \\to +\\infty \\\\ \\Rightarrow\\ &a_n \\to +\\infty \\end{aligned}$$\n\n**Anwendung:** $a_n$ nach unten durch eine einfachere, unbeschränkt wachsende Folge abschätzen (oft mit Bernoulli).\n\n$\\frac{n^2 + 1}{n} \\ge n \\to +\\infty$',
+      def: '**In Worten:** Liegt eine Folge ab einem Index oberhalb einer Folge, die gegen $+\\infty$ strebt, strebt sie selbst gegen $+\\infty$ (analog für $-\\infty$ mit $\\le$).\n\n**Formal:** $$\\begin{aligned} &a_n \\ge b_n \\ (n \\ge N),\\ b_n \\to +\\infty \\\\ \\Rightarrow\\ &a_n \\to +\\infty \\end{aligned}$$',
+      calc: '**Anwendung:** $a_n$ nach unten durch eine einfachere, unbeschränkt wachsende Folge abschätzen (oft mit Bernoulli).\n\n$\\frac{n^2 + 1}{n} \\ge n \\to +\\infty$',
     },
     {
       term: 'Bernoulli-Abschätzung',
       use: 'Potenzen abschätzen (für Sandwich oder Minorante)',
-      def: '**In Worten:** Die Potenz $(1 + x)^n$ ist mindestens so groß wie $1 + nx$, sofern $x \\ge -1$.\n\n**Formal:** $$(1 + x)^n \\ge 1 + nx \\quad \\text{für alle } x \\ge -1,\\ n \\in \\mathbb{N}$$\n\n**Anwendung:** Potenzen $(1 + x)^n$ nach unten durch einen in $n$ linearen Ausdruck abschätzen – dann Minorante oder Sandwich.\n- $q^n \\to \\infty$ für $q > 1$: $q = 1 + h$, $q^n \\ge 1 + nh \\to \\infty$\n- $\\sqrt[n]{\\alpha} \\to 1$ für $\\alpha > 1$: $\\sqrt[n]{\\alpha} = 1 + h_n$ mit $h_n \\ge 0$, dann $\\alpha \\ge 1 + n h_n$, also $0 \\le h_n \\le \\frac{\\alpha - 1}{n} \\to 0$',
+      def: '**In Worten:** Die Potenz $(1 + x)^n$ ist mindestens so groß wie $1 + nx$, sofern $x \\ge -1$.\n\n**Formal:** $$(1 + x)^n \\ge 1 + nx \\quad \\text{für alle } x \\ge -1,\\ n \\in \\mathbb{N}$$',
+      calc: '**Anwendung:** Potenzen $(1 + x)^n$ nach unten durch einen in $n$ linearen Ausdruck abschätzen – dann Minorante oder Sandwich.\n- $q^n \\to \\infty$ für $q > 1$: $q = 1 + h$, $q^n \\ge 1 + nh \\to \\infty$\n- $\\sqrt[n]{\\alpha} \\to 1$ für $\\alpha > 1$: $\\sqrt[n]{\\alpha} = 1 + h_n$ mit $h_n \\ge 0$, dann $\\alpha \\ge 1 + n h_n$, also $0 \\le h_n \\le \\frac{\\alpha - 1}{n} \\to 0$',
     },
     {
       term: 'Differenzen- und Quotiententest',
       use: 'Monotonie zeigen',
-      def: '**In Worten:** Eine Folge ist monoton steigend, wenn jedes Glied mindestens so groß ist wie sein Vorgänger. Das prüft man über die Differenz oder, bei positiven Gliedern, über den Quotienten aufeinanderfolgender Glieder (fallend analog).\n\n**Formal:** $(a_n)$ monoton steigend\n- $\\Leftrightarrow$ $a_{n+1} - a_n \\ge 0$ für alle $n$\n- $\\Leftrightarrow$ $\\frac{a_{n+1}}{a_n} \\ge 1$ für alle $n$ (falls alle $a_n > 0$)\n\n**Anwendung:**\n- **Differenz:** $a_{n+1} - a_n \\ge 0$ → steigend, $\\le 0$ → fallend\n- **Quotient** (nur bei $a_n > 0$): $\\frac{a_{n+1}}{a_n} \\ge 1$ → steigend, $\\le 1$ → fallend – lohnt sich bei Fakultäten und Potenzen\n- **rekursiv** $a_{n+1} = f(a_n)$ mit monoton steigendem $f$: aus $a_1 \\ge a_0$ folgt per Induktion $a_{n+1} \\ge a_n$\n\n$a_n = \\frac{2^n}{n!}$: $\\frac{a_{n+1}}{a_n} = \\frac{2}{n+1} \\le 1$ für $n \\ge 1$ → fallend ab $n = 1$',
+      def: '**In Worten:** Eine Folge ist monoton steigend, wenn jedes Glied mindestens so groß ist wie sein Vorgänger. Das prüft man über die Differenz oder, bei positiven Gliedern, über den Quotienten aufeinanderfolgender Glieder (fallend analog).\n\n**Formal:** $(a_n)$ monoton steigend\n- $\\Leftrightarrow$ $a_{n+1} - a_n \\ge 0$ für alle $n$\n- $\\Leftrightarrow$ $\\frac{a_{n+1}}{a_n} \\ge 1$ für alle $n$ (falls alle $a_n > 0$)',
+      calc: '**Anwendung:**\n- **Differenz:** $a_{n+1} - a_n \\ge 0$ → steigend, $\\le 0$ → fallend\n- **Quotient** (nur bei $a_n > 0$): $\\frac{a_{n+1}}{a_n} \\ge 1$ → steigend, $\\le 1$ → fallend – lohnt sich bei Fakultäten und Potenzen\n- **rekursiv** $a_{n+1} = f(a_n)$ mit monoton steigendem $f$: aus $a_1 \\ge a_0$ folgt per Induktion $a_{n+1} \\ge a_n$\n\n$a_n = \\frac{2^n}{n!}$: $\\frac{a_{n+1}}{a_n} = \\frac{2}{n+1} \\le 1$ für $n \\ge 1$ → fallend ab $n = 1$',
     },
     {
       term: 'Monotoniekriterium anwenden',
       use: 'Konvergenz zeigen, ohne den Grenzwert zu kennen',
-      def: '**In Worten:** Eine monotone und beschränkte Folge konvergiert (steigend: gegen das Supremum). Eine monotone, unbeschränkte Folge strebt gegen $\\pm\\infty$.\n\n**Formal:**\n- $(a_n)$ monoton steigend, $a_n \\le K \\ \\forall n$ $\\Rightarrow$ $a_n \\to \\sup_n a_n$\n- $(a_n)$ monoton fallend, $a_n \\ge K \\ \\forall n$ $\\Rightarrow$ $a_n \\to \\inf_n a_n$\n- $(a_n)$ monoton steigend und unbeschränkt $\\Rightarrow$ $a_n \\to +\\infty$\n\n**Anwendung:** wenn der Grenzwert unbekannt ist (rekursive Folgen, Summen).\n- Monotonie: $a_{n+1} - a_n$ oder $\\frac{a_{n+1}}{a_n}$ untersuchen\n- Schranke angeben, oft per Induktion\n- liefert nur Konvergenz, nicht den Wert\n\n$a_n = \\sum_{k=1}^{n} \\frac{1}{k^2}$: steigend, $a_n \\le 1 + \\sum_{k=2}^{n} \\frac{1}{k(k-1)} = 2 - \\frac1n < 2$ → konvergent',
+      def: '**In Worten:** Eine monotone und beschränkte Folge konvergiert (steigend: gegen das Supremum). Eine monotone, unbeschränkte Folge strebt gegen $\\pm\\infty$.\n\n**Formal:**\n- $(a_n)$ monoton steigend, $a_n \\le K \\ \\forall n$ $\\Rightarrow$ $a_n \\to \\sup_n a_n$\n- $(a_n)$ monoton fallend, $a_n \\ge K \\ \\forall n$ $\\Rightarrow$ $a_n \\to \\inf_n a_n$\n- $(a_n)$ monoton steigend und unbeschränkt $\\Rightarrow$ $a_n \\to +\\infty$',
+      calc: '**Anwendung:** wenn der Grenzwert unbekannt ist (rekursive Folgen, Summen).\n- Monotonie: $a_{n+1} - a_n$ oder $\\frac{a_{n+1}}{a_n}$ untersuchen\n- Schranke angeben, oft per Induktion\n- liefert nur Konvergenz, nicht den Wert\n\n$a_n = \\sum_{k=1}^{n} \\frac{1}{k^2}$: steigend, $a_n \\le 1 + \\sum_{k=2}^{n} \\frac{1}{k(k-1)} = 2 - \\frac1n < 2$ → konvergent',
     },
     {
       term: 'Fixpunktmethode (rekursive Folgen)',
       use: 'Grenzwert rekursiver Folgen berechnen',
-      def: '**In Worten:** Konvergiert eine rekursive Folge $a_{n+1} = f(a_n)$ mit stetigem $f$, so ist ihr Grenzwert ein Fixpunkt von $f$.\n\n**Formal:** $$\\begin{aligned} &a_{n+1} = f(a_n),\\ f \\text{ stetig},\\ a_n \\to a \\\\ \\Rightarrow\\ &f(a) = a \\end{aligned}$$\n\n**Anwendung:**\n- **zuerst** Konvergenz zeigen (meist Monotoniekriterium)\n- dann $a_n$ und $a_{n+1}$ durch $a$ ersetzen und $a = f(a)$ lösen\n- unpassende Lösungen ausschließen (Vorzeichen, Schranken)\n\n$a_0 = 0$, $a_{n+1} = \\sqrt{2 + a_n}$: steigend, $a_n < 2$ → konvergent; $a = \\sqrt{2 + a}$ → $a^2 - a - 2 = 0$ → $a = 2$ (da $a \\ge 0$)',
+      def: '**In Worten:** Konvergiert eine rekursive Folge $a_{n+1} = f(a_n)$ mit stetigem $f$, so ist ihr Grenzwert ein Fixpunkt von $f$.\n\n**Formal:** $$\\begin{aligned} &a_{n+1} = f(a_n),\\ f \\text{ stetig},\\ a_n \\to a \\\\ \\Rightarrow\\ &f(a) = a \\end{aligned}$$',
+      calc: '**Anwendung:**\n- **zuerst** Konvergenz zeigen (meist Monotoniekriterium)\n- dann $a_n$ und $a_{n+1}$ durch $a$ ersetzen und $a = f(a)$ lösen\n- unpassende Lösungen ausschließen (Vorzeichen, Schranken)\n\n$a_0 = 0$, $a_{n+1} = \\sqrt{2 + a_n}$: steigend, $a_n < 2$ → konvergent; $a = \\sqrt{2 + a}$ → $a^2 - a - 2 = 0$ → $a = 2$ (da $a \\ge 0$)',
     },
     {
       term: 'Quotientenkriterium für Folgen',
       use: 'Nullfolge oder Divergenz zeigen',
-      def: '**In Worten:** Ist der Betrag des Quotienten aufeinanderfolgender Glieder im Grenzwert kleiner als 1, ist die Folge eine Nullfolge; ist er größer als 1, wächst ihr Betrag über alle Grenzen.\n\n**Formal:** Für $a_n \\neq 0$ und $q = \\lim_{n\\to\\infty} \\left|\\frac{a_{n+1}}{a_n}\\right|$:\n- $q < 1 \\Rightarrow a_n \\to 0$\n- $q > 1 \\Rightarrow |a_n| \\to \\infty$, also divergent\n- $q = 1$: keine Aussage ($\\frac1n$, $1$, $n$)\n\n**Anwendung:** bei Fakultäten und Potenzen $q^n$, $n^n$.\n\n$a_n = \\frac{n!}{n^n}$: $\\frac{a_{n+1}}{a_n} = \\frac{1}{(1 + 1/n)^n} \\to \\frac1e < 1$ → $a_n \\to 0$',
+      def: '**In Worten:** Ist der Betrag des Quotienten aufeinanderfolgender Glieder im Grenzwert kleiner als 1, ist die Folge eine Nullfolge; ist er größer als 1, wächst ihr Betrag über alle Grenzen.\n\n**Formal:** Für $a_n \\neq 0$ und $q = \\lim_{n\\to\\infty} \\left|\\frac{a_{n+1}}{a_n}\\right|$:\n- $q < 1 \\Rightarrow a_n \\to 0$\n- $q > 1 \\Rightarrow |a_n| \\to \\infty$, also divergent\n- $q = 1$: keine Aussage ($\\frac1n$, $1$, $n$)',
+      calc: '**Anwendung:** bei Fakultäten und Potenzen $q^n$, $n^n$.\n\n$a_n = \\frac{n!}{n^n}$: $\\frac{a_{n+1}}{a_n} = \\frac{1}{(1 + 1/n)^n} \\to \\frac1e < 1$ → $a_n \\to 0$',
     },
     {
       term: 'Cauchy-Kriterium anwenden',
       use: 'Konvergenz oder Divergenz zeigen, ohne Grenzwert',
-      def: '**In Worten:** Eine Folge konvergiert genau dann, wenn ihre Glieder ab einem Index beliebig nahe beieinander liegen.\n\n**Formal:** $$\\begin{aligned} &(a_n) \\text{ konvergent} \\\\ \\Leftrightarrow\\ &\\forall \\varepsilon > 0\\ \\exists N_\\varepsilon\\ \\forall m, n > N_\\varepsilon: \\\\ &|a_m - a_n| < \\varepsilon \\end{aligned}$$\n\n**Anwendung:** Konvergenz ohne Kenntnis des Grenzwerts.\n- **Konvergenz:** z. B. $|a_{n+1} - a_n| \\le C q^n$ mit $0 < q < 1$ → mit geometrischer Summe ist $(a_n)$ Cauchy-Folge\n- **Divergenz:** Indizes $m, n$ beliebig groß finden mit $|a_m - a_n| \\ge c > 0$\n- Achtung: $|a_{n+1} - a_n| \\to 0$ allein reicht **nicht** ($\\sqrt n$)\n\n$s_n = \\sum_{k=1}^{n} \\frac1k$: $s_{2n} - s_n \\ge n \\cdot \\frac{1}{2n} = \\frac12$ → divergent',
+      def: '**In Worten:** Eine Folge konvergiert genau dann, wenn ihre Glieder ab einem Index beliebig nahe beieinander liegen.\n\n**Formal:** $$\\begin{aligned} &(a_n) \\text{ konvergent} \\\\ \\Leftrightarrow\\ &\\forall \\varepsilon > 0\\ \\exists N_\\varepsilon\\ \\forall m, n > N_\\varepsilon: \\\\ &|a_m - a_n| < \\varepsilon \\end{aligned}$$',
+      calc: '**Anwendung:** Konvergenz ohne Kenntnis des Grenzwerts.\n- **Konvergenz:** z. B. $|a_{n+1} - a_n| \\le C q^n$ mit $0 < q < 1$ → mit geometrischer Summe ist $(a_n)$ Cauchy-Folge\n- **Divergenz:** Indizes $m, n$ beliebig groß finden mit $|a_m - a_n| \\ge c > 0$\n- Achtung: $|a_{n+1} - a_n| \\to 0$ allein reicht **nicht** ($\\sqrt n$)\n\n$s_n = \\sum_{k=1}^{n} \\frac1k$: $s_{2n} - s_n \\ge n \\cdot \\frac{1}{2n} = \\frac12$ → divergent',
     },
     {
       term: 'Teilfolgen-Kriterium',
       use: 'Divergenz zeigen',
-      def: '**In Worten:** Konvergiert eine Folge gegen $a$, konvergiert auch jede ihrer Teilfolgen gegen $a$.\n\n**Formal:** $$a_n \\to a \\;\\Rightarrow\\; a_{n_k} \\to a \\ \\text{ für jede Teilfolge } (a_{n_k})$$\n\n**Anwendung (Divergenz):** zwei Teilfolgen mit verschiedenen Grenzwerten finden, oder eine divergente Teilfolge.\n- typisch: gerade und ungerade Indizes $a_{2n}$, $a_{2n+1}$\n- umgekehrt: $a_{2n} \\to a$ **und** $a_{2n+1} \\to a$ ⇒ $a_n \\to a$\n\n$a_n = (-1)^n \\frac{n}{n+1}$: $a_{2n} \\to 1$, $a_{2n+1} \\to -1$ → divergent',
+      def: '**In Worten:** Konvergiert eine Folge gegen $a$, konvergiert auch jede ihrer Teilfolgen gegen $a$.\n\n**Formal:** $$a_n \\to a \\;\\Rightarrow\\; a_{n_k} \\to a \\ \\text{ für jede Teilfolge } (a_{n_k})$$',
+      calc: '**Anwendung (Divergenz):** zwei Teilfolgen mit verschiedenen Grenzwerten finden, oder eine divergente Teilfolge.\n- typisch: gerade und ungerade Indizes $a_{2n}$, $a_{2n+1}$\n- umgekehrt: $a_{2n} \\to a$ **und** $a_{2n+1} \\to a$ ⇒ $a_n \\to a$\n\n$a_n = (-1)^n \\frac{n}{n+1}$: $a_{2n} \\to 1$, $a_{2n+1} \\to -1$ → divergent',
     },
     {
       term: 'Unbeschränkt ⇒ divergent',
       use: 'Divergenz zeigen',
-      def: '**In Worten:** Jede konvergente Folge ist beschränkt. Umgekehrt gelesen: Eine unbeschränkte Folge hat keinen endlichen Grenzwert.\n\n**Formal:**\n- $(a_n)$ konvergent $\\Rightarrow$ $\\exists K\\ \\forall n: |a_n| \\le K$\n- Kontraposition: $(a_n)$ unbeschränkt $\\Rightarrow$ $(a_n)$ divergent\n\n**Anwendung:** schneller Divergenztest – zeigen, dass $|a_n|$ jede Schranke überschreitet.\n- Umkehrung gilt **nicht**: $(-1)^n$ ist beschränkt und divergent\n\n$a_n = (-1)^n n$: $|a_n| = n$ unbeschränkt → divergent (auch nicht gegen $\\pm\\infty$)',
+      def: '**In Worten:** Jede konvergente Folge ist beschränkt. Umgekehrt gelesen: Eine unbeschränkte Folge hat keinen endlichen Grenzwert.\n\n**Formal:**\n- $(a_n)$ konvergent $\\Rightarrow$ $\\exists K\\ \\forall n: |a_n| \\le K$\n- Kontraposition: $(a_n)$ unbeschränkt $\\Rightarrow$ $(a_n)$ divergent',
+      calc: '**Anwendung:** schneller Divergenztest – zeigen, dass $|a_n|$ jede Schranke überschreitet.\n- Umkehrung gilt **nicht**: $(-1)^n$ ist beschränkt und divergent\n\n$a_n = (-1)^n n$: $|a_n| = n$ unbeschränkt → divergent (auch nicht gegen $\\pm\\infty$)',
     },
     {
       term: 'Konvergenz einer Folge prüfen',
@@ -614,6 +635,7 @@ window.DECKS.push({
     {
       term: 'Harmonische Reihe',
       def: '**In Worten:** Die Summe der Kehrwerte aller natürlichen Zahlen ist unendlich – obwohl die Summanden gegen 0 gehen.\n\n**Formal:** $$\\sum_{n=1}^{\\infty} \\frac{1}{n} = +\\infty, \\quad \\text{obwohl } \\frac{1}{n} \\to 0$$',
+      calc: 'Divergenz durch Gruppieren:\n- $\\frac13 + \\frac14 \\ge 2 \\cdot \\frac14 = \\frac12$\n- $\\frac15 + \\dots + \\frac18 \\ge 4 \\cdot \\frac18 = \\frac12$\n- allgemein: $2^{k-1}$ Glieder ab $\\frac{1}{2^{k-1} + 1}$, jedes $\\ge \\frac{1}{2^k}$ → Block $\\ge \\frac12$\n- $s_{2^k} \\ge 1 + \\frac{k}{2} \\to \\infty$ → divergent',
     },
     {
       term: 'Reihe 1/n^α',
@@ -622,6 +644,7 @@ window.DECKS.push({
     {
       term: 'Rechenregeln für Reihen',
       def: '**In Worten:** Konvergente Reihen darf man gliedweise addieren, subtrahieren und mit einer Konstanten multiplizieren.\n\n**Formal:** Für konvergente $\\sum a_n$, $\\sum b_n$ und $c \\in \\mathbb{R}$:\n- $\\sum (a_n \\pm b_n) = \\sum a_n \\pm \\sum b_n$\n- $\\sum c\\,a_n = c \\sum a_n$',
+      calc: '- Reihe in Summe bekannter konvergenter Reihen zerlegen\n- Konstanten herausziehen\n- Werte einzeln berechnen und addieren\n\n$\\sum_{n=0}^{\\infty}\\left(\\frac{2}{2^n} + \\frac{3}{3^n}\\right) = 2 \\cdot \\frac{1}{1 - \\frac12} + 3 \\cdot \\frac{1}{1 - \\frac13} = 4 + 4{,}5 = 8{,}5$',
     },
     {
       term: 'Cauchy-Kriterium (Reihen)',
@@ -632,6 +655,7 @@ window.DECKS.push({
       term: 'Notwendige Bedingung (Nullfolge)',
       use: 'Divergenz zeigen ($a_n \\not\\to 0$)',
       def: '**In Worten:** Wenn eine Reihe konvergiert, bilden ihre Summanden eine Nullfolge.\n\n**Formal:** $$\\sum a_n \\text{ konvergent} \\;\\Rightarrow\\; a_n \\to 0$$\n- nur notwendig, nicht hinreichend (harmonische Reihe)\n- Umkehrung als Test: ist $(a_n)$ **keine** Nullfolge → Reihe divergiert',
+      calc: '- Grenzwert der Summanden $a_n$ bestimmen\n- $a_n \\not\\to 0$ → Reihe divergent\n- $a_n \\to 0$ → **keine** Aussage, anderes Kriterium nötig\n\n- $\\sum \\frac{n}{n + 1}$: $a_n \\to 1 \\neq 0$ → divergent\n- $\\sum \\frac1n$: $a_n \\to 0$, trotzdem divergent',
     },
     {
       term: 'Absolute Konvergenz',
@@ -672,6 +696,252 @@ window.DECKS.push({
       use: 'Übersicht: welches Kriterium wofür',
       def: 'Übersicht, welches Kriterium wann passt.',
       calc: '- **Nullfolge?** $a_n \\not\\to 0$ → divergent\n- **bekannte Reihe?** geometrisch, $\\frac{1}{n^\\alpha}$\n- **alternierend?** → Leibniz\n- **Fakultäten / $q^n$?** → Quotientenkriterium\n- **$n$-te Potenzen?** → Wurzelkriterium\n- **Bruch aus Potenzen von $n$?** → Vergleichskriterium (Grenzwertform) mit $\\frac{1}{n^\\alpha}$\n- **sonst** → Majoranten-/Minorantenkriterium mit Abschätzung',
+    },
+    { chapter: '3.1 Funktionengrenzwerte' },
+    {
+      term: 'Einseitiger Grenzwert',
+      def: '**In Worten:** $f$ hat für $x \\to a+$ den rechtsseitigen Grenzwert $c$, wenn für **jede** Folge $x_n \\to a$ mit $x_n > a$ die Funktionswerte $f(x_n) \\to c$ gehen. Linksseitig ($x \\to a-$) analog mit $x_n < a$.\n\n**Formal:** $$\\begin{aligned} &\\lim_{x \\to a+} f(x) = c \\;\\Leftrightarrow \\\\ &\\forall (x_n) \\subset I,\\ x_n > a,\\ x_n \\to a: \\ f(x_n) \\to c \\end{aligned}$$\n- der Wert $f(a)$ spielt für den Grenzwert keine Rolle',
+      calc: 'Einseitige Grenzwerte an einer Stelle $a$ bestimmen:\n- für $x \\to a-$ die Formel verwenden, die **links** von $a$ gilt\n- für $x \\to a+$ die Formel verwenden, die **rechts** von $a$ gilt\n- beide Werte vergleichen: gleich → Grenzwert existiert\n\nGaußklammer bei $m \\in \\mathbb{Z}$: $\\lim_{x \\to m-} [x] = m - 1$, $\\lim_{x \\to m+} [x] = m$ → kein Grenzwert',
+    },
+    {
+      term: 'Grenzwert einer Funktion',
+      def: '**In Worten:** $f$ hat für $x \\to a$ den Grenzwert $c$, wenn links- und rechtsseitiger Grenzwert existieren und beide gleich $c$ sind.\n\n**Formal:** $$\\begin{aligned} &\\lim_{x \\to a+} f(x) = \\lim_{x \\to a-} f(x) = c \\\\ \\Rightarrow\\ &\\lim_{x \\to a} f(x) = c \\end{aligned}$$\n- analog $x \\to \\pm\\infty$, z. B. $\\lim_{x \\to +\\infty} \\frac1x = 0$',
+    },
+    {
+      term: 'ε-δ-Definition des Funktionsgrenzwerts',
+      def: '**In Worten:** Zu jeder noch so kleinen $\\varepsilon$-Umgebung von $c$ gibt es eine $\\delta$-Umgebung von $a$, deren Punkte (außer $a$) alle in die $\\varepsilon$-Umgebung abgebildet werden. Äquivalent zur Folgen-Definition.\n\n**Formal:** $$\\begin{aligned} &\\lim_{x \\to a} f(x) = c \\;\\Leftrightarrow\\; \\forall \\varepsilon > 0\\ \\exists \\delta > 0\\ \\forall x \\in I,\\ x \\neq a: \\\\ &|x - a| < \\delta \\Rightarrow |f(x) - c| < \\varepsilon \\end{aligned}$$',
+    },
+    {
+      term: 'Gaußklammer',
+      def: '$[x]$ = größte ganze Zahl $\\le x$ (Treppenfunktion).\n- $[0{,}5] = 0$, $[1{,}2] = 1$, $[-3{,}3] = -4$, $[5] = 5$\n- an jedem $m \\in \\mathbb{Z}$: links Grenzwert $m - 1$, rechts $m$ → kein Grenzwert, unstetig\n- an $a \\notin \\mathbb{Z}$: $\\lim_{x \\to a} [x] = [a]$, z. B. $\\lim_{x \\to 1{,}7} [x] = 1$',
+    },
+    {
+      term: 'Rechenregeln für Funktionsgrenzwerte',
+      use: 'Grenzwert berechnen',
+      def: '**In Worten:** Wie bei Folgen: Grenzwert von Summe, Produkt und Quotient (Nenner-Grenzwert $\\neq 0$) ist die entsprechende Verknüpfung der Grenzwerte (Satz 3.1).\n\n**Formal:** Aus $\\lim_{x\\to a} f(x) = c$, $\\lim_{x\\to a} g(x) = d$ ($c, d \\in \\mathbb{R}$) folgt\n- $\\lim (f + g) = c + d$\n- $\\lim (f g) = c\\,d$, insbesondere $\\lim \\alpha f = \\alpha c$\n- $\\lim \\frac{f}{g} = \\frac{c}{d}$, falls $d \\neq 0$',
+      calc: '- **$x \\to a$ endlich:** zuerst einsetzen – ist der Nenner $\\neq 0$, ist das der Grenzwert\n- **$x \\to \\pm\\infty$:** wie bei Folgen die höchste Potenz im Nenner ausklammern, Terme $\\frac{1}{x^k} \\to 0$\n- **„$\\frac00$“:** Satz 3.1 nicht direkt anwendbar → kürzen oder erweitern\n\n$f(x) = \\frac{2x^2 + x + 3}{x^2 + x + 12}$: $\\lim_{x \\to 2} f(x) = \\frac{8 + 2 + 3}{4 + 2 + 12} = \\frac{13}{18}$; $\\lim_{x \\to +\\infty} f(x) = \\lim \\frac{2 + 1/x + 3/x^2}{1 + 1/x + 12/x^2} = 2$',
+    },
+    {
+      term: 'Grenzwert vom Typ 0/0 (Kürzen)',
+      use: 'Grenzwert berechnen',
+      def: 'Zähler und Nenner gehen beide gegen 0, z. B. $\\lim_{x \\to 1} \\frac{x^3 - 1}{x - 1}$.\n- $f$ stimmt für $x \\neq a$ mit einer gekürzten Funktion $g$ überein\n- da $f(a)$ keine Rolle spielt: $\\lim f = \\lim g$',
+      calc: '- prüfen: Zähler und Nenner $\\to 0$\n- Linearfaktor $(x - a)$ im Zähler abspalten (Polynomdivision, Faktorisieren)\n- $(x - a)$ kürzen\n- in die gekürzte Funktion einsetzen\n\n$\\frac{x^3 - 1}{x - 1} = \\frac{(x - 1)(x^2 + x + 1)}{x - 1} = x^2 + x + 1 \\to 3$ für $x \\to 1$',
+    },
+    {
+      term: 'Wurzelausdruck vom Typ 0/0 (Erweitern)',
+      use: 'Grenzwert berechnen',
+      def: 'Grenzwert wie $\\lim_{x \\to 0} \\frac{\\sqrt{1 + x} - 1}{x}$: Wurzeldifferenz im Zähler, beide Teile $\\to 0$.',
+      calc: '- mit der Gegenklammer erweitern: $\\sqrt{1 + x} + 1$\n- 3. binomische Formel im Zähler: $(\\sqrt{1 + x})^2 - 1 = x$\n- $x$ kürzen\n- einsetzen\n\n$\\frac{\\sqrt{1 + x} - 1}{x} = \\frac{x}{x(\\sqrt{1 + x} + 1)} = \\frac{1}{\\sqrt{1 + x} + 1} \\to \\frac12$',
+    },
+    {
+      term: 'Sandwich-Kriterium für Funktionen',
+      use: 'Grenzwert bestimmen durch Einschließen',
+      def: '**In Worten:** Liegt $f$ in einer Umgebung von $a$ zwischen zwei Funktionen mit demselben Grenzwert $c$, hat auch $f$ den Grenzwert $c$ (Satz 3.2).\n\n**Formal:** $$\\begin{aligned} &g(x) \\le f(x) \\le h(x) \\ \\text{für } 0 < |x - a| < \\delta, \\\\ &\\lim_{x \\to a} g(x) = \\lim_{x \\to a} h(x) = c \\\\ \\Rightarrow\\ &\\lim_{x \\to a} f(x) = c \\end{aligned}$$',
+      calc: '- beschränkten Faktor abschätzen, z. B. $-1 \\le \\sin(\\ldots) \\le 1$\n- daraus untere Schranke $g$ und obere Schranke $h$ für $f$ bauen\n- prüfen, dass $g$ und $h$ denselben Grenzwert haben\n\n$f(x) = x \\sin\\frac1x$: $-|x| \\le f(x) \\le |x|$, $\\pm|x| \\to 0$ → $\\lim_{x \\to 0} x\\sin\\frac1x = 0$',
+    },
+    {
+      term: 'Grenzwert sin(x)/x',
+      def: '**In Worten:** Für kleine $x$ ist $\\sin x \\approx x$; der Quotient geht gegen 1. Herleitung mit Flächen am Einheitskreis und Sandwich-Kriterium.\n\n**Formal:** $$\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1$$',
+      calc: 'Herleitung für $0 < x < \\frac{\\pi}{2}$:\n- Flächen: Dreieck $OAB$ $\\le$ Kreissektor $\\le$ Dreieck $OCD$\n- $\\frac12 \\sin x \\cos x \\le \\frac{x}{2} \\le \\frac12 \\frac{\\sin x}{\\cos x}$\n- durch $\\frac12 \\sin x > 0$ teilen: $\\cos x \\le \\frac{x}{\\sin x} \\le \\frac{1}{\\cos x}$\n- Kehrwerte: $\\cos x \\le \\frac{\\sin x}{x} \\le \\frac{1}{\\cos x}$\n- $\\cos x \\to 1$ → Sandwich liefert $\\frac{\\sin x}{x} \\to 1$',
+    },
+    {
+      term: 'Grenzwerte mit 1 − cos x',
+      use: 'Grenzwert berechnen',
+      def: '$$\\lim_{x \\to 0} \\frac{1 - \\cos x}{x} = 0$$ $$\\lim_{x \\to 0} \\frac{1 - \\cos x}{x^2} = \\frac12$$',
+      calc: '- mit $1 + \\cos x$ erweitern: $1 - \\cos^2 x = \\sin^2 x$\n- auf $\\frac{\\sin x}{x}$ zurückführen\n\n$\\frac{1 - \\cos x}{x} = \\frac{\\sin x}{x} \\cdot \\frac{\\sin x}{1 + \\cos x} \\to 1 \\cdot \\frac02 = 0$\n\n$\\frac{1 - \\cos x}{x^2} = \\frac{\\sin x}{x} \\cdot \\frac{\\sin x}{x} \\cdot \\frac{1}{1 + \\cos x} \\to 1 \\cdot 1 \\cdot \\frac12 = \\frac12$',
+    },
+    {
+      term: 'Grenzwert (eˣ − 1)/x',
+      def: '**In Worten:** Für kleine $x$ ist $e^x - 1 \\approx x$; der Quotient geht gegen 1 (über das Sandwich-Kriterium, im Skript nicht ausgeführt).\n\n**Formal:** $$\\lim_{x \\to 0} \\frac{e^x - 1}{x} = 1$$',
+      calc: 'Verwandte Grenzwerte durch Substitution darauf zurückführen:\n- $e^a$ ausklammern: $\\frac{e^x - e^a}{x - a} = e^a \\cdot \\frac{e^{x - a} - 1}{x - a}$\n- $y = x - a$ setzen; $x \\to a$ ⇔ $y \\to 0$\n\n$\\lim_{x \\to a} \\frac{e^x - e^a}{x - a} = e^a \\lim_{y \\to 0} \\frac{e^y - 1}{y} = e^a$',
+    },
+    {
+      term: 'Funktionsgrenzwert prüfen',
+      use: 'Übersicht: welcher Ansatz wofür',
+      def: 'Übersicht, welcher Ansatz bei $\\lim_{x \\to a} f(x)$ passt.',
+      calc: '- **einsetzen möglich (Nenner $\\neq 0$)?** → Rechenregeln, fertig\n- **$x \\to \\pm\\infty$, gebrochen rational?** → höchste Potenz ausklammern\n- **„$\\frac00$“ mit Polynomen?** → Linearfaktor $(x - a)$ kürzen\n- **„$\\frac00$“ mit Wurzeln?** → mit Gegenklammer erweitern\n- **$\\sin$, $\\cos$?** → auf $\\frac{\\sin x}{x} \\to 1$ zurückführen\n- **$e^x$?** → auf $\\frac{e^y - 1}{y} \\to 1$ substituieren\n- **beschränkter Faktor wie $\\sin\\frac1x$?** → Sandwich\n- **stückweise definiert / Sprung?** → links- und rechtsseitig getrennt',
+    },
+
+    { chapter: '3.2 Stetige Funktionen' },
+    {
+      term: 'Stetigkeit in einem Punkt',
+      def: '**In Worten:** $f$ ist in $x_0$ stetig, wenn der Grenzwert von $f$ für $x \\to x_0$ existiert und gleich dem Funktionswert ist.\n\n**Formal:** $$\\lim_{x \\to x_0} f(x) = f(x_0)$$\n- $f$ heißt **stetig auf $I$**, wenn $f$ in jedem Punkt $x_0 \\in I$ stetig ist',
+      calc: 'Stetigkeit in $x_0$ prüfen:\n- $f(x_0)$ berechnen\n- linksseitigen Grenzwert $\\lim_{x \\to x_0-} f(x)$ berechnen\n- rechtsseitigen Grenzwert $\\lim_{x \\to x_0+} f(x)$ berechnen\n- alle drei gleich → stetig; sonst unstetig\n\n$[x]$ bei $x_0 = 2$: links $1$, rechts $2$, $f(2) = 2$ → unstetig',
+    },
+    {
+      term: 'Rechenregeln für stetige Funktionen',
+      def: '**In Worten:** Summen, Vielfache, Produkte und Quotienten (Nenner $\\neq 0$) stetiger Funktionen sind stetig; ebenso Verkettungen (Satz 3.3, 3.4).\n\n**Formal:** $f, g$ stetig in $x_0$, $\\alpha \\in \\mathbb{R}$:\n- $f + g$, $\\alpha f$, $f g$ stetig in $x_0$\n- $\\frac{f}{g}$ stetig in $x_0$, falls $g(x_0) \\neq 0$\n- $f$ stetig in $x_0$, $h$ stetig in $f(x_0)$ $\\Rightarrow$ $h \\circ f$ stetig in $x_0$',
+    },
+    {
+      term: 'Wichtige stetige Funktionen',
+      def: '- Konstanten und alle Polynome: stetig auf $\\mathbb{R}$\n- $e^x$, $\\sin x$, $\\cos x$: stetig auf $\\mathbb{R}$\n- rationale Funktion $\\frac{p(x)}{q(x)}$: stetig für alle $x$ mit $q(x) \\neq 0$\n- also $\\lim_{x \\to a} p(x) = p(a)$, $\\lim_{x \\to a} e^x = e^a$, $\\lim_{x \\to a} \\sin x = \\sin a$',
+    },
+    {
+      term: 'Stetige Fortsetzung',
+      use: 'Definitionslücke schließen',
+      def: '**In Worten:** Hat $f$ an einer Definitionslücke $x_0$ einen (endlichen) Grenzwert $c$, kann man $f$ durch $g(x_0) = c$ zu einer dort stetigen Funktion $g$ fortsetzen. Ohne Grenzwert (z. B. Polstelle) geht das nicht.\n\n**Formal:** $$g(x) = \\begin{cases} f(x), & x \\neq x_0 \\\\ \\lim_{x \\to x_0} f(x), & x = x_0 \\end{cases}$$',
+      calc: '- Definitionslücke $x_0$ bestimmen (Nenner $= 0$)\n- $\\lim_{x \\to x_0} f(x)$ berechnen (kürzen, Sandwich …)\n- existiert er endlich → $g(x_0)$ = Grenzwert setzen\n- links $\\pm\\infty$ oder links ≠ rechts → nicht stetig fortsetzbar\n\n$f(x) = \\frac{(x - 1)(x + 3)}{x - 1}$: $\\lim_{x \\to 1} f(x) = 4$ → $g(x) = x + 3$\n\n$f(x) = \\frac{(x - 1)(x - 2)}{x - 3}$: links $-\\infty$, rechts $+\\infty$ → nicht fortsetzbar',
+    },
+    {
+      term: 'Stetigkeit stückweise definierter Funktionen',
+      use: 'Parameter für Stetigkeit bestimmen',
+      def: 'Funktion wie $f_a(x) = \\begin{cases} 1 + ax, & x \\le 2 \\\\ x^2 + 3, & x > 2 \\end{cases}$\n- innerhalb der Stücke stetig (Polynome)\n- kritisch ist nur die Nahtstelle',
+      calc: '- Nahtstelle $x_0$ suchen (hier $x_0 = 2$)\n- linksseitigen Grenzwert mit der linken Formel: $1 + 2a$\n- rechtsseitigen Grenzwert mit der rechten Formel: $4 + 3 = 7$\n- gleichsetzen: $1 + 2a = 7$ → $a = 3$\n- prüfen: $f_3(2) = 7$ = Grenzwert → $f_3$ stetig auf $\\mathbb{R}$',
+    },
+    {
+      term: 'Satz vom Maximum und Minimum',
+      def: '**In Worten:** Eine stetige Funktion auf einem **beschränkten, abgeschlossenen** Intervall $[a, b]$ ist beschränkt und nimmt dort ihr Maximum und Minimum an (Satz 3.5 a, b).\n\n**Formal:** $f: [a, b] \\to \\mathbb{R}$ stetig $\\Rightarrow$\n- $\\exists C: |f(x)| \\le C$ für alle $x \\in [a, b]$\n- $\\exists x_{min}, x_{max} \\in [a, b]$: $f(x_{min}) = \\min f$, $f(x_{max}) = \\max f$\n\n$\\frac1x$ auf $[1, 2]$: $\\max = f(1) = 1$, $\\min = f(2) = \\frac12$. Auf $(0, 2)$: unbeschränkt, kein Max/Min – Intervall nicht abgeschlossen.',
+    },
+    {
+      term: 'Zwischenwertsatz',
+      def: '**In Worten:** Eine stetige Funktion auf $[a, b]$ nimmt jeden Wert zwischen ihrem Minimum $m$ und ihrem Maximum $M$ an (Satz 3.5 c).\n\n**Formal:** $$\\begin{aligned} &f: [a, b] \\to \\mathbb{R} \\text{ stetig},\\ m \\le c \\le M \\\\ \\Rightarrow\\ &\\exists \\xi \\in [a, b]: f(\\xi) = c \\end{aligned}$$',
+    },
+    {
+      term: 'Nullstellensatz',
+      use: 'Existenz einer Nullstelle zeigen',
+      def: '**In Worten:** Hat eine stetige Funktion an den Rändern von $[a, b]$ verschiedene Vorzeichen, hat sie dazwischen mindestens eine Nullstelle (Satz 3.6, Folgerung aus dem Zwischenwertsatz).\n\n**Formal:** $$\\begin{aligned} &f: [a, b] \\to \\mathbb{R} \\text{ stetig},\\ f(a) f(b) < 0 \\\\ \\Rightarrow\\ &\\exists x_0 \\in (a, b): f(x_0) = 0 \\end{aligned}$$',
+      calc: '- Stetigkeit von $f$ begründen (Summe/Produkt stetiger Funktionen)\n- zwei Stellen $a < b$ mit leicht berechenbaren Werten wählen\n- Vorzeichen prüfen: $f(a) f(b) < 0$\n- → Nullstelle in $(a, b)$\n\n$f(x) = \\sin x + x^2 - 1$: $f(0) = -1 < 0$, $f(\\pi) = \\pi^2 - 1 > 0$ → Nullstelle in $(0, \\pi)$',
+    },
+    {
+      term: 'Polynom ungeraden Grades',
+      def: '**In Worten:** Jedes reelle Polynom mit ungeradem Grad hat mindestens eine reelle Nullstelle.\n\n**Begründung:** Für $a_n > 0$ gilt $p(x) \\to +\\infty$ für $x \\to +\\infty$ und $p(x) \\to -\\infty$ für $x \\to -\\infty$. Also gibt es $a < b$ mit $p(a) < 0 < p(b)$ → Nullstellensatz. Für $a_n < 0$ analog.',
+    },
+    {
+      term: 'Bisektionsverfahren',
+      use: 'Nullstelle näherungsweise bestimmen',
+      def: '**In Worten:** Intervall mit Vorzeichenwechsel immer wieder halbieren und die Hälfte behalten, in der das Vorzeichen wechselt. Die Nullstelle bleibt eingeschlossen.\n\n**Formal:** $a_0 = a$, $b_0 = b$, $c_n = \\frac{a_n + b_n}{2}$\n- $f(a_n) f(c_n) < 0$: $a_{n+1} = a_n$, $b_{n+1} = c_n$\n- $f(c_n) f(b_n) < 0$: $a_{n+1} = c_n$, $b_{n+1} = b_n$\n- $|b_n - a_n| = 2^{-n}|b_0 - a_0|$',
+      calc: '- Startintervall mit $f(a_0) f(b_0) < 0$ suchen\n- Mitte $c_n$ und $f(c_n)$ berechnen\n- Hälfte mit Vorzeichenwechsel behalten\n- wiederholen, bis $|b_n - a_n| < \\varepsilon$\n\n$f(x) = \\sin x + x^2 - 1$ auf $[0, \\pi]$, $\\varepsilon = 0{,}2$:\n- $c_0 = \\frac{\\pi}{2}$: $f = \\frac{\\pi^2}{4} > 0$ → $[0, \\frac{\\pi}{2}]$\n- $c_1 = \\frac{\\pi}{4}$: $f \\approx 0{,}32 > 0$ → $[0, \\frac{\\pi}{4}]$\n- $c_2 = \\frac{\\pi}{8}$: $f \\approx -0{,}46 < 0$ → $[\\frac{\\pi}{8}, \\frac{\\pi}{4}]$\n- $c_3 = \\frac{3\\pi}{16}$: $f \\approx -0{,}097 < 0$ → $[\\frac{3\\pi}{16}, \\frac{\\pi}{4}]$, Länge $\\approx 0{,}196 < 0{,}2$',
+    },
+    {
+      term: 'Fixpunktsatz (Intervall)',
+      use: 'Existenz eines Fixpunkts zeigen',
+      def: '**In Worten:** Eine stetige Funktion, die $[a, b]$ in sich selbst abbildet, hat mindestens einen Fixpunkt (Satz 3.7).\n\n**Formal:** $$\\begin{aligned} &f: [a, b] \\to [a, b] \\text{ stetig} \\\\ \\Rightarrow\\ &\\exists \\bar x \\in [a, b]: f(\\bar x) = \\bar x \\end{aligned}$$',
+      calc: '- prüfen: $f$ stetig und $f(x) \\in [a, b]$ für alle $x \\in [a, b]$\n- Hilfsfunktion $g(x) = f(x) - x$ (stetig)\n- $g(a) = f(a) - a \\ge 0$ und $g(b) = f(b) - b \\le 0$\n- $g(a) = 0$ oder $g(b) = 0$ → Fixpunkt am Rand; sonst Nullstellensatz für $g$\n\n$f(x) = \\cos x$ auf $[0, 1]$: $\\cos$ fällt dort, Werte in $[\\cos 1, 1] \\approx [0{,}54;\\ 1] \\subset [0, 1]$ → Fixpunkt $\\cos \\bar x = \\bar x$ existiert',
+    },
+
+    { chapter: '4.1 Folgen und Grenzwerte in ℂ' },
+    {
+      term: 'Komplexe Folge',
+      def: 'Abbildung $\\mathbb{N}_0 \\to \\mathbb{C}$ (bzw. $\\mathbb{N} \\to \\mathbb{C}$), $n \\mapsto z_n$.\n- Schreibweise $\\{z_n\\}$: $z_1, z_2, \\ldots$\n- Rechenregeln: $|z| = \\sqrt{z \\bar z}$, $|z + w| \\le |z| + |w|$, $\\overline{z + w} = \\bar z + \\bar w$, $\\overline{zw} = \\bar z \\bar w$',
+    },
+    {
+      term: 'Grenzwert einer komplexen Folge',
+      def: '**In Worten:** $z_n$ konvergiert gegen $z$, wenn der (reelle) Abstand $|z_n - z|$ eine Nullfolge ist.\n\n**Formal:** $$z_n \\to z \\;\\Leftrightarrow\\; \\lim_{n \\to \\infty} |z_n - z| = 0$$\n- Grenzwertsätze (Summe, Produkt, Quotient) gelten wie in $\\mathbb{R}$',
+      calc: '- Grenzwert $z$ vermuten (Real- und Imaginärteil einzeln)\n- $z_n - z$ berechnen\n- Betrag $|z_n - z|$ bilden (reelle Folge)\n- zeigen, dass $|z_n - z| \\to 0$\n\n$z_n = \\frac{1}{2n} + \\frac{n}{n + 1} i$, Vermutung $i$: $z_n - i = \\frac{1}{2n} - \\frac{1}{n + 1} i$, $|z_n - i| = \\sqrt{\\frac{1}{4n^2} + \\frac{1}{(n + 1)^2}} \\to 0$ → $z_n \\to i$',
+    },
+    {
+      term: 'Konvergenz über Real- und Imaginärteil',
+      use: 'Grenzwert komplexer Folgen bestimmen',
+      def: '**In Worten:** Eine komplexe Folge konvergiert genau dann, wenn Real- und Imaginärteil (als reelle Folgen) konvergieren.\n\n**Formal:** $$\\begin{aligned} z_n \\to z \\;\\Leftrightarrow\\; &\\text{Re}(z_n) \\to \\text{Re}(z) \\text{ und} \\\\ &\\text{Im}(z_n) \\to \\text{Im}(z) \\end{aligned}$$',
+      calc: '- $z_n$ in $\\text{Re}(z_n) + i\\,\\text{Im}(z_n)$ zerlegen\n- beide reellen Grenzwerte bestimmen\n- beide konvergent → $z = \\lim \\text{Re} + i \\lim \\text{Im}$; einer divergent → $z_n$ divergent\n\n$z_n = \\left(1 - \\frac3n\\right)^n + i\\,\\frac{2n^2 + 3n + 5}{n^2 + 1}$ → $e^{-3} + 2i$\n\n$w_n = \\frac5n + (-1)^n i$: $\\text{Im}(w_n) = (-1)^n$ divergiert → $w_n$ divergent',
+    },
+    {
+      term: 'Gebrochen-rationale komplexe Folge',
+      use: 'Grenzwert berechnen',
+      def: 'Folge wie $z_n = \\frac{(2 + i)n^2 + in + 3}{(3 - i)n^2 - 2n + i + 7}$ – Koeffizienten komplex.',
+      calc: '- höchste Potenz $n^2$ in Zähler und Nenner ausklammern\n- Terme mit $\\frac1n$, $\\frac{1}{n^2}$ gehen gegen 0\n- Quotient der führenden Koeffizienten bilden\n- komplex dividieren (mit konjugiertem Nenner erweitern)\n\n$z_n \\to \\frac{2 + i}{3 - i} = \\frac{(2 + i)(3 + i)}{9 + 1} = \\frac{5 + 5i}{10} = \\frac12 + \\frac12 i$',
+    },
+
+    { chapter: '4.2 Reihen in ℂ' },
+    {
+      term: 'Komplexe Reihe',
+      def: 'Für $\\{a_n\\} \\subset \\mathbb{C}$ Partialsummen $s_n = \\sum_{k=0}^{n} a_k$.\n- konvergent, wenn $s_n \\to s \\in \\mathbb{C}$: $\\sum_{n=0}^{\\infty} a_n = s$\n- sonst divergent',
+    },
+    {
+      term: 'Absolute Konvergenz in ℂ',
+      def: '**In Worten:** Die komplexe Reihe $\\sum a_n$ heißt absolut konvergent, wenn die reelle Reihe der Beträge $\\sum |a_n|$ konvergiert. Absolut konvergent ⇒ konvergent.\n\n**Formal:** $$\\begin{aligned} &\\textstyle\\sum_{n=0}^{\\infty} |a_n| \\text{ konvergent} \\\\ \\Rightarrow\\ &\\textstyle\\sum_{n=0}^{\\infty} a_n \\text{ konvergent} \\end{aligned}$$',
+      calc: '- Betrag $|a_n| = \\sqrt{\\text{Re}(a_n)^2 + \\text{Im}(a_n)^2}$ berechnen\n- reelle Reihe $\\sum |a_n|$ mit bekannten Kriterien prüfen\n\n$a_n = \\frac{2}{n^2} - i\\frac{(-1)^n}{n^2}$: $|a_n| = \\sqrt{\\frac{4}{n^4} + \\frac{1}{n^4}} = \\frac{\\sqrt5}{n^2}$, $\\sum \\frac{\\sqrt5}{n^2}$ konvergent → absolut konvergent',
+    },
+    {
+      term: 'Rechenregeln für komplexe Reihen',
+      def: 'Wie in $\\mathbb{R}$:\n- Summe zweier konvergenter Reihen ist konvergent\n- absolut konvergent ⇒ konvergent\n- $\\sum a_n$ konvergent ⇒ $a_n \\to 0$\n- Majoranten-, Quotienten- und Wurzelkriterium gelten mit dem komplexen Betrag\n- Achtung: in $\\mathbb{C}$ gibt es kein $<$ – man vergleicht immer die reellen Beträge $|a_n|$',
+    },
+    {
+      term: 'Majorantenkriterium in ℂ',
+      use: 'absolute Konvergenz zeigen',
+      def: '**In Worten:** Ist $|a_n|$ ab einem Index durch die Glieder einer konvergenten reellen Reihe beschränkt, konvergiert $\\sum a_n$ absolut.\n\n**Formal:** $$\\begin{aligned} &|a_n| \\le b_n \\ (n \\ge N),\\ \\textstyle\\sum b_n \\text{ konvergent} \\\\ \\Rightarrow\\ &\\textstyle\\sum a_n \\text{ absolut konvergent} \\end{aligned}$$',
+      calc: '- $|a_n|$ berechnen (Betrag von Zähler und Nenner getrennt)\n- nach oben durch eine bekannte konvergente Reihe abschätzen (geometrisch, $\\frac{1}{n^2}$)\n\n$a_n = \\frac{(1 + i)^n}{3^n n}$: $|a_n| = \\left(\\frac{\\sqrt2}{3}\\right)^n \\frac1n \\le \\left(\\frac{\\sqrt2}{3}\\right)^n$, geometrische Reihe mit $\\frac{\\sqrt2}{3} < 1$ → absolut konvergent',
+    },
+    {
+      term: 'Geometrische Reihe in ℂ',
+      def: '**In Worten:** Wie im Reellen, nur mit dem komplexen Betrag: konvergent für $|z| < 1$.\n\n**Formal:** $$\\sum_{n=0}^{\\infty} z^n = \\frac{1}{1 - z}$$ für alle $z \\in \\mathbb{C}$ mit $|z| < 1$',
+      calc: '- Reihe auf die Form $\\sum c\\,z^n$ bringen\n- $|z| < 1$ prüfen\n- Wert $\\frac{c}{1 - z}$ ausrechnen, komplex dividieren\n\n$\\sum_{n=0}^{\\infty} \\left(\\frac{i}{2}\\right)^n$: $\\left|\\frac i2\\right| = \\frac12 < 1$, Wert $\\frac{1}{1 - i/2} = \\frac{2}{2 - i} = \\frac{2(2 + i)}{5} = \\frac45 + \\frac25 i$',
+    },
+    {
+      term: 'Quotientenkriterium in ℂ',
+      use: 'absolute Konvergenz oder Divergenz zeigen',
+      def: '**In Worten:** Ist der Betrag des Quotienten aufeinanderfolgender Glieder ab einem Index durch ein $q < 1$ beschränkt, konvergiert die Reihe absolut; ist er stets $\\ge 1$, divergiert sie. Wurzelkriterium analog.\n\n**Formal:**\n- $\\left|\\frac{a_{n+1}}{a_n}\\right| \\le q < 1$ für $n > N$ $\\Rightarrow$ $\\sum a_n$ absolut konvergent\n- $\\left|\\frac{a_{n+1}}{a_n}\\right| \\ge 1$ für $n > N$ $\\Rightarrow$ $\\sum a_n$ divergent',
+      calc: '- $\\left|\\frac{a_{n+1}}{a_n}\\right|$ bilden und kürzen\n- Grenzwert $< 1$ → ab einem Index $\\le q < 1$ → absolut konvergent\n\n$a_n = \\frac{(1 + i)^n}{3^n n}$: $\\left|\\frac{a_{n+1}}{a_n}\\right| = \\frac{|1 + i|}{3} \\cdot \\frac{n}{n + 1} = \\frac{\\sqrt2}{3} \\cdot \\frac{n}{n + 1} \\to \\frac{\\sqrt2}{3} < 1$ → absolut konvergent',
+    },
+
+    { chapter: '4.3 Komplexe Exponentialfunktion' },
+    {
+      term: 'Komplexe Exponentialfunktion',
+      def: '**In Worten:** Wie im Reellen über die Exponentialreihe definiert; sie konvergiert für jedes $z \\in \\mathbb{C}$ absolut.\n\n**Formal:** $$e^z = \\exp(z) = \\sum_{n=0}^{\\infty} \\frac{z^n}{n!}, \\quad z \\in \\mathbb{C}$$\n- $e^0 = 1$, $\\;e^{z + w} = e^z e^w$, $\\;\\overline{e^z} = e^{\\bar z}$',
+      calc: 'Absolute Konvergenz mit dem Quotientenkriterium:\n- $a_n = \\frac{z^n}{n!}$\n- $\\left|\\frac{a_{n+1}}{a_n}\\right| = \\frac{|z|^{n+1} n!}{(n + 1)!\\,|z|^n} = \\frac{|z|}{n + 1}$\n- $\\frac{|z|}{n + 1} \\to 0 < 1$ für jedes feste $z$ → absolut konvergent für alle $z \\in \\mathbb{C}$',
+    },
+    {
+      term: 'Formel von Euler',
+      def: '**In Worten:** $e^{ix}$ ist die Zahl auf dem Einheitskreis mit Winkel $x$: Realteil $\\cos x$, Imaginärteil $\\sin x$.\n\n**Formal:** $$e^{ix} = \\cos x + i \\sin x, \\quad x \\in \\mathbb{R}$$\n- $\\cos x = \\text{Re}\\,e^{ix}$, $\\sin x = \\text{Im}\\,e^{ix}$ (mögliche Definition von $\\sin$, $\\cos$)\n- Polardarstellung: $z = r(\\cos\\varphi + i\\sin\\varphi) = r e^{i\\varphi}$ mit $r = |z|$, $\\varphi = \\arg z$',
+    },
+    {
+      term: 'Betrag von e^{ix}',
+      def: '**In Worten:** Für reelles $x$ liegt $e^{ix}$ auf dem Einheitskreis.\n\n**Formal:** $$|e^{ix}| = 1 \\quad \\text{für alle } x \\in \\mathbb{R}$$',
+      calc: '- $|w|^2 = w \\bar w$ verwenden\n- $\\overline{e^{ix}} = e^{\\overline{ix}} = e^{-ix}$\n- $|e^{ix}|^2 = e^{ix} e^{-ix} = e^0 = 1$ → $|e^{ix}| = 1$',
+    },
+    {
+      term: 'eᶻ für z = x + iy',
+      use: 'komplexe Exponentialwerte berechnen',
+      def: '$$e^{x + iy} = e^x e^{iy} = e^x(\\cos y + i \\sin y)$$\n- Betrag $|e^z| = e^x$, Argument $y$\n- $e^{ix}$ ist $2\\pi$-periodisch: $e^{i(x + 2\\pi)} = e^{ix}$ (die reelle $e^x$ ist dagegen streng monoton)',
+      calc: '- $z$ in Realteil $x$ und Imaginärteil $y$ zerlegen\n- $e^z = e^x(\\cos y + i\\sin y)$\n- $\\cos y$, $\\sin y$ auswerten, ausmultiplizieren\n\n$e^{1 + i\\pi/2} = e\\left(\\cos\\frac\\pi2 + i\\sin\\frac\\pi2\\right) = e\\,i$',
+    },
+    {
+      term: 'Reihen für Sinus und Kosinus',
+      def: '$$\\begin{aligned} \\cos x &= \\sum_{k=0}^{\\infty} (-1)^k \\frac{x^{2k}}{(2k)!} \\\\ &= 1 - \\frac{x^2}{2!} + \\frac{x^4}{4!} - \\ldots \\end{aligned}$$ $$\\begin{aligned} \\sin x &= \\sum_{k=0}^{\\infty} (-1)^k \\frac{x^{2k+1}}{(2k + 1)!} \\\\ &= x - \\frac{x^3}{3!} + \\frac{x^5}{5!} - \\ldots \\end{aligned}$$\n- beide absolut konvergent für alle $x \\in \\mathbb{R}$ (Majorante: Exponentialreihe)',
+      calc: 'Herleitung aus der Euler-Formel:\n- $z = ix$ in $e^z = \\sum \\frac{z^n}{n!}$ einsetzen\n- Potenzen von $i$: $i^{2k} = (-1)^k$, $i^{2k+1} = (-1)^k i$\n- Summanden nach geraden ($n = 2k$, reell) und ungeraden ($n = 2k + 1$, imaginär) Indizes sortieren\n- Realteil $= \\cos x$, Imaginärteil $= \\sin x$ (Euler-Formel)',
+    },
+
+    { chapter: '4.4 Potenzreihen' },
+    {
+      term: 'Potenzreihe',
+      def: 'Reihe der Form $$\\sum_{n=0}^{\\infty} a_n (z - z_0)^n$$ mit Koeffizienten $a_n \\in \\mathbb{R}$ oder $\\mathbb{C}$ und Zentrum $z_0 \\in \\mathbb{C}$.\n- Beispiele: $e^z$, $\\sin x$, $\\cos x$ (Zentrum 0)\n- Konvergenzmenge $M = \\{z \\in \\mathbb{C} \\mid \\sum a_n z^n \\text{ konvergiert}\\}$ – im Wesentlichen eine Kreisscheibe bzw. ein Intervall',
+    },
+    {
+      term: 'Konvergenzradius',
+      def: '**In Worten:** Der Konvergenzradius ist der größte Abstand zum Zentrum, bis zu dem die Potenzreihe konvergiert.\n\n**Formal:** $$R = \\sup\\{|z| \\mid z \\in M\\}$$\n- konvergiert die Reihe in $w$, dann absolut für alle $|z| < |w|$ (Vergleich mit geometrischer Reihe, $q = \\frac{|z|}{|w|} < 1$)\n- also $B_R(0) = \\{z \\mid |z| < R\\} \\subset M$',
+    },
+    {
+      term: 'Konvergenzverhalten von Potenzreihen',
+      def: '**In Worten:** Innerhalb des Konvergenzradius konvergiert die Reihe absolut, außerhalb divergiert sie; auf dem Rand ist alles möglich (Satz 4.1).\n\n**Formal:** Es gibt $R \\in [0, \\infty]$ mit\n- $R = 0$: Konvergenz nur für $z = 0$\n- $0 < R < \\infty$: absolut konvergent für $|z| < R$, divergent für $|z| > R$\n- $R = +\\infty$: absolut konvergent für alle $z \\in \\mathbb{C}$\n- reell: konvergent auf $(-R, R)$; $x = \\pm R$ einzeln prüfen',
+    },
+    {
+      term: 'Konvergenzradius berechnen',
+      use: 'Konvergenzradius bestimmen',
+      def: '**In Worten:** Existiert einer der beiden Grenzwerte, liefert er direkt den Konvergenzradius.\n\n**Formal:** $$R = \\lim_{n \\to \\infty} \\frac{|a_n|}{|a_{n+1}|}$$ oder $$R = \\lim_{n \\to \\infty} \\frac{1}{\\sqrt[n]{|a_n|}}$$\n- Achtung: $\\frac{|a_n|}{|a_{n+1}|}$ – umgekehrt wie beim Quotientenkriterium',
+      calc: '- Koeffizienten $a_n$ ablesen (alles vor $z^n$)\n- Quotientenformel (bei Fakultäten, Brüchen) oder Wurzelformel (bei $n$-ten Potenzen) verwenden\n- Grenzwert ausrechnen → $R$\n\n- $\\sum x^n$: $a_n = 1$ → $R = 1$\n- $\\sum \\frac{x^n}{n}$: $R = \\lim \\frac{n + 1}{n} = 1$\n- $\\sum \\frac{x^n}{n^2}$: $R = \\lim \\frac{(n + 1)^2}{n^2} = 1$\n- $\\sum \\frac{z^n}{n!}$: $R = \\lim (n + 1) = \\infty$',
+    },
+    {
+      term: 'Konvergenzmenge reeller Potenzreihen',
+      use: 'Konvergenzbereich mit Randpunkten bestimmen',
+      def: 'Konvergenzmenge $M$ einer reellen Potenzreihe $\\sum a_n x^n$: Intervall $(-R, R)$ plus die Randpunkte, in denen die Reihe konvergiert.',
+      calc: '- $R$ berechnen → $(-R, R) \\subset M$\n- $x = R$ und $x = -R$ einsetzen\n- die entstehenden Zahlenreihen einzeln prüfen (harmonisch, Leibniz, Majorante)\n\n- $\\sum x^n$: bei $\\pm 1$ divergent → $M = (-1, 1)$\n- $\\sum \\frac{x^n}{n}$: $x = 1$ harmonisch (divergent), $x = -1$ Leibniz (konvergent) → $M = [-1, 1)$\n- $\\sum \\frac{x^n}{n^2}$: bei $\\pm 1$ Majorante $\\sum \\frac{1}{n^2}$ → $M = [-1, 1]$',
+    },
+    {
+      term: 'Limes superior und Limes inferior',
+      def: '**In Worten:** $\\limsup$ ist der größte, $\\liminf$ der kleinste Grenzwert konvergenter Teilfolgen (größter bzw. kleinster Häufungspunkt) – nicht der größte oder kleinste Folgenwert.\n\n**Formal:** $$\\begin{aligned} \\liminf_{n \\to \\infty} x_n &= \\sup_{n} \\big(\\inf\\{x_m \\mid m > n\\}\\big) \\\\ \\limsup_{n \\to \\infty} x_n &= \\inf_{n} \\big(\\sup\\{x_m \\mid m > n\\}\\big) \\end{aligned}$$\n- nach oben unbeschränkt: $\\limsup = +\\infty$; nach unten unbeschränkt: $\\liminf = -\\infty$\n- konvergent ⇔ $\\limsup = \\liminf = \\lim$',
+      calc: '- Teilfolgen suchen, die konvergieren (z. B. gerade/ungerade Indizes)\n- deren Grenzwerte bestimmen\n- größter → $\\limsup$, kleinster → $\\liminf$\n- endlich viele Ausreißer ändern nichts\n\n$x_n = (-1)^n$: $x_{2k} \\to 1$, $x_{2k+1} \\to -1$ → $\\limsup = 1$, $\\liminf = -1$; ebenso, wenn $x_{10} = 20$ und $x_{12} = -47$ gesetzt werden',
+    },
+    {
+      term: 'Formel von Cauchy-Hadamard',
+      use: 'Konvergenzradius bestimmen, wenn kein Grenzwert existiert',
+      def: '**In Worten:** Der Konvergenzradius ist immer der Kehrwert des Limes superior von $\\sqrt[n]{|a_n|}$ – auch wenn die Grenzwerte der einfachen Formeln nicht existieren (Satz 4.2).\n\n**Formal:** $$R = \\frac{1}{\\limsup_{n \\to \\infty} \\sqrt[n]{|a_n|}}$$ mit $R = +\\infty$ bei $\\limsup = 0$ und $R = 0$ bei $\\limsup = +\\infty$',
+      calc: '- Koeffizienten $a_n$ aufschreiben (auch die Nullen!)\n- Folge $\\sqrt[n]{|a_n|}$ bilden\n- größten Häufungspunkt bestimmen → $\\limsup$\n- $R = 1 / \\limsup$\n\n$\\sum z^{n^2} = 1 + z + z^4 + z^9 + \\ldots$: $a_n = 1$ für $n = k^2$, sonst 0 → $\\sqrt[n]{|a_n|} \\in \\{0, 1\\}$, $\\limsup = 1$ → $R = 1$',
+    },
+    {
+      term: 'Potenzreihe mit Zentrum z₀',
+      use: 'Konvergenzkreis bestimmen',
+      def: '$\\sum a_n (z - z_0)^n$: Konvergenzradius $R$ wie bei Zentrum 0 berechnen.\n- absolut konvergent in $B_R(z_0) = \\{z \\in \\mathbb{C} \\mid |z - z_0| < R\\}$\n- divergent für $|z - z_0| > R$\n- Rand $|z - z_0| = R$ einzeln prüfen',
+      calc: '- $a_n$ ablesen (Faktor vor $(z - z_0)^n$)\n- $R$ wie üblich berechnen\n- Kreisscheibe um $z_0$ mit Radius $R$ angeben\n\n$\\sum \\frac{(z - 1)^n}{2^n}$: $a_n = 2^{-n}$, $R = \\lim \\frac{2^{-n}}{2^{-n-1}} = 2$ → konvergent für $|z - 1| < 2$',
     },
   ],
 });

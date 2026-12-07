@@ -17,7 +17,7 @@ Die App lässt sich auf den Home-Bildschirm legen, startet dann im Vollbild und 
 - **Lernsets als Ordner** – im Menü einen Ordner wählen und nur dieses Fach lernen
 - **Karte antippen zum Umdrehen** – Begriff → Erklärung oder umgekehrt (Erklärung → Begriff)
 - **Vertiefungskarten** – Begriffe mit mehr Inhalt bekommen eine zweite Karte („Begriff: Methode“)
-- **Berechnungs-Karten** – zu allem, was man berechnen kann, eine Karte mit dem Rechenweg in Schritten („Begriff: Berechnung“)
+- **Berechnungs-Karten** – zu allem, was man berechnen kann, eine Karte mit dem Rechenweg in Schritten und einem durchgerechneten Beispiel („Begriff: Berechnung“) – in Analysis, Lineare Algebra, Schaltungstheorie und Computertechnik
 - **Drei Bewertungen** – *Nicht gewusst*, *Unsicher*, *Gewusst*; gewusste Karten werden beim Wiederholen seltener abgefragt, schwache zuerst
 - **Lernstand** pro Ordner mit Fortschrittsbalken
 - **Eigene Ordner und Karten** direkt in der App anlegen
@@ -45,13 +45,13 @@ Lernstand und eigene Karten werden nur im eigenen Browser gespeichert (localStor
 - **Schaltungstheorie** (TUM Elektrotechnik, 1. Semester) – in 11 Kapitel-Unterordnern, einzeln oder alle zusammen lernbar; Berechnungs-Karten mit durchgerechneten Zahlenbeispielen und 42 selbst gezeichneten Schaltbild-Karten (erzeugt mit `tools/schaltbilder.py`)
 - **Computertechnik** (TUM Elektrotechnik, 1. Semester) – Zahlendarstellung, arithmetische Schaltungen, Universalrechner, Befehlssätze, MMIX, Pipelining, Cache; in 8 Kapitel-Unterordnern, mit kurzen MMIX-Codebeispielen und 25 selbst gezeichneten Schaltbild-Karten (erzeugt mit `tools/ct_schaltbilder.py`)
 - **Lineare Algebra 1** (TUM Elektrotechnik, 1. Semester) – Vektoren, LGS, Gauß, Matrizen, Inverse, Unterräume, Rangsatz, lineare Abbildungen, Basiswechsel, Markov-Ketten, Eigenwerte, Determinanten; in Kapitel-Unterordnern, mit 4 selbst gezeichneten Skizzen (`tools/la_schaltbilder.py`)
-- **Analysis1** (TUM Elektrotechnik, 1. Semester) – Kapitel 1–2: Mengen, Induktion, Zahlbereiche, Ungleichungen, Supremum, Binomialformel, Trigonometrie, komplexe Zahlen, Folgen, Grenzwerte, Reihen; in Abschnitts-Unterordnern, mit Berechnungs-Karten und 4 Skizzen (`tools/an_schaltbilder.py`)
+- **Analysis1** (TUM Elektrotechnik, 1. Semester) – Kapitel 1–4: Mengen, Induktion, Zahlbereiche, Ungleichungen, Supremum, Binomialformel, Trigonometrie, komplexe Zahlen, Folgen, Grenzwerte, Reihen, Funktionsgrenzwerte, Stetigkeit, Folgen und Reihen in ℂ, komplexe Exponentialfunktion, Potenzreihen; in Abschnitts-Unterordnern, mit Berechnungs-Karten und 4 Skizzen (`tools/an_schaltbilder.py`)
 
 ## Zusammenfassungen
 
 Unter **Zusammenfassungen** im Menü stehen ganze Skript-Zusammenfassungen zum Durchlesen (nicht als Karten):
 
-- **Analysis 1** (Ordner) – *Zusammenfassung Kapitel 1–2* inkl. Themen aus Übungsblatt 1–5 (18 Seiten) und *Analysis 1 in Rezepten* mit 50 Lösungsrezepten und Aufgaben-Register (20 Seiten)
+- **Analysis 1** (Ordner) – *Zusammenfassung Kapitel 1–2* inkl. Themen aus Übungsblatt 1–5 (18 Seiten), *Zusammenfassung Kapitel 3–4* mit Spickzettel (8 Seiten) und *Analysis 1 in Rezepten* mit 50 Lösungsrezepten und Aufgaben-Register (20 Seiten)
 - **LinAlg** (Ordner) – *Zusammenfassung Kapitel 1–18* (11 Seiten) und *Lineare Algebra in Rezepten* mit 50 Lösungsrezepten und Aufgaben-Register (20 Seiten)
 - **Schaltungstheorie** – Zusammenfassung Kapitel 1–10 (58 Seiten) mit aufklappbarem Inhaltsverzeichnis, „Weiterlesen ab Seite …“ und Link zur Original-PDF
 
