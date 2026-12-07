@@ -20,6 +20,7 @@ Die App lässt sich auf den Home-Bildschirm legen, startet dann im Vollbild und 
 - **Vertiefungskarten** – Begriffe mit mehr Inhalt bekommen eine zweite Karte („Begriff: Methode“)
 - **Berechnungs-Karten** – zu allem, was man berechnen kann, eine Karte mit dem Rechenweg in Schritten und einem durchgerechneten Beispiel („Begriff: Berechnung“) – in Analysis, Lineare Algebra, Schaltungstheorie und Computertechnik
 - **Drei Bewertungen** – *Nicht gewusst*, *Unsicher*, *Gewusst*; gewusste Karten werden beim Wiederholen seltener abgefragt, schwache zuerst
+- **Nur Schwache wiederholen** – im Ordner (und am Ende einer Runde) der Knopf „Nur Unsichere und Nicht gewusste (N)“: lernt nur die Karten, die zuletzt mit *Unsicher* oder *Nicht gewusst* bewertet wurden, nicht gewusste zuerst
 - **Lernstand** pro Ordner mit Fortschrittsbalken
 - **Eigene Ordner und Karten** direkt in der App anlegen
 - **Karten ansehen und bearbeiten** – in der Kartenliste eines Ordners eine Karte antippen: sie öffnet sich groß (antippen zum Umdrehen, ‹ › zum Blättern); über den Stift oben rechts lässt sie sich bearbeiten. Änderungen an Karten aus Skripten werden nur im eigenen Browser gespeichert und lassen sich mit „Original wiederherstellen“ zurücknehmen

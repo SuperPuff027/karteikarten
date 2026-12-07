@@ -498,6 +498,7 @@
       ${total ? statsBlock(f) : ''}
 
       <div style="margin-top:22px"><button class="btn primary block" data-action="study" ${total ? '' : 'disabled'}>${hasChapters ? 'Alle Kapitel zusammen lernen' : 'Lernen'}</button></div>
+      ${(n => n ? `<div style="margin-top:10px"><button class="btn block" data-action="study-weak">${weakLabel(n)}</button></div>` : '')(total ? weakItems(f).length : 0)}
 
       ${hasChapters ? chapterGroups(f.chapters).map(g => `<div class="section-label">${esc(g.name)}</div>
       <div class="list">${g.chapters.map(chapterRow).join('')}</div>`).join('') : `
@@ -686,7 +687,17 @@
   }
 
   // ---------- Lernen ----------
-  function buildQueue(f) {
+  // Karten, die zuletzt mit „Unsicher“ oder „Nicht gewusst“ bewertet wurden
+  const weakItems = f => studyItems(f).filter(it => stats[it.key] && stats[it.key].s !== 'known');
+  const weakLabel = n => `Nur Unsichere und Nicht gewusste (${n})`;
+
+  function buildQueue(f, weak) {
+    if (weak) {
+      // nur schwache Karten, alle; Nicht gewusst vor Unsicher
+      const items = weakItems(f);
+      if (prefs.shuffle) for (let i = items.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [items[i], items[j]] = [items[j], items[i]]; }
+      return items.sort((a, b) => rank(stats[a.key]) - rank(stats[b.key]) || (prefs.shuffle ? 0 : a.pos - b.pos));
+    }
     let items = studyItems(f);
 
     if (prefs.smart) {
@@ -708,10 +719,11 @@
     return items;
   }
 
-  function startStudy() {
+  function startStudy(weak) {
     const f = folderById(state.folderId);
-    const queue = buildQueue(f);
-    state.study = { folder: f, queue, total: queue.length, flipped: false, again: 0, first: {}, count: { known: 0, unsure: 0, wrong: 0 } };
+    const queue = buildQueue(f, weak);
+    if (!queue.length) return;
+    state.study = { folder: f, weak: !!weak, queue, total: queue.length, flipped: false, again: 0, first: {}, count: { known: 0, unsure: 0, wrong: 0 } };
     state.view = 'study';
     render();
   }
@@ -759,7 +771,9 @@
       return `<div class="study">${bar}<div class="stage"><div class="done">
         <h2>Geschafft.</h2>
         <div class="muted">${s.total} Karten · ${s.count.known} gewusst · ${s.count.unsure} unsicher · ${s.count.wrong} nicht gewusst</div>
-        <div style="display:flex;gap:10px"><button class="btn" data-action="exit-study">Zum Ordner</button><button class="btn primary" data-action="study">Nochmal lernen</button></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="btn" data-action="exit-study">Zum Ordner</button><button class="btn primary" data-action="${s.weak ? 'study-weak' : 'study'}" ${s.weak && !weakItems(s.folder).length ? 'disabled' : ''}>Nochmal lernen</button></div>
+        ${!s.weak && weakItems(s.folder).length ? `<button class="btn" data-action="study-weak">${weakLabel(weakItems(s.folder).length)}</button>` : ''}
+        ${s.weak && !weakItems(s.folder).length ? '<div class="muted">Keine unsicheren oder nicht gewussten Karten mehr.</div>' : ''}
       </div></div><div class="study-controls"></div></div>`;
     }
 
@@ -937,6 +951,7 @@
       case 'cancel-card': state.newCard = false; render(); break;
       case 'pref': prefs[el.dataset.key] = el.dataset.val === '1'; save(); render(); break;
       case 'study': startStudy(); break;
+      case 'study-weak': startStudy(true); break;
       case 'exit-study': state.view = state.folderId ? 'folder' : 'home'; state.study = null; render(); break;
       case 'flip': flip(); break;
       case 'grade': answer(el.dataset.g); break;
