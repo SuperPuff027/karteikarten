@@ -846,8 +846,76 @@ window.DECKS.push({
       moreLabel: 'Details',
     },
     {
+      term: '(p+1)-Pol als p-Tor',
+      def: '- Knoten $p+1$ wird gemeinsamer Bezugsknoten: Tor $\\mu$ = Klemme $\\mu$ und Klemme $\\mu\'$ (= Bezugsknoten)\n- Strom im Bezugsknoten: $i = \\sum_{\\mu=1}^{p} i_\\mu$\n- jeder $(p+1)$-Pol ist so ein $p$-Tor, umgekehrt nicht (die Torbedingung muss von außen erfüllt sein)',
+    },
+    {
+      term: 'Dimension des Betriebsraums eines p-Tors',
+      def: '$p$\n- $2p$ Größen: $\\boldsymbol{u}, \\boldsymbol{i} \\in \\mathbb{R}^p$\n- $p$ unabhängige Gleichungen legen das Tor fest',
+    },
+    {
+      term: 'Anzahl expliziter Beschreibungsformen eines p-Tors',
+      def: '$\\binom{2p}{p}$ – man wählt $p$ der $2p$ Torgrößen als unabhängige Variable\n- nicht jede Form muss existieren',
+      calc: '- $2p$ Torgrößen zählen\n- $p$ davon als Eingangsgrößen auswählen: $\\binom{2p}{p}$\n\n**Beispiel:** Zweitor ($p = 2$): $\\binom{4}{2} = 6$ (R, G, H, H\', A, A\')\nDreitor ($p = 3$): $\\binom{6}{3} = \\frac{6 \\cdot 5 \\cdot 4}{3!} = 20$',
+    },
+    {
+      term: 'Implizite Beschreibung eines p-Tors',
+      def: '- nichtlinear: $\\mathcal{F} = \\{ (\\boldsymbol{u}, \\boldsymbol{i}) \\mid \\boldsymbol{f}(\\boldsymbol{u}, \\boldsymbol{i}) = \\boldsymbol{0} \\}$ mit $p$ Gleichungen\n- streng linear: $\\mathcal{F} = \\operatorname{Kern}[M, N]$, d. h. $M\\boldsymbol{u} + N\\boldsymbol{i} = \\boldsymbol{0}$\n- $M, N \\in \\mathbb{R}^{p \\times p}$, $\\operatorname{Rang}[M, N] = p$',
+    },
+    {
+      term: 'Parametrische Beschreibung eines p-Tors',
+      def: '- nichtlinear: $\\boldsymbol{u} = \\boldsymbol{f}_u(\\boldsymbol{c})$, $\\boldsymbol{i} = \\boldsymbol{f}_i(\\boldsymbol{c})$ mit $\\boldsymbol{c} \\in \\mathbb{R}^p$\n- streng linear: $\\mathcal{F} = \\operatorname{Bild}\\begin{bmatrix}U\\\\ I\\end{bmatrix}$, $\\operatorname{Rang}\\begin{bmatrix}U\\\\ I\\end{bmatrix} = p$',
+    },
+    {
+      term: 'Leitwertbeschreibung eines p-Tors',
+      def: 'Spannungsgesteuert:\n- nichtlinear: $\\boldsymbol{i} = \\boldsymbol{g}(\\boldsymbol{u})$\n- streng linear: $\\boldsymbol{i} = G\\,\\boldsymbol{u}$, $G \\in \\mathbb{R}^{p \\times p}$',
+    },
+    {
+      term: 'Widerstandsbeschreibung eines p-Tors',
+      def: 'Stromgesteuert:\n- nichtlinear: $\\boldsymbol{u} = \\boldsymbol{r}(\\boldsymbol{i})$\n- streng linear: $\\boldsymbol{u} = R\\,\\boldsymbol{i}$, $R \\in \\mathbb{R}^{p \\times p}$\n- existiert $G$ auch, gilt $R = G^{-1}$',
+    },
+    {
+      term: 'Hybridbeschreibung eines p-Tors',
+      def: 'Tore in zwei Gruppen $a$ und $b$ teilen:\n$$\\begin{bmatrix}\\boldsymbol{u}_a\\\\ \\boldsymbol{i}_b\\end{bmatrix} = H \\begin{bmatrix}\\boldsymbol{i}_a\\\\ \\boldsymbol{u}_b\\end{bmatrix}$$\n- an den Toren $a$ ist der Strom gegeben, an den Toren $b$ die Spannung\n- so beschrieben: Mehrtor-Übertrager, Multiplizierer, Dividierer',
+    },
+    {
+      term: 'Kettenbeschreibung eines 2m-Tors',
+      def: '$$\\begin{bmatrix}\\boldsymbol{u}_a\\\\ \\boldsymbol{i}_a\\end{bmatrix} = A \\begin{bmatrix}\\boldsymbol{u}_b\\\\ -\\boldsymbol{i}_b\\end{bmatrix}$$\n- $m$ Eingangstore $a$, $m$ Ausgangstore $b$, $A \\in \\mathbb{R}^{2m \\times 2m}$\n- gibt es nur bei gerader Torzahl $p = 2m$\n- nichtlinear: $\\begin{bmatrix}\\boldsymbol{u}_a\\\\ \\boldsymbol{i}_a\\end{bmatrix} = \\boldsymbol{a}\\left(\\begin{bmatrix}\\boldsymbol{u}_b\\\\ -\\boldsymbol{i}_b\\end{bmatrix}\\right)$',
+    },
+    {
+      term: 'Kettenschaltung von 2m-Toren',
+      def: 'Ausgangstore $b$ von Mehrtor 1 an die Eingangstore $a$ von Mehrtor 2. Gesamt-Kettenmatrix:\n$$A = A_1 A_2$$',
+      calc: '- Verbindung: $\\boldsymbol{u}_{b1} = \\boldsymbol{u}_{a2}$, $-\\boldsymbol{i}_{b1} = \\boldsymbol{i}_{a2}$\n- also $\\begin{bmatrix}\\boldsymbol{u}_{b1}\\\\ -\\boldsymbol{i}_{b1}\\end{bmatrix} = \\begin{bmatrix}\\boldsymbol{u}_{a2}\\\\ \\boldsymbol{i}_{a2}\\end{bmatrix} = A_2 \\begin{bmatrix}\\boldsymbol{u}_{b2}\\\\ -\\boldsymbol{i}_{b2}\\end{bmatrix}$\n- in die Gleichung von Mehrtor 1 einsetzen: $A = A_1 A_2$ (Reihenfolge beachten!)\n\n**Beispiel** ($m = 1$): $A_1 = \\begin{bmatrix}1 & 2\\\\ 0 & 1\\end{bmatrix}$, $A_2 = \\begin{bmatrix}1 & 0\\\\ 0{,}5 & 1\\end{bmatrix}$:\n$A = \\begin{bmatrix}1 + 2 \\cdot 0{,}5 & 2\\\\ 0{,}5 & 1\\end{bmatrix} = \\begin{bmatrix}2 & 2\\\\ 0{,}5 & 1\\end{bmatrix}$',
+    },
+    {
+      term: 'Verlustloses p-Tor',
+      def: 'Aufgenommene Gesamtleistung ist in jedem Betriebspunkt null:\n$$P = \\boldsymbol{u}^{\\mathrm{T}}\\boldsymbol{i} = \\sum_{\\mu=1}^{p} u_\\mu i_\\mu = 0$$\n- streng linear: $R = -R^{\\mathrm{T}}$, $G = -G^{\\mathrm{T}}$ bzw. $H = -H^{\\mathrm{T}}$ (schiefsymmetrisch)',
+      calc: '- eine vorhandene Matrix bestimmen ($R$, $G$ oder $H$)\n- $P = \\boldsymbol{i}^{\\mathrm{T}} R\\, \\boldsymbol{i}$ verschwindet für alle $\\boldsymbol{i}$ ⇔ $R + R^{\\mathrm{T}} = 0$\n- Hauptdiagonale muss also null sein, $r_{\\nu\\mu} = -r_{\\mu\\nu}$\n\n**Beispiel:** Dreitor-Zirkulator\n$R = \\begin{bmatrix}0 & R & -R\\\\ -R & 0 & R\\\\ R & -R & 0\\end{bmatrix}$:\nDiagonale 0, $r_{12} = R = -r_{21}$, $r_{13} = -R = -r_{31}$, $r_{23} = R = -r_{32}$ → verlustlos',
+    },
+    {
+      term: 'Reziprokes p-Tor',
+      def: 'Streng linear:\n- $R = R^{\\mathrm{T}}$ bzw. $G = G^{\\mathrm{T}}$ (symmetrisch)\n- Hybridform $H = \\begin{bmatrix}H_{aa} & H_{ab}\\\\ H_{ba} & H_{bb}\\end{bmatrix}$: $H_{aa} = H_{aa}^{\\mathrm{T}}$, $H_{bb} = H_{bb}^{\\mathrm{T}}$, $H_{ba} = -H_{ab}^{\\mathrm{T}}$',
+      calc: '- Matrix bestimmen und mit ihrer Transponierten vergleichen\n- $R$ oder $G$: symmetrisch? → reziprok\n- $H$: Diagonalblöcke symmetrisch und Nebenblöcke $H_{ba} = -H_{ab}^{\\mathrm{T}}$?\n\n**Beispiele:**\n- Zirkulator: $R^{\\mathrm{T}} = -R \\ne R$ → **nicht** reziprok\n- Mehrtor-Übertrager: $H = \\begin{bmatrix}\\boldsymbol{0} & H_{ab}\\\\ -H_{ab}^{\\mathrm{T}} & \\boldsymbol{0}\\end{bmatrix}$ → reziprok (und verlustlos)',
+    },
+    {
+      term: 'Passives p-Tor',
+      def: 'Aufgenommene Gesamtleistung ist nie negativ: $P = \\boldsymbol{u}^{\\mathrm{T}}\\boldsymbol{i} \\ge 0$\n- streng linear: $R + R^{\\mathrm{T}}$ (bzw. $G + G^{\\mathrm{T}}$) positiv semidefinit\n- einzelne Tore dürfen Leistung abgeben, nur die Summe zählt\n- verlustlos ⇒ passiv',
+    },
+    {
       term: 'Mehrtor-Übertrager',
       def: 'Verlustloses und reziprokes Mehrtor. Die Hybridmatrix ist schiefsymmetrisch mit Null-Hauptdiagonalblöcken: $H = \\begin{bmatrix}\\boldsymbol{0} & H_{a,b}\\\\ -H_{a,b}^{\\mathrm{T}} & \\boldsymbol{0}\\end{bmatrix}$.',
+    },
+    {
+      term: 'Mehrwicklungsübertrager',
+      def: 'Idealer Übertrager mit einer Wicklung je Tor (Windungsverhältnisse $1 : \\frac{1}{ü_2} : \\dots : \\frac{1}{ü_p}$):\n- $u_1 = ü_k\\, u_k$ für $k = 2, \\dots, p$\n- $i_1 + \\sum_{k=2}^{p} \\frac{1}{ü_k}\\, i_k = 0$',
+      more: '- $p-1$ Zweitor-Übertrager $ü_k : 1$, deren Primärseiten parallel an Tor 1 liegen\n- Strom an Tor 1 teilt sich auf: $i_1 = \\sum_k i_{1k}$\n- Tor $k$ liegt an der Sekundärseite des $k$-ten Übertragers',
+      moreLabel: 'Realisierung',
+      calc: '- Spannungen: $u_k = \\frac{u_1}{ü_k}$\n- Ströme der Tore $k$ aus der Last bestimmen\n- Strom an Tor 1: $i_1 = -\\sum_k \\frac{i_k}{ü_k}$\n- Probe: $\\sum u_\\mu i_\\mu = 0$ (verlustlos)\n\n**Beispiel:** $p = 3$, $ü_2 = 2$, $ü_3 = 4$, $u_1 = 12\\,\\text{V}$, $i_2 = -2\\,\\text{A}$, $i_3 = -4\\,\\text{A}$:\n- $u_2 = 6\\,\\text{V}$, $u_3 = 3\\,\\text{V}$\n- $i_1 = -\\left(\\frac{-2}{2} + \\frac{-4}{4}\\right)\\text{A} = 2\\,\\text{A}$\n- Probe: $24 - 12 - 12 = 0\\,\\text{W}$',
+    },
+    {
+      term: 'Hybridmatrix des Mehrwicklungsübertragers',
+      def: 'Mit $a$ = Tore $2 \\dots p$, $b$ = Tor 1 und $\\boldsymbol{h} = \\left[\\frac{1}{ü_2}, \\dots, \\frac{1}{ü_p}\\right]^{\\mathrm{T}}$:\n$$\\begin{bmatrix}\\boldsymbol{u}_a\\\\ i_1\\end{bmatrix} = \\begin{bmatrix}\\boldsymbol{0} & \\boldsymbol{h}\\\\ -\\boldsymbol{h}^{\\mathrm{T}} & 0\\end{bmatrix} \\begin{bmatrix}\\boldsymbol{i}_a\\\\ u_1\\end{bmatrix}$$',
+      calc: '- Spannungsgleichungen nach $u_k$ auflösen: $u_k = \\frac{1}{ü_k} u_1$ → Block $\\boldsymbol{h}$\n- Stromgleichung nach $i_1$ auflösen: $i_1 = -\\sum_k \\frac{1}{ü_k} i_k$ → Block $-\\boldsymbol{h}^{\\mathrm{T}}$\n- Diagonalblöcke sind null\n\n**Beispiel:** $ü_2 = 2$, $ü_3 = 4$:\n$$H = \\begin{bmatrix}0 & 0 & \\tfrac12\\\\ 0 & 0 & \\tfrac14\\\\ -\\tfrac12 & -\\tfrac14 & 0\\end{bmatrix}$$\n$H = -H^{\\mathrm{T}}$ → verlustlos und reziprok',
     },
     {
       term: 'Zirkulator',
@@ -859,6 +927,19 @@ window.DECKS.push({
       term: 'Zirkulator',
       img: 'schaltbilder/zirkulator.svg',
       def: 'Drei-Tor-Zirkulator mit Quelle an Tor 1 und Abschlusswiderständen $R$.',
+    },
+    {
+      term: 'Zirkulator mit Quelle und Abschlusswiderständen',
+      def: 'Quelle $u_0$ mit $R_i = R$ an Tor 1, Widerstand $R$ an Tor 2 und 3:\n- $u_1 = \\frac{u_0}{2}$, $i_1 = i_2 = \\frac{u_0}{2R}$\n- $u_3 = i_3 = 0$\n- die ganze Leistung von Tor 1 kommt an Tor 2 an, Tor 3 bekommt nichts',
+      calc: '- Torgleichungen: $u_1 = R(i_2 - i_3)$, $u_2 = R(i_3 - i_1)$, $u_3 = R(i_1 - i_2)$\n- Lasten (Verbraucher an Tor 2, 3): $u_2 = -R i_2$, $u_3 = -R i_3$\n- Tor 3: $R(i_1 - i_2) = -R i_3$; Tor 2: $R(i_3 - i_1) = -R i_2$\n- beide zusammen: $i_3 = i_2 - i_1 = i_1 - i_2$ ⇒ $i_1 = i_2$, $i_3 = 0$\n- Tor 1: $u_1 = R i_1$ und $u_1 = u_0 - R i_1$ ⇒ $i_1 = \\frac{u_0}{2R}$\n\n**Beispiel:** $u_0 = 10\\,\\text{V}$, $R = 50\\,\\Omega$:\n$i_1 = i_2 = 0{,}1\\,\\text{A}$, $u_1 = 5\\,\\text{V}$, $u_2 = -5\\,\\text{V}$\nLeistung an $R$ (Tor 2): $\\frac{u_0^2}{4R} = 0{,}5\\,\\text{W}$ = verfügbare Leistung der Quelle',
+    },
+    {
+      term: 'Zirkulator an einer Antenne',
+      def: '- Tor 1: Sender, Tor 2: Antenne, Tor 3: Empfänger\n- Sendeleistung läuft von Tor 1 zur Antenne\n- empfangenes Signal läuft von der Antenne (Tor 2) zu Tor 3, dem Empfänger\n- Sender und Empfänger sind voneinander getrennt, obwohl sie dieselbe Antenne nutzen',
+    },
+    {
+      term: 'Zirkulator mit Gyrator realisieren',
+      def: 'Gyrator ($R$) zwischen Tor 1 und Tor 2, Tor 3 zwischen deren oberen Klemmen. Der Gyrator führt die Ströme $i_1 - i_3$ und $i_2 - i_3$:\n- $u_1 = (i_2 - i_3) R$\n- $u_2 = (i_3 - i_1) R$\n- $u_3 = -(u_1 + u_2)$ (Masche)\n\nDas ergibt genau die Zirkulator-Matrix $R = \\begin{bmatrix}0 & R & -R\\\\ -R & 0 & R\\\\ R & -R & 0\\end{bmatrix}$.',
     },
     {
       term: 'Multiplizierer',
@@ -877,6 +958,19 @@ window.DECKS.push({
       term: 'Dividierer',
       img: 'schaltbilder/dividierer.svg',
       def: '$u_3 = U_D\\, \\frac{u_1}{u_2}$, $i_1 = i_2 = 0$.',
+    },
+    {
+      term: 'Multipliziererkonstante $U_M$',
+      def: 'Konstante mit der Einheit Volt in $u_3 = \\frac{u_1 u_2}{U_M}$\n- sorgt dafür, dass das Produkt zweier Spannungen wieder eine Spannung ist\n- z. B. $U_M = 10\\,\\text{V}$: $u_1 = 2\\,\\text{V}$, $u_2 = 3\\,\\text{V}$ → $u_3 = 0{,}6\\,\\text{V}$',
+    },
+    {
+      term: 'Multiplizierer und Dividierer: Beschreibungsform',
+      def: 'Hybridbeschreibung:\n- Tore 1 und 2 (Eingänge) sind spannungsgesteuert und nehmen keinen Strom auf: $i_1 = i_2 = 0$\n- Tor 3 (Ausgang) liefert eine Spannung, die nur von $u_1, u_2$ abhängt\n- nichtlinear, Dreitor (gemeinsamer Bezugsknoten)',
+    },
+    {
+      term: 'Dividierer aus Multiplizierer und Op-Amp',
+      def: 'Multiplizierer im Rückkopplungszweig eines invertierenden Op-Amps:\n- Eingang $u_4$ über $R$ und Multipliziererausgang $u_3$ über $R$ an den invertierenden Eingang\n- Multiplizierer bekommt $u_1$ und die Op-Amp-Ausgangsspannung $u_2$\n- Ergebnis: $u_2 = -U_M \\frac{u_4}{u_1}$, also ein Dividierer mit $U_D = -U_M$',
+      calc: '- idealer Op-Amp: $u_d = 0$, Eingangsstrom 0\n- Knoten am invertierenden Eingang: $\\frac{u_4}{R} + \\frac{u_3}{R} = 0$ ⇒ $u_3 = -u_4$\n- Multiplizierer: $u_3 = \\frac{u_1 u_2}{U_M}$\n- gleichsetzen: $\\frac{u_1 u_2}{U_M} = -u_4$ ⇒ $u_2 = -U_M \\frac{u_4}{u_1}$\n\n**Beispiel:** $U_M = 10\\,\\text{V}$, $u_4 = 2\\,\\text{V}$, $u_1 = 4\\,\\text{V}$:\n$u_2 = -10\\,\\text{V} \\cdot \\frac{2}{4} = -5\\,\\text{V}$\nProbe: $u_3 = \\frac{4 \\cdot (-5)}{10}\\,\\text{V} = -2\\,\\text{V} = -u_4$ ✓',
     },
 
     { chapter: '7 Allgemeine Analyseverfahren' },
