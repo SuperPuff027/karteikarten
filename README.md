@@ -15,6 +15,7 @@ Die App lässt sich auf den Home-Bildschirm legen, startet dann im Vollbild und 
 ## Funktionen
 
 - **Lernsets als Ordner** – im Menü einen Ordner wählen und nur dieses Fach lernen
+- **Kartensuche im Ordner** – oben im Ordner nach einzelnen Karten suchen; Groß-/Kleinschreibung, Akzente und ß/ss spielen keine Rolle, durchsucht werden Begriff, Anwendung, Definition, Berechnung und Vertiefung (im Hauptordner über alle Kapitel). Bei Tippfehlern schlägt die Suche den wahrscheinlichsten Begriff vor („Meintest du …?“) und zeigt gleich dessen Treffer
 - **Karte antippen zum Umdrehen** – Begriff → Erklärung oder umgekehrt (Erklärung → Begriff)
 - **Vertiefungskarten** – Begriffe mit mehr Inhalt bekommen eine zweite Karte („Begriff: Methode“)
 - **Berechnungs-Karten** – zu allem, was man berechnen kann, eine Karte mit dem Rechenweg in Schritten und einem durchgerechneten Beispiel („Begriff: Berechnung“) – in Analysis, Lineare Algebra, Schaltungstheorie und Computertechnik

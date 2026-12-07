@@ -21,7 +21,7 @@
   let edits = store.get('kk.edits', {});
 
   const state = { view: 'home', folderId: null, newFolder: false, newCard: false, study: null,
-    cardIdx: 0, cardSide: 0, cardFlipped: false, editing: false, listScroll: 0 };
+    cardIdx: 0, cardSide: 0, cardFlipped: false, editing: false, listScroll: 0, search: '', searchReturn: null };
 
   const save = () => { store.set('kk.folders', userFolders); store.set('kk.cards', ownCards); store.set('kk.prefs', prefs); store.set('kk.stats', stats); store.set('kk.edits', edits); };
   const EDIT_FIELDS = ['term', 'use', 'def', 'more', 'moreLabel', 'calc', 'ex'];
@@ -462,6 +462,13 @@
       ${parent ? `<p class="muted" style="margin:-14px 4px 0">Kapitel aus ${esc(parent.name)}</p>` : ''}
       ${f.description ? `<p class="muted" style="margin:-14px 4px 0">${esc(f.description)}</p>` : ''}
 
+      <div class="search-box">
+        <input type="search" class="search" data-search placeholder="Karten durchsuchen …" value="${esc(state.search)}"
+          autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Karten durchsuchen">
+      </div>
+      <div id="search-results">${searchResults(f)}</div>
+
+      <div id="folder-body"${state.search.trim() ? ' hidden' : ''}>
       <div class="section-label">Richtung</div>
       <div class="segment">
         <button class="${!prefs.reverse ? 'on' : ''}" data-action="pref" data-key="reverse" data-val="0">Begriff → Erklärung</button>
@@ -495,18 +502,159 @@
       ${hasChapters ? chapterGroups(f.chapters).map(g => `<div class="section-label">${esc(g.name)}</div>
       <div class="list">${g.chapters.map(chapterRow).join('')}</div>`).join('') : `
       <div class="section-label">Karten</div>
-      <div class="list">${cs.length ? cs.map((c, i) => `<div class="row card-preview" data-action="view-card" data-idx="${i}" role="button" tabindex="0">
-          <span class="dot" style="background:${dotFor(stats[statKey(sid(f), c.term, c.img ? 'Schaltbild' : null)])}"></span>
-          <span class="grow"><div class="title">${fmt(c.term)}${c.img ? '<span class="tag">Schaltbild</span>' : ''}${c.more ? `<span class="tag">+ ${esc(c.moreLabel || 'Methode')}</span>` : ''}${c.calc ? '<span class="tag">+ Berechnung</span>' : ''}${c.own ? '<span class="tag">eigene</span>' : ''}${c.edited ? '<span class="tag">bearbeitet</span>' : ''}</div>
-          ${c.use ? `<div class="use">→ ${fmt(c.use)}</div>` : ''}
-          <div class="sub">${fmt(String(c.def || c.calc || '').replace(/\n+- /g, ' · ').replace(/\n+/g, ' ').replace(/^- /, ''))}</div></span>
-          ${c.own ? `<button class="del" data-action="del-card" data-i="${c.ownIndex}" aria-label="Karte löschen">×</button>` : `<span class="chev">${icon.chev}</span>`}
-        </div>`).join('') : '<div class="empty">Dieser Ordner ist noch leer.</div>'}</div>`}
+      <div class="list">${cs.length ? cs.map((c, i) => cardRow(f, c, `data-action="view-card" data-idx="${i}"`)).join('') : '<div class="empty">Dieser Ordner ist noch leer.</div>'}</div>`}
 
       ${f.isChapter || hasChapters ? '' : `<div style="margin-top:14px">${state.newCard ? newCardForm() : '<button class="btn block" data-action="new-card">+ Karte hinzufügen</button>'}</div>`}
 
       ${!f.builtin ? '<div style="margin-top:30px;text-align:center"><button class="btn ghost danger" data-action="del-folder">Ordner löschen</button></div>' : ''}
+      </div>
     </div>`;
+  }
+
+  // Zeile in der Kartenliste (auch für Suchtreffer)
+  function cardRow(f, c, attrs, where) {
+    return `<div class="row card-preview" ${attrs} role="button" tabindex="0">
+          <span class="dot" style="background:${dotFor(stats[statKey(sid(f), c.term, c.img ? 'Schaltbild' : null)])}"></span>
+          <span class="grow">${where ? `<div class="where">${esc(where)}</div>` : ''}<div class="title">${fmt(c.term)}${c.img ? '<span class="tag">Schaltbild</span>' : ''}${c.more ? `<span class="tag">+ ${esc(c.moreLabel || 'Methode')}</span>` : ''}${c.calc ? '<span class="tag">+ Berechnung</span>' : ''}${c.own ? '<span class="tag">eigene</span>' : ''}${c.edited ? '<span class="tag">bearbeitet</span>' : ''}</div>
+          ${c.use ? `<div class="use">→ ${fmt(c.use)}</div>` : ''}
+          <div class="sub">${fmt(String(c.def || c.calc || '').replace(/\n+- /g, ' · ').replace(/\n+/g, ' ').replace(/^- /, ''))}</div></span>
+          ${c.own && where === undefined ? `<button class="del" data-action="del-card" data-i="${c.ownIndex}" aria-label="Karte löschen">×</button>` : `<span class="chev">${icon.chev}</span>`}
+        </div>`;
+  }
+
+  // ---------- Suche ----------
+  // Groß-/Kleinschreibung, Akzente, ß/ss und LaTeX-Befehle spielen keine Rolle
+  const GREEK = /\\(?:var)?(alpha|beta|gamma|delta|epsilon|zeta|eta|theta|iota|kappa|lambda|mu|nu|xi|pi|rho|sigma|tau|phi|chi|psi|omega)\b/gi;
+  function plain(s) {
+    return String(s == null ? '' : s)
+      .replace(GREEK, ' $1 ').replace(/\\[a-zA-Z]+/g, ' ')
+      .replace(/[$`*{}^_\\]/g, ' ');
+  }
+  function norm(s) {
+    return plain(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss')
+      .replace(/[^a-z0-9äöü]+/g, ' ').trim();
+  }
+  const compact = s => s.replace(/ /g, '');
+
+  // Alle Karten des Ordners mit dem Ort, an dem sie sich öffnen lassen (bei Ordnern mit Kapiteln das Kapitel)
+  function searchIndex(f) {
+    const cs = cardsOf(f), where = {};
+    if (f.chapters && f.chapters.length) {
+      for (const ch of f.chapters) cardsOf(ch).forEach((c, i) => { where[c.editKey] = { fid: ch.id, idx: i, name: ch.name }; });
+    }
+    return cs.map((c, i) => {
+      const w = (!c.own && where[c.editKey]) || { fid: f.id, idx: i, name: f.isChapter ? '' : (c.own && f.chapters.length ? 'eigene Karte' : '') };
+      const term = norm(c.term);
+      return {
+        c, w, term, termC: compact(term), use: compact(norm(c.use)),
+        body: compact(norm([c.def, c.calc, c.more, c.ex].filter(Boolean).join(' '))),
+      };
+    });
+  }
+  function matchScore(e, q) {
+    const qc = compact(q), words = q.split(' ');
+    const has = h => h.includes(qc) || words.every(w => h.includes(w));
+    if (e.termC === qc) return 0;
+    if (e.termC.startsWith(qc)) return 1;
+    if (e.term.split(' ').some(w => w.startsWith(words[0])) && has(e.termC)) return 2;
+    if (has(e.termC)) return 3;
+    if (has(e.use)) return 4;
+    if (has(e.body)) return 5;
+    return -1;
+  }
+  function findCards(index, q) {
+    return index.map(e => ({ e, s: matchScore(e, q) })).filter(r => r.s >= 0)
+      .sort((a, b) => a.s - b.s || a.e.termC.length - b.e.termC.length);
+  }
+
+  function looseHits(index, q) {
+    const words = q.split(' ').filter(w => w.length >= 3);
+    if (words.length < 2) return [];
+    return index.map(e => {
+      const tw = e.term.split(' ').filter(t => t.length >= 4);
+      let n = 0;
+      for (const w of words) {
+        if (e.termC.includes(w) || tw.some(t => w.startsWith(t))) n += 2;
+        else if (e.use.includes(w) || e.body.includes(w)) n += 1;
+      }
+      return { e, s: 10 - n, n };
+    }).filter(r => r.n >= 2).sort((a, b) => b.n - a.n || a.e.termC.length - b.e.termC.length);
+  }
+
+  // Tippfehler-Abstand (Damerau-Levenshtein, Vertauschung zweier Nachbarn zählt 1).
+  // pre: kleinster Abstand zu einem Anfangsstück von b (für halb getippte Wörter), full: zum ganzen b
+  function editDist(a, b) {
+    const m = a.length, n = b.length;
+    let p2 = null, p1 = Array.from({ length: n + 1 }, (_, j) => j);
+    for (let i = 1; i <= m; i++) {
+      const cur = [i];
+      for (let j = 1; j <= n; j++) {
+        const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+        let v = Math.min(p1[j] + 1, cur[j - 1] + 1, p1[j - 1] + cost);
+        if (p2 && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, p2[j - 2] + 1);
+        cur.push(v);
+      }
+      p2 = p1; p1 = cur;
+    }
+    return { pre: Math.min(...p1.slice(Math.max(0, m - 3))), full: p1[n] };
+  }
+  // Wahrscheinlichste gemeinte Suche: Begriff, Wort oder Wortgruppe aus einem Kartentitel
+  function suggest(index, q) {
+    const qc = compact(q);
+    if (qc.length < 4) return null;
+    const max = qc.length <= 5 ? 1 : qc.length <= 9 ? 2 : 3;
+    const nWords = q.split(' ').length;
+    let best = null;
+    const seen = new Set();
+    for (const e of index) {
+      // Wörter mit Position, damit der Vorschlag die Schreibweise des Titels behält (z. B. „Zweier-Komplement“)
+      const t = plain(e.c.term).replace(/\s+/g, ' ').trim();
+      const words = [...t.matchAll(/[^\s\-–\/(),.:;]+/g)].filter(m => norm(m[0]));
+      for (let a = 0; a < words.length; a++) {
+        for (let len = Math.max(1, nWords - 1); len <= Math.min(words.length - a, nWords + 1); len++) {
+          const last = words[a + len - 1];
+          const label = t.slice(words[a].index, last.index + last[0].length);
+          const key = compact(norm(label));
+          if (key.length < 3 || seen.has(key)) continue;
+          seen.add(key);
+          const d = editDist(qc, key);
+          if (d.pre > max) continue;
+          const cand = { label, d: d.pre, full: d.full, diff: Math.abs(key.length - qc.length) };
+          if (!best || cand.d < best.d || (cand.d === best.d && (cand.full < best.full || (cand.full === best.full && cand.diff < best.diff)))) best = cand;
+        }
+      }
+    }
+    return best && best.d > 0 ? best.label : null;
+  }
+
+  function searchResults(f) {
+    const q = norm(state.search);
+    if (!q) return '';
+    const index = searchIndex(f);
+    let hits = findCards(index, q), hint = '';
+    // Kein Titel passt → vermutlich vertippt: Vorschlag anbieten und dessen Treffer zuerst zeigen
+    if (!hits.some(h => h.s <= 4)) {
+      const sug = suggest(index, q);
+      if (sug) {
+        const sHits = findCards(index, norm(sug));
+        const known = new Set(sHits.map(h => h.e));
+        hits = sHits.concat(hits.filter(h => !known.has(h.e)));
+        hint = `<button class="suggest" data-action="search-suggest" data-q="${esc(sug)}">Meintest du <strong>„${esc(sug)}“</strong>?</button>`;
+      }
+    }
+    // Immer noch nichts → Karten, die wenigstens einige der Suchwörter enthalten
+    if (!hits.length) hits = looseHits(index, q);
+    const shown = hits.slice(0, 60);
+    return `${hint}<div class="section-label">${hits.length ? hits.length + (hits.length === 1 ? ' Treffer' : ' Treffer') : 'Suche'}</div>
+      <div class="list">${shown.length ? shown.map(({ e }) => cardRow(folderById(e.w.fid) || f, e.c,
+        `data-action="search-open" data-fid="${esc(e.w.fid)}" data-idx="${e.w.idx}"`, e.w.name)).join('')
+        : '<div class="empty">Keine Karte gefunden.</div>'}</div>`;
+  }
+  function updateSearch() {
+    const f = folderById(state.folderId); if (!f) return;
+    const box = app.querySelector('#search-results'), body = app.querySelector('#folder-body');
+    if (box) box.innerHTML = searchResults(f);
+    if (body) body.hidden = !!state.search.trim();
   }
 
   const dotFor = st => st ? GRADES[st.s].dot : 'transparent';
@@ -724,6 +872,8 @@
     if (card) card.classList.toggle('flipped', state.cardFlipped);
   }
   function backToFolder() {
+    // aus der Suche geöffnet → zurück zum Ordner mit der Suche
+    if (state.searchReturn) { state.folderId = state.searchReturn; state.searchReturn = null; }
     state.view = 'folder'; state.editing = false; render();
     scrollTo(0, state.listScroll || 0);
   }
@@ -765,12 +915,13 @@
       case 'to-top': scrollTo({ top: 0, behavior: 'smooth' }); break;
       case 'install': install(); break;
       case 'install-close': state.installHelp = false; render(); break;
-      case 'open': state.folderId = el.dataset.id; state.view = 'folder'; state.newCard = false; render(); scrollTo(0, 0); break;
+      case 'open': state.folderId = el.dataset.id; state.view = 'folder'; state.newCard = false; state.search = ''; state.searchReturn = null; render(); scrollTo(0, 0); break;
       case 'home': state.view = 'home'; render(); break;
       case 'up': {
         if (state.view === 'summary') { summaryUp(); break; }
         if (state.view === 'sumfolder') { state.view = 'home'; render(); scrollTo(0, 0); break; }
         const f = folderById(state.folderId);
+        state.search = ''; state.searchReturn = null;
         if (f && f.parentId) { state.folderId = f.parentId; state.view = 'folder'; }
         else state.view = 'home';
         render(); scrollTo(0, 0);
@@ -789,7 +940,20 @@
       case 'exit-study': state.view = state.folderId ? 'folder' : 'home'; state.study = null; render(); break;
       case 'flip': flip(); break;
       case 'grade': answer(el.dataset.g); break;
+      case 'search-suggest': {
+        state.search = el.dataset.q;
+        const inp = app.querySelector('[data-search]'); if (inp) inp.value = state.search;
+        updateSearch();
+        break;
+      }
+      case 'search-open':
+        state.searchReturn = state.folderId; state.listScroll = scrollY;
+        state.folderId = el.dataset.fid;
+        state.cardIdx = +el.dataset.idx; state.cardSide = 0; state.cardFlipped = false; state.editing = false;
+        state.view = 'card'; render(); scrollTo(0, 0);
+        break;
       case 'view-card':
+        state.searchReturn = null;
         state.listScroll = scrollY;
         state.cardIdx = +el.dataset.idx; state.cardSide = 0; state.cardFlipped = false; state.editing = false;
         state.view = 'card'; render(); scrollTo(0, 0);
@@ -862,7 +1026,17 @@
     }
   });
 
+  document.addEventListener('input', e => {
+    if (!e.target.matches('[data-search]')) return;
+    state.search = e.target.value; updateSearch();
+  });
+
   document.addEventListener('keydown', e => {
+    if (e.target.matches && e.target.matches('[data-search]')) {
+      if (e.key === 'Escape' && state.search) { e.target.value = state.search = ''; updateSearch(); }
+      else if (e.key === 'Enter') e.target.blur(); // Tastatur am Handy schließen
+      return;
+    }
     if (e.target.closest('input,textarea')) return;
     // Kartenzeilen sind keine echten Buttons → Enter/Leertaste selbst auslösen
     if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.card-preview')) { e.preventDefault(); e.target.click(); return; }
