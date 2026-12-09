@@ -198,7 +198,7 @@ window.DECKS.push({
     {
       term: 'Leerlauf und Kurzschluss',
       img: 'schaltbilder/leerlauf-kurzschluss.svg',
-      def: '(a) Leerlauf: $i = 0$. (b) Kurzschluss: $u = 0$.',
+      def: '(a) Leerlauf: $i = 0$\n(b) Kurzschluss: $u = 0$',
     },
     {
       term: 'Ohm’scher Widerstand',
@@ -253,7 +253,7 @@ window.DECKS.push({
     {
       term: 'pn-Diode und Photodiode',
       img: 'schaltbilder/pn-diode-photodiode.svg',
-      def: '(a) pn-Diode, (b) Photodiode mit Kennlinienfeld.',
+      def: '(a) pn-Diode\n(b) Photodiode mit Kennlinienfeld',
     },
     {
       term: 'Zener-Diode',
@@ -266,7 +266,7 @@ window.DECKS.push({
     {
       term: 'Zener- und Tunneldiode',
       img: 'schaltbilder/zener-tunneldiode.svg',
-      def: '(a) Zener-Diode mit Durchbruch bei $U_Z$, (b) Tunneldiode mit fallendem Kennlinienstück.',
+      def: '(a) Zener-Diode mit Durchbruch bei $U_Z$\n(b) Tunneldiode mit fallendem Kennlinienstück',
     },
     {
       term: 'Umpolung',
@@ -285,7 +285,7 @@ window.DECKS.push({
     {
       term: 'Parallel- und Serienschaltung',
       img: 'schaltbilder/parallel-serie-eintore.svg',
-      def: '(a) Parallelschaltung: gleiche Spannung. (b) Serienschaltung: gleicher Strom.',
+      def: '(a) Parallelschaltung: gleiche Spannung\n(b) Serienschaltung: gleicher Strom',
     },
     {
       term: 'Parallele Summe',
@@ -351,7 +351,7 @@ window.DECKS.push({
     {
       term: 'Strom- und Spannungsquelle',
       img: 'schaltbilder/strom-spannungsquelle.svg',
-      def: '(a) Stromquelle: waagrechte Kennlinie $i\' = i_Q$. (b) Spannungsquelle: senkrechte Kennlinie $u\' = u_Q$.',
+      def: '(a) Stromquelle: waagrechte Kennlinie $i\' = i_Q$\n(b) Spannungsquelle: senkrechte Kennlinie $u\' = u_Q$',
     },
     {
       term: 'Quellenumwandlung',
@@ -736,7 +736,7 @@ window.DECKS.push({
     },
     {
       term: 'Idealer Op-Amp',
-      def: 'Kennlinie mit drei Ästen ($A_0 \\to \\infty$): (I) $u_2 = -U_{\\text{sat}}$ für $u_d < 0$, (II) $|u_2| \\le U_{\\text{sat}}$ für $u_d = 0$, (III) $u_2 = +U_{\\text{sat}}$ für $u_d > 0$.',
+      def: 'Kennlinie mit drei Ästen ($A_0 \\to \\infty$):\n(I) $u_2 = -U_{\\text{sat}}$ für $u_d < 0$\n(II) $|u_2| \\le U_{\\text{sat}}$ für $u_d = 0$\n(III) $u_2 = +U_{\\text{sat}}$ für $u_d > 0$',
       more: '- Eingangsleitwert vernachlässigt: $i_+ = i_- = 0$\n- Ausgangswiderstand vernachlässigt\n- Offset eliminiert, Kennlinie geht durch den Ursprung\n- Symbol mit $\\infty$ gekennzeichnet\n\nAnalyse: für jeden der drei Bereiche lösen und prüfen, ob die Lösung die Bereichsungleichung erfüllt.',
       moreLabel: 'Methode',
     },
@@ -747,7 +747,7 @@ window.DECKS.push({
     {
       term: 'Op-Amp in Sättigung',
       img: 'schaltbilder/opamp-saettigung.svg',
-      def: 'Ersatzschaltbilder: (I) $u_d < 0 \\Rightarrow u_2 = -U_{\\text{sat}}$, (III) $u_d > 0 \\Rightarrow u_2 = +U_{\\text{sat}}$.',
+      def: 'Ersatzschaltbilder:\n(I) $u_d < 0 \\Rightarrow u_2 = -U_{\\text{sat}}$\n(III) $u_d > 0 \\Rightarrow u_2 = +U_{\\text{sat}}$',
     },
     {
       term: 'Nullormodell des Op-Amps',

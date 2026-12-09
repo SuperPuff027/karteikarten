@@ -161,14 +161,19 @@
   function rich(text) {
     const inline = fmt;
     const blocks = String(text || '').trim().split(/\n\s*\n/);
-    const bullet = /^\s*[-•]\s+/, number = /^\s*(\d+)[.)]\s+/;
-    const kindOf = l => bullet.test(l) ? 'ul' : number.test(l) ? 'ol' : null;
+    const bullet = /^\s*[-•]\s+/, number = /^\s*(\d+)[.)]\s+/, enumMark = /^\s*(\((?:[IVX]+|[a-z]|\d+)\))\s+/;
+    const kindOf = l => bullet.test(l) ? 'ul' : number.test(l) ? 'ol' : enumMark.test(l) ? 'enum' : null;
     return blocks.map(b => {
       // aufeinanderfolgende "- "- bzw. "1. "-Zeilen werden zu einer Liste, der Rest zu Absätzen
       let html = '', para = [], list = [], kind = null;
       const flushP = () => { if (para.length) html += '<p>' + para.map(inline).join('<br>') + '</p>'; para = []; };
       const flushL = () => {
         if (!list.length) return;
+        if (kind === 'enum') {
+          // (I), (II), … bzw. (a), (b), …: jede Nummer mit ihrer Gleichung in eigener Zeile, Marken bündig
+          html += '<ul class="enum">' + list.map(l => { const m = l.match(enumMark); return `<li><span class="mark">${esc(m[1])}</span><span>${inline(l.slice(m[0].length))}</span></li>`; }).join('') + '</ul>';
+          list = []; kind = null; return;
+        }
         const start = kind === 'ol' ? +list[0].match(number)[1] : 1;
         html += `<${kind}${start !== 1 ? ` start="${start}"` : ''}>` + list.map(l => {
           const body = l.replace(kind === 'ol' ? number : bullet, '');
@@ -771,7 +776,7 @@
       inner = `<div class="term">${fmt(item.term)}${item.label ? `<span style="font-weight:400;opacity:.55">: ${esc(item.label)}</span>` : ''}${ask}</div>`;
       if (ex) inner = `<div class="text">${inner}${ex}</div>`;
     } else if (item.img) {
-      inner = `<div class="figure"><img src="${esc(item.img)}" alt="${esc(item.term)}">${item.text ? `<div class="cap">${fmt(item.text)}</div>` : ''}</div>`;
+      inner = `<div class="figure"><img src="${esc(item.img)}" alt="${esc(item.term)}">${item.text ? `<div class="cap">${rich(item.text)}</div>` : ''}</div>`;
     } else {
       inner = `<div class="text ${lengthClass(item.text)}">${rich(item.text)}${ex}</div>`;
     }
@@ -875,7 +880,7 @@
       </div>
       <form class="form" data-form="edit">
         ${fields}
-        <p class="muted form-hint">Formeln mit $…$, Listen mit „- “ oder „1. “ am Zeilenanfang, abgesetzte Formel mit $$…$$, **fett**.${c.own ? '' : ' Änderungen an Karten aus Skripten werden nur auf diesem Gerät gespeichert.'}</p>
+        <p class="muted form-hint">Formeln mit $…$, Listen mit „- “, „1. “ oder „(I) “ am Zeilenanfang, abgesetzte Formel mit $$…$$, **fett**.${c.own ? '' : ' Änderungen an Karten aus Skripten werden nur auf diesem Gerät gespeichert.'}</p>
         <div class="actions"><button type="button" class="btn ghost" data-action="cancel-edit">Abbrechen</button><button class="btn primary">Speichern</button></div>
       </form>
       ${c.edited ? '<div style="margin-top:14px;text-align:center"><button class="btn ghost" data-action="restore-card">Original wiederherstellen</button></div>' : ''}

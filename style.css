@@ -303,6 +303,14 @@ button.row:active { background: var(--press); }
 :root[data-theme="dark"] .figure img { filter: invert(1) hue-rotate(180deg); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .figure img { filter: invert(1) hue-rotate(180deg); } }
 
+/* Fallunterscheidungen (I), (II), … bzw. (a), (b), …: je eine Zeile, Marken bündig */
+.face .content ul.enum { list-style: none; padding: 0; margin: .3em auto .6em; width: fit-content; max-width: 100%; text-align: left; }
+.face .content ul.enum li { display: grid; grid-template-columns: 2.4em minmax(0, 1fr); align-items: baseline; margin: .2em 0; }
+.face .content ul.enum .mark { opacity: .7; font-variant-numeric: tabular-nums; }
+.face .content > .text.long ul.enum, .face .content > .text.xlong ul.enum { margin-left: 0; }
+.figure .cap p { margin: 0 0 .3em; }
+.figure .cap ul.enum { margin: .2em auto 0; }
+
 /* Formeln (KaTeX) */
 .face .katex { font-size: 1.05em; }
 /* Formeln nie umbrechen: eine Formel bleibt immer in einer Zeile (zu breite werden in app.js verkleinert) */

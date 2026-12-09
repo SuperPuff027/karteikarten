@@ -87,7 +87,7 @@ Weitere Möglichkeiten (siehe [`decks/schaltungstheorie.js`](decks/schaltungsthe
 - Karten mit `img: 'schaltbilder/datei.png'` sind Schaltbild-Karten (eine Seite Begriff, andere Seite Bild + `def` als Bildunterschrift)
 - weitere Lernset-Dateien in `index.html` und `sw.js` eintragen
 
-Formatierung in Texten: Leerzeile = neuer Absatz, `- ` = Liste, `1. ` = nummerierte Liste (z. B. Rechenschritte), `**fett**`, `` `code` ``,
+Formatierung in Texten: Leerzeile = neuer Absatz, `- ` = Liste, `1. ` = nummerierte Liste (z. B. Rechenschritte), `(I) ` bzw. `(a) ` am Zeilenanfang = Fallunterscheidung (jede Nummer in eigener Zeile), `**fett**`, `` `code` ``,
 Formeln im LaTeX-Stil mit `$…$` (im Text) oder `$$…$$` (abgesetzt). In JavaScript-Strings Backslashes verdoppeln, z. B. `'$\\frac{a}{b}$'`.
 
 Formeln brechen nie um: Eine zu breite Formel wird automatisch verkleinert. Lange Formeln deshalb lieber abgesetzt (`$$…$$`) schreiben und Gleichungsketten mit `\begin{aligned} a &= b \\ &= c \end{aligned}` auf mehrere Zeilen verteilen.
