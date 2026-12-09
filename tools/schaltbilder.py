@@ -417,6 +417,43 @@ def _(s):
     s.el.append('</g>')
 
 
+@fig('opamp-kennlinie-real', 440, 260)
+def _(s):
+    # reale Übertragungskennlinie u_2(u_d): linear mit Steigung A_0, außen Sättigung
+    ox, oy = s.axes(20, 15, 400, 230, xl='u_d', yl='u_2', ox=220, oy=130)
+    U, d = 80, 40                       # Höhe U_sat, halbe Breite des linearen Bereichs
+    s.line((32, oy + U), (ox - d, oy + U), (ox + d, oy - U), (408, oy - U), sw=2.6)
+    s.line((ox, oy - U), (ox + d, oy - U), dash=True); s.line((ox - d, oy + U), (ox, oy + U), dash=True)
+    s.line((ox + d, oy - U), (ox + d, oy), dash=True); s.line((ox - d, oy + U), (ox - d, oy), dash=True)
+    s.text(ox - 8, oy - U, '+U_{sat}', 'end', size=17); s.text(ox + 8, oy + U, '−U_{sat}', 'start', size=17)
+    s.text(ox + d, oy + 18, 'U_{sat}/A_0', size=15); s.text(ox - d, oy - 16, '−U_{sat}/A_0', size=15)
+    s.text(ox + d + 10, oy - 36, 'Steigung A_0', 'start', size=16)
+    s.text(100, oy + U - 18, 'Sättigung', size=16); s.text(340, oy - U + 20, 'Sättigung', size=16)
+
+
+@fig('opamp-kennlinie-ideal', 440, 260)
+def _(s):
+    # idealer Op-Amp (A_0 → ∞): drei Äste
+    ox, oy = s.axes(20, 15, 400, 230, xl='u_d', yl='u_2', ox=220, oy=130)
+    U = 80
+    s.line((32, oy + U), (ox, oy + U), (ox, oy - U), (408, oy - U), sw=2.6)
+    s.line((ox - 40, oy - U), (ox, oy - U), dash=True)
+    s.text(ox - 46, oy - U, '+U_{sat}', 'end', size=17); s.text(ox + 10, oy + U, '−U_{sat}', 'start', size=17)
+    s.text(110, oy + U - 18, '(I)', size=18); s.text(ox + 20, oy - 40, '(II)', 'start', size=18); s.text(330, oy - U - 18, '(III)', size=18)
+
+
+@fig('s-n-kennlinie', 520, 240)
+def _(s):
+    # N-Kennlinie i(u): spannungsgesteuert; S-Kennlinie u(i): stromgesteuert
+    ox, oy = s.axes(10, 15, 220, 200, ox=120, oy=115)
+    # Mittelstück mit negativer Steigung (negativer Widerstand)
+    s.line((25, oy + 30), (ox - 40, oy - 55), (ox + 40, oy + 55), (215, oy - 30), sw=2.6)
+    s.tex(120, 238, r'$N\text{-}\mathrm{Kennlinie}$', size=17)
+    ox2, oy2 = s.axes(290, 15, 220, 200, ox=400, oy=115)
+    s.line((ox2 - 30, 200), (ox2 + 55, oy2 + 40), (ox2 - 55, oy2 - 40), (ox2 + 30, 30), sw=2.6)
+    s.tex(400, 238, r'$S\text{-}\mathrm{Kennlinie}$', size=17)
+
+
 @fig('opamp-nullormodell', 380, 190)
 def _(s):
     s.path('M90,20 L90,170 L240,95 Z', dash=True)

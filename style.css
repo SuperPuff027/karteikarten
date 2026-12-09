@@ -309,6 +309,8 @@ button.row:active { background: var(--press); }
 .face .content ul.enum .mark { opacity: .7; font-variant-numeric: tabular-nums; }
 .face .content > .text.long ul.enum, .face .content > .text.xlong ul.enum { margin-left: 0; }
 .figure .cap p { margin: 0 0 .3em; }
+.figure .cap ul:not(.enum) { margin: .2em auto 0; padding-left: 1.2em; width: fit-content; max-width: 100%; text-align: left; }
+.figure .cap li { margin: .1em 0; }
 .figure .cap ul.enum { margin: .2em auto 0; }
 
 /* Formeln (KaTeX) */

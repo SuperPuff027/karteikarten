@@ -735,10 +735,20 @@ window.DECKS.push({
       def: 'Imperfektionen realer Op-Amps durch Unsymmetrien, modelliert durch externe Quellen:\n- **Offsetspannung** $U_{\\text{offset}}$ ≈ 1 mV\n- **Offsetstrom** $I_{\\text{offset}} = I_{1+} - I_{1-}$ ≈ 20 nA',
     },
     {
+      term: 'Kennlinie des realen Op-Amps',
+      img: 'schaltbilder/opamp-kennlinie-real.svg',
+      def: 'Übertragungskennlinie $u_2(u_d)$:\n- linearer Bereich: $u_2 = A_0\\, u_d$\n- Sättigung: $u_2 = \\pm U_{\\text{sat}}$',
+    },
+    {
       term: 'Idealer Op-Amp',
       def: 'Kennlinie mit drei Ästen ($A_0 \\to \\infty$):\n(I) $u_2 = -U_{\\text{sat}}$ für $u_d < 0$\n(II) $|u_2| \\le U_{\\text{sat}}$ für $u_d = 0$\n(III) $u_2 = +U_{\\text{sat}}$ für $u_d > 0$',
       more: '- Eingangsleitwert vernachlässigt: $i_+ = i_- = 0$\n- Ausgangswiderstand vernachlässigt\n- Offset eliminiert, Kennlinie geht durch den Ursprung\n- Symbol mit $\\infty$ gekennzeichnet\n\nAnalyse: für jeden der drei Bereiche lösen und prüfen, ob die Lösung die Bereichsungleichung erfüllt.',
       moreLabel: 'Methode',
+    },
+    {
+      term: 'Kennlinie des idealen Op-Amps',
+      img: 'schaltbilder/opamp-kennlinie-ideal.svg',
+      def: 'Grenzfall $A_0 \\to \\infty$: drei Äste\n(I) $u_2 = -U_{\\text{sat}}$ für $u_d < 0$\n(II) $|u_2| \\le U_{\\text{sat}}$ für $u_d = 0$\n(III) $u_2 = +U_{\\text{sat}}$ für $u_d > 0$',
     },
     {
       term: 'Sättigungsbereich',
@@ -800,6 +810,11 @@ window.DECKS.push({
     {
       term: 'S- und N-Kennlinie',
       def: 'Kennlinien realer negativer Widerstände mit Op-Amp:\n- **S-Kennlinie:** stromgesteuert, kurzschlussinstabil, leerlaufstabil\n- **N-Kennlinie:** spannungsgesteuert, leerlaufinstabil, kurzschlussstabil',
+    },
+    {
+      term: 'S- und N-Kennlinie',
+      img: 'schaltbilder/s-n-kennlinie.svg',
+      def: '- **N-Kennlinie:** $i(u)$ eindeutig → spannungsgesteuert\n- **S-Kennlinie:** $u(i)$ eindeutig → stromgesteuert\n- fallendes Mittelstück = negativer Widerstand',
     },
     {
       term: 'Op-Amp-Realisierung stückweise linearer Widerstände',
