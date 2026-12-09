@@ -170,7 +170,11 @@
       const flushL = () => {
         if (!list.length) return;
         const start = kind === 'ol' ? +list[0].match(number)[1] : 1;
-        html += `<${kind}${start !== 1 ? ` start="${start}"` : ''}>` + list.map(l => '<li>' + inline(l.replace(kind === 'ol' ? number : bullet, '')) + '</li>').join('') + `</${kind}>`;
+        html += `<${kind}${start !== 1 ? ` start="${start}"` : ''}>` + list.map(l => {
+          const body = l.replace(kind === 'ol' ? number : bullet, '');
+          // Punkt beginnt mit abgesetzter Formel → Aufzählungszeichen oben statt mittig neben der Formel
+          return (/^\$\$/.test(body) ? '<li class="mathitem">' : '<li>') + inline(body) + '</li>';
+        }).join('') + `</${kind}>`;
         list = []; kind = null;
       };
       for (const l of b.split('\n')) {

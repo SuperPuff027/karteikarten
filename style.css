@@ -310,6 +310,11 @@ button.row:active { background: var(--press); }
 .face .katex-display { margin: .4em 0; overflow-x: auto; overflow-y: hidden; }
 /* abgesetzte Formel in einem Listenpunkt: linksbündig unter dem Text statt mittig */
 .face .content > .text li .katex-display { margin: .25em 0; }
+.face .content > .text li.mathitem { list-style: none; position: relative; }
+.face .content > .text li.mathitem > .katex-display:first-child { margin-top: 0; }
+.face .content > .text li.mathitem > .katex-display:first-child > .katex { padding-left: 0; }
+.face .content > .text li.mathitem::before { content: '•'; position: absolute; right: 100%; padding-right: .5em; }
+.face .content > .text ol > li.mathitem::before { content: counter(list-item) '.'; padding-right: .35em; font-variant-numeric: tabular-nums; opacity: .7; }
 .face .content > .text li .katex-display > .katex { text-align: left; }
 .face .content > .text.long .katex-display > .katex, .face .content > .text.xlong .katex-display > .katex { text-align: left; padding-left: .8em; }
 
