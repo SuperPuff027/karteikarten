@@ -58,7 +58,7 @@ window.DECKS.push({
     {
       term: 'Kirchhoff’sches Stromgesetz (KCL)',
       def: 'Knotenregel: Zu jedem Zeitpunkt verschwindet die Summe aller aus einem Knoten herausfließenden Ströme: $\\sum_j i_j(t) = 0$.',
-      calc: 'Knotengleichung aufstellen:\n- Knoten (oder Hülle) wählen\n- alle Ströme, die herausfließen, mit $+$, hineinfließende mit $-$ addieren\n- Summe $= 0$ setzen\n\n**Beispiel:** in den Knoten fließt $i_1 = 2\\,\\text{A}$ hinein, $i_2 = 0{,}5\\,\\text{A}$ und $i_3$ fließen heraus:\n$-i_1 + i_2 + i_3 = 0 \\;\\Rightarrow\\; i_3 = 1{,}5\\,\\text{A}$',
+      calc: 'Knotengleichung aufstellen:\n1. Knoten (oder Hülle) wählen\n2. alle Ströme, die herausfließen, mit $+$, hineinfließende mit $-$ addieren\n3. Summe $= 0$ setzen\n\n**Beispiel:** in den Knoten fließt $i_1 = 2\\,\\text{A}$ hinein, $i_2 = 0{,}5\\,\\text{A}$ und $i_3$ fließen heraus:\n$-i_1 + i_2 + i_3 = 0 \\;\\Rightarrow\\; i_3 = 1{,}5\\,\\text{A}$',
       more: '- Formulierung der **Ladungserhaltung** für konzentrierte Netzwerke\n- gilt für jede geschlossene Hülle, die kein Element durchtrennt\n- herausfließende Ströme positiv, hineinfließende negativ zählen\n- gilt auch für **Superknoten** (Hülle um mehrere Knoten)',
       moreLabel: 'Methode',
     },
@@ -77,7 +77,7 @@ window.DECKS.push({
     {
       term: 'Kirchhoff’sches Spannungsgesetz (KVL)',
       def: 'Maschenregel: Zu jedem Zeitpunkt verschwindet die algebraische Summe aller Spannungen eines geschlossenen Umlaufs: $\\sum_k u_k(t) = 0$.',
-      calc: 'Maschengleichung aufstellen:\n- Umlauf mit Richtung wählen\n- Spannungen in Umlaufrichtung mit $+$, entgegen mit $-$ addieren\n- Summe $= 0$ setzen\n\n**Beispiel:** Quelle $u_q = 10\\,\\text{V}$ entgegen dem Umlauf, $u_1 = 4\\,\\text{V}$ und $u_2$ in Umlaufrichtung:\n$-u_q + u_1 + u_2 = 0 \\;\\Rightarrow\\; u_2 = 6\\,\\text{V}$',
+      calc: 'Maschengleichung aufstellen:\n1. Umlauf mit Richtung wählen\n2. Spannungen in Umlaufrichtung mit $+$, entgegen mit $-$ addieren\n3. Summe $= 0$ setzen\n\n**Beispiel:** Quelle $u_q = 10\\,\\text{V}$ entgegen dem Umlauf, $u_1 = 4\\,\\text{V}$ und $u_2$ in Umlaufrichtung:\n$-u_q + u_1 + u_2 = 0 \\;\\Rightarrow\\; u_2 = 6\\,\\text{V}$',
       more: '- Formulierung des **Induktionsgesetzes** für konzentrierte Netzwerke (kein zeitlich veränderlicher Fluss außerhalb der Elemente)\n- Spannungen in Umlaufrichtung positiv, entgegen negativ zählen\n- Beispiel: $u_1 + u_2 + u_3 - u_4 = 0$\n- folgt daraus, dass Spannungen Differenzen von Knotenpotentialen sind',
       moreLabel: 'Methode',
     },
@@ -97,7 +97,7 @@ window.DECKS.push({
     },
     {
       term: 'Kennlinie (Charakteristik)',
-      def: 'Menge aller Betriebspunkte eines Eintors: $\\mathcal{F} = \\{(u, i) \\mid (u,i) \\text{ ist Betriebspunkt}\\}$.',
+      def: 'Menge aller Betriebspunkte eines Eintors: $$\\mathcal{F} = \\{(u, i) \\mid (u,i) \\text{ ist Betriebspunkt}\\}$$',
     },
     {
       term: 'Zeitinvariant vs. zeitvariant',
@@ -105,11 +105,11 @@ window.DECKS.push({
     },
     {
       term: 'Implizite Darstellung',
-      def: 'Kennlinie als Nullstellenmenge einer konstituierenden Funktion: $\\mathcal{F} = \\{(u,i) \\mid f_\\mathcal{F}(u,i) = 0\\}$. Nicht eindeutig.',
+      def: 'Kennlinie als Nullstellenmenge einer konstituierenden Funktion: $$\\mathcal{F} = \\{(u,i) \\mid f_\\mathcal{F}(u,i) = 0\\}$$Nicht eindeutig.',
     },
     {
       term: 'Parameterdarstellung',
-      def: 'Beide Betriebsgrößen als Funktion eines Parameters $\\lambda$: $\\mathcal{F} = \\{(u_\\mathcal{F}(\\lambda), i_\\mathcal{F}(\\lambda)) \\mid \\lambda \\in \\mathbb{R}\\}$. Nicht eindeutig.',
+      def: 'Beide Betriebsgrößen als Funktion eines Parameters $\\lambda$: $$\\mathcal{F} = \\{(u_\\mathcal{F}(\\lambda), i_\\mathcal{F}(\\lambda)) \\mid \\lambda \\in \\mathbb{R}\\}$$Nicht eindeutig.',
     },
     {
       term: 'Explizite Darstellung',
@@ -125,12 +125,12 @@ window.DECKS.push({
     },
     {
       term: 'Ungepolt (bilateral)',
-      def: 'Kennlinie ist punktsymmetrisch zum Ursprung: $(u,i) \\in \\mathcal{F} \\Rightarrow (-u,-i) \\in \\mathcal{F}$. Die Klemmen sind vertauschbar; symmetrisches Symbol.',
+      def: 'Kennlinie ist punktsymmetrisch zum Ursprung: $$(u,i) \\in \\mathcal{F} \\Rightarrow (-u,-i) \\in \\mathcal{F}$$Die Klemmen sind vertauschbar; symmetrisches Symbol.',
     },
     {
       term: 'Leistung eines Eintors',
       def: 'Aufgenommene Leistung $p(t) = u(t)\\,i(t)$ (assoziierte Zählpfeile):\n- $p > 0$: Leistung wird verbraucht\n- $p < 0$: Leistung wird abgegeben',
-      calc: '- Zählpfeile prüfen: assoziiert (gleiche Richtung)? Sonst $p = -u\\,i$\n- $p = u\\,i$ einsetzen\n- Vorzeichen deuten: $p > 0$ nimmt auf, $p < 0$ gibt ab\n\n**Beispiel:** Spannungsquelle mit $u = 10\\,\\text{V}$ und assoziiertem Strom $i = -0{,}5\\,\\text{A}$: $p = -5\\,\\text{W}$ → gibt $5\\,\\text{W}$ ab',
+      calc: '1. Zählpfeile prüfen: assoziiert (gleiche Richtung)? Sonst $p = -u\\,i$\n2. $p = u\\,i$ einsetzen\n3. Vorzeichen deuten: $p > 0$ nimmt auf, $p < 0$ gibt ab\n\n**Beispiel:** Spannungsquelle mit $u = 10\\,\\text{V}$ und assoziiertem Strom $i = -0{,}5\\,\\text{A}$: $p = -5\\,\\text{W}$ → gibt $5\\,\\text{W}$ ab',
     },
     {
       term: 'Aktiv vs. passiv',
@@ -185,7 +185,7 @@ window.DECKS.push({
     {
       term: 'Dualer Widerstand',
       def: '- zu einem Leitwert $G$ dualer Widerstand: $R^d = R_d^2\\, G$\n- zu einem Widerstand $R$ dualer Leitwert: $G^d = \\frac{R}{R_d^2}$',
-      calc: '- Dualitätskonstante $R_d$ festlegen\n- zu $R$: dualer Leitwert $G^d = R / R_d^2$\n- zu $G$: dualer Widerstand $R^d = R_d^2\\, G$\n\n**Beispiel:** $R_d = 10\\,\\Omega$, $R = 50\\,\\Omega$:\n$G^d = \\frac{50\\,\\Omega}{(10\\,\\Omega)^2} = 0{,}5\\,\\text{S}$ (entspricht $2\\,\\Omega$)',
+      calc: '1. Dualitätskonstante $R_d$ festlegen\n2. zu $R$: dualer Leitwert $G^d = R / R_d^2$\n3. zu $G$: dualer Widerstand $R^d = R_d^2\\, G$\n\n**Beispiel:** $R_d = 10\\,\\Omega$, $R = 50\\,\\Omega$:\n$G^d = \\frac{50\\,\\Omega}{(10\\,\\Omega)^2} = 0{,}5\\,\\text{S}$ (entspricht $2\\,\\Omega$)',
     },
     {
       term: 'Leerlauf',
@@ -237,7 +237,7 @@ window.DECKS.push({
     {
       term: 'pn-Diode',
       def: 'Halbleiterdiode:\n- bei positiver Spannung durchlässig\n- bei negativer Spannung sperrt sie (nur winziger Sperrstrom)',
-      more: '$$i = I_s\\left(e^{u/U_T} - 1\\right) \\qquad u = U_T \\ln\\!\\left(\\frac{i}{I_s} + 1\\right)$$\n- $I_s$: Sperrstrom (typisch im pA-Bereich)\n- $U_T = \\frac{k_B T}{q_e}$: Temperaturspannung, bei Raumtemperatur $U_T \\approx 25\\,\\text{mV}$\n- $k_B = 1{,}38 \\cdot 10^{-23}\\,\\text{VAs/K}$, $q_e = 1{,}602 \\cdot 10^{-19}\\,\\text{As}$',
+      more: '$$i = I_s\\left(e^{u/U_T} - 1\\right)$$\n$$u = U_T \\ln\\!\\left(\\frac{i}{I_s} + 1\\right)$$\n- $I_s$: Sperrstrom (typisch im pA-Bereich)\n- $U_T = \\frac{k_B T}{q_e}$: Temperaturspannung, bei Raumtemperatur $U_T \\approx 25\\,\\text{mV}$\n- $k_B = 1{,}38 \\cdot 10^{-23}\\,\\text{VAs/K}$, $q_e = 1{,}602 \\cdot 10^{-19}\\,\\text{As}$',
       moreLabel: 'Kennlinie',
     },
     {
@@ -246,7 +246,7 @@ window.DECKS.push({
     },
     {
       term: 'Photodiode',
-      def: 'pn-Diode, deren Kennlinie um den beleuchtungsabhängigen Photostrom $i_L$ nach unten verschoben ist: $i = I_s(e^{u/U_T} - 1) - i_L(t)$.',
+      def: 'pn-Diode, deren Kennlinie um den beleuchtungsabhängigen Photostrom $i_L$ nach unten verschoben ist: $$i = I_s(e^{u/U_T} - 1) - i_L(t)$$',
       more: '- Photodiode im engeren Sinn: in Sperrrichtung betrieben, für Mess- und Übertragungszwecke\n- Solarzelle: im aktiven Bereich (IV. Quadrant) betrieben, liefert Leistung\n- Darstellung als **Kennlinienfeld** mit der Lichtstärke (Lux) als Parameter',
       moreLabel: 'Anwendung',
     },
@@ -270,17 +270,17 @@ window.DECKS.push({
     },
     {
       term: 'Umpolung',
-      def: 'Beschreibung eines Eintors mit entgegengesetzten Zählpfeilen: $(u, i) \\in \\mathcal{F} \\Leftrightarrow (-u, -i) \\in \\bar{\\mathcal{F}}$ – grafisch Drehung um $180°$. Ungepolt = geht bei Umpolung in sich über.',
+      def: 'Beschreibung eines Eintors mit entgegengesetzten Zählpfeilen: $$(u, i) \\in \\mathcal{F} \\Leftrightarrow (-u, -i) \\in \\bar{\\mathcal{F}}$$– grafisch Drehung um $180°$. Ungepolt = geht bei Umpolung in sich über.',
     },
     {
       term: 'Parallelschaltung von Eintoren',
-      def: '- gleiche Spannung, Ströme addieren sich\n- spannungsgesteuert: $g_\\mathcal{G}(u) = g_1(u) + g_2(u)$ – Addition bei konstantem $u$',
-      calc: '- für jede Spannung $u$ die Ströme aller Kennlinien addieren (grafisch: bei gleichem $u$ in $i$-Richtung addieren)\n- bei spannungsgesteuerten Kennlinien: $g(u) = g_1(u) + g_2(u)$\n\n**Beispiel:** Leitwert $G = 0{,}5\\,\\text{S}$ parallel zu Stromquelle $i_Q = 1\\,\\text{A}$: $i = 0{,}5\\,\\text{S}\\cdot u + 1\\,\\text{A}$',
+      def: '- gleiche Spannung, Ströme addieren sich\n- spannungsgesteuert: $$g_\\mathcal{G}(u) = g_1(u) + g_2(u)$$– Addition bei konstantem $u$',
+      calc: '1. für jede Spannung $u$ die Ströme aller Kennlinien addieren (grafisch: bei gleichem $u$ in $i$-Richtung addieren)\n2. bei spannungsgesteuerten Kennlinien: $g(u) = g_1(u) + g_2(u)$\n\n**Beispiel:** Leitwert $G = 0{,}5\\,\\text{S}$ parallel zu Stromquelle $i_Q = 1\\,\\text{A}$: $i = 0{,}5\\,\\text{S}\\cdot u + 1\\,\\text{A}$',
     },
     {
       term: 'Serienschaltung von Eintoren',
-      def: '- gleicher Strom, Spannungen addieren sich\n- stromgesteuert: $r_\\mathcal{G}(i) = r_1(i) + r_2(i)$ – Addition bei konstantem $i$\n- dual zur Parallelschaltung',
-      calc: '- für jeden Strom $i$ die Spannungen aller Kennlinien addieren\n- bei stromgesteuerten Kennlinien: $r(i) = r_1(i) + r_2(i)$\n\n**Beispiel:** Widerstand $R = 2\\,\\Omega$ in Serie mit Spannungsquelle $u_Q = 3\\,\\text{V}$: $u = 2\\,\\Omega\\cdot i + 3\\,\\text{V}$',
+      def: '- gleicher Strom, Spannungen addieren sich\n- stromgesteuert: $$r_\\mathcal{G}(i) = r_1(i) + r_2(i)$$– Addition bei konstantem $i$\n- dual zur Parallelschaltung',
+      calc: '1. für jeden Strom $i$ die Spannungen aller Kennlinien addieren\n2. bei stromgesteuerten Kennlinien: $r(i) = r_1(i) + r_2(i)$\n\n**Beispiel:** Widerstand $R = 2\\,\\Omega$ in Serie mit Spannungsquelle $u_Q = 3\\,\\text{V}$: $u = 2\\,\\Omega\\cdot i + 3\\,\\text{V}$',
     },
     {
       term: 'Parallel- und Serienschaltung',
@@ -293,23 +293,23 @@ window.DECKS.push({
     },
     {
       term: 'Parallelschaltung von Widerständen',
-      def: 'Leitwerte addieren sich: $G = G_1 + G_2$, also $R = R_1 \\parallel R_2 = \\frac{R_1 R_2}{R_1 + R_2}$.',
-      calc: '- Leitwerte addieren: $G = G_1 + G_2$\n- $R = 1/G$, bei zwei Widerständen $R = \\frac{R_1 R_2}{R_1 + R_2}$\n\n**Beispiel:** $R_1 = 6\\,\\Omega$, $R_2 = 3\\,\\Omega$:\n$G = \\frac{1}{6\\,\\Omega} + \\frac{1}{3\\,\\Omega} = 0{,}5\\,\\text{S}$, also $R = \\frac{6 \\cdot 3}{6 + 3}\\,\\Omega = 2\\,\\Omega$ (kleiner als der kleinste Einzelwiderstand)',
+      def: 'Leitwerte addieren sich: $G = G_1 + G_2$, also $$R = R_1 \\parallel R_2 = \\frac{R_1 R_2}{R_1 + R_2}$$',
+      calc: '1. Leitwerte addieren: $G = G_1 + G_2$\n2. $R = 1/G$, bei zwei Widerständen $R = \\frac{R_1 R_2}{R_1 + R_2}$\n\n**Beispiel:** $R_1 = 6\\,\\Omega$, $R_2 = 3\\,\\Omega$:\n$G = \\frac{1}{6\\,\\Omega} + \\frac{1}{3\\,\\Omega} = 0{,}5\\,\\text{S}$, also $R = \\frac{6 \\cdot 3}{6 + 3}\\,\\Omega = 2\\,\\Omega$ (kleiner als der kleinste Einzelwiderstand)',
     },
     {
       term: 'Serienschaltung von Widerständen',
       def: 'Widerstände addieren sich: $R = R_1 + R_2$, also $G = G_1 \\parallel G_2$.',
-      calc: '- Widerstände addieren: $R = R_1 + R_2 + \\dots$\n\n**Beispiel:** $100\\,\\Omega + 220\\,\\Omega + 680\\,\\Omega = 1\\,\\text{k}\\Omega$',
+      calc: '- Widerstände addieren: $R = R_1 + R_2 + \\dots$\n\n**Beispiel:** $$100\\,\\Omega + 220\\,\\Omega + 680\\,\\Omega = 1\\,\\text{k}\\Omega$$',
     },
     {
       term: 'Stromteilerregel',
-      def: 'Bei parallelen Widerständen verhalten sich die Ströme wie die Leitwerte – also umgekehrt wie die Widerstände.\n- **Leitwertform:** $\\frac{i_1}{i_2} = \\frac{G_1}{G_2}$, $\\;\\frac{i_1}{i} = \\frac{G_1}{G_1 + G_2}$\n- **Widerstandsform:** $\\frac{i_1}{i_2} = \\frac{R_2}{R_1}$, $\\;\\frac{i_1}{i} = \\frac{R_2}{R_1 + R_2}$ (im Zähler steht der Widerstand des **anderen** Zweigs)\n- $n$ Zweige: $\\frac{i_k}{i} = \\frac{G_k}{G_1 + \\dots + G_n} = \\frac{R_1 \\parallel \\dots \\parallel R_n}{R_k}$',
+      def: 'Bei parallelen Widerständen verhalten sich die Ströme wie die Leitwerte – also umgekehrt wie die Widerstände.\n- **Leitwertform:** $\\frac{i_1}{i_2} = \\frac{G_1}{G_2}$, $\\;\\frac{i_1}{i} = \\frac{G_1}{G_1 + G_2}$\n- **Widerstandsform:** $\\frac{i_1}{i_2} = \\frac{R_2}{R_1}$, $\\;\\frac{i_1}{i} = \\frac{R_2}{R_1 + R_2}$ (im Zähler steht der Widerstand des **anderen** Zweigs)\n- $n$ Zweige: $$\\frac{i_k}{i} = \\frac{G_k}{G_1 + \\dots + G_n} = \\frac{R_1 \\parallel \\dots \\parallel R_n}{R_k}$$',
       calc: '- prüfen: die Widerstände liegen parallel (gleiche Spannung)\n- **Leitwertform:** $i_1 = i \\cdot \\frac{G_1}{G_1 + G_2}$ mit $G_k = \\frac{1}{R_k}$\n- **Widerstandsform:** $i_1 = i \\cdot \\frac{R_2}{R_1 + R_2}$ – im Zähler der Widerstand des **anderen** Zweigs\n- mehr als zwei Zweige: $i_k = i \\cdot \\frac{R_\\text{ges}}{R_k}$ mit $R_\\text{ges} = R_1 \\parallel \\dots \\parallel R_n$\n\n**Beispiel:** $i = 3\\,\\text{A}$, $R_1 = 2\\,\\Omega$, $R_2 = 4\\,\\Omega$:\n$i_1 = 3\\,\\text{A} \\cdot \\frac{4}{2 + 4} = 2\\,\\text{A}$, $\\;i_2 = 3\\,\\text{A} \\cdot \\frac{2}{6} = 1\\,\\text{A}$\nProbe: $2 + 1 = 3$; durch den kleineren Widerstand fließt der größere Strom',
     },
     {
       term: 'Spannungsteilerregel',
       def: 'Bei Widerständen in Serie verhalten sich die Spannungen wie die Widerstände: $\\frac{u_1}{u_2} = \\frac{R_1}{R_2}$, $\\;\\frac{u_1}{u} = \\frac{R_1}{R_1 + R_2}$.',
-      calc: '- prüfen: die Widerstände liegen in Serie (gleicher Strom)\n- Gesamtwiderstand $R = R_1 + R_2$ bilden\n- $u_1 = u \\cdot \\frac{R_1}{R_1 + R_2}$\n\n**Beispiel:** $u = 12\\,\\text{V}$, $R_1 = 1\\,\\text{k}\\Omega$, $R_2 = 2\\,\\text{k}\\Omega$:\n$u_1 = 12\\,\\text{V} \\cdot \\frac{1}{3} = 4\\,\\text{V}$, $\\;u_2 = 12\\,\\text{V} \\cdot \\frac{2}{3} = 8\\,\\text{V}$',
+      calc: '1. prüfen: die Widerstände liegen in Serie (gleicher Strom)\n2. Gesamtwiderstand $R = R_1 + R_2$ bilden\n3. $u_1 = u \\cdot \\frac{R_1}{R_1 + R_2}$\n\n**Beispiel:** $u = 12\\,\\text{V}$, $R_1 = 1\\,\\text{k}\\Omega$, $R_2 = 2\\,\\text{k}\\Omega$:\n$u_1 = 12\\,\\text{V} \\cdot \\frac{1}{3} = 4\\,\\text{V}$, $\\;u_2 = 12\\,\\text{V} \\cdot \\frac{2}{3} = 8\\,\\text{V}$',
     },
     {
       term: 'Linear vs. streng linear',
@@ -324,17 +324,17 @@ window.DECKS.push({
     {
       term: 'Leerlaufspannung $u_0$',
       def: 'Spannung an den Klemmen einer Quelle im Leerlauf ($i = 0$); Achsenabschnitt der Kennlinie auf der $u$-Achse.',
-      calc: '- Klemmen offen lassen ($i = 0$)\n- Spannung an den Klemmen ausrechnen (z. B. Spannungsteiler)\n\n**Beispiel:** Quelle $u_q = 12\\,\\text{V}$ mit $R_1 = 2\\,\\text{k}\\Omega$ in Serie, $R_2 = 4\\,\\text{k}\\Omega$ zwischen den Klemmen:\n$i = 0$ → Spannungsteiler: $u_0 = 12\\,\\text{V} \\cdot \\frac{4}{2 + 4} = 8\\,\\text{V}$',
+      calc: '1. Klemmen offen lassen ($i = 0$)\n2. Spannung an den Klemmen ausrechnen (z. B. Spannungsteiler)\n\n**Beispiel:** Quelle $u_q = 12\\,\\text{V}$ mit $R_1 = 2\\,\\text{k}\\Omega$ in Serie, $R_2 = 4\\,\\text{k}\\Omega$ zwischen den Klemmen:\n$i = 0$ → Spannungsteiler: $u_0 = 12\\,\\text{V} \\cdot \\frac{4}{2 + 4} = 8\\,\\text{V}$',
     },
     {
       term: 'Kurzschlussstrom $i_0$',
       def: 'Strom durch eine Kurzschlussbrücke an der Quelle ($u = 0$); Achsenabschnitt auf der $i$-Achse (mit umgekehrtem Vorzeichen).',
-      calc: '- Klemmen kurzschließen ($u = 0$)\n- Strom durch die Kurzschlussbrücke ausrechnen\n\n**Beispiel:** dieselbe Schaltung ($u_q = 12\\,\\text{V}$, $R_1 = 2\\,\\text{k}\\Omega$ in Serie, $R_2 = 4\\,\\text{k}\\Omega$ an den Klemmen):\ndie Brücke schließt $R_2$ kurz → $|i_0| = \\frac{12\\,\\text{V}}{2\\,\\text{k}\\Omega} = 6\\,\\text{mA}$\nProbe: $\\frac{8\\,\\text{V}}{6\\,\\text{mA}} = \\frac{4}{3}\\,\\text{k}\\Omega = R_1 \\parallel R_2$ (Innenwiderstand)',
+      calc: '1. Klemmen kurzschließen ($u = 0$)\n2. Strom durch die Kurzschlussbrücke ausrechnen\n\n**Beispiel:** dieselbe Schaltung ($u_q = 12\\,\\text{V}$, $R_1 = 2\\,\\text{k}\\Omega$ in Serie, $R_2 = 4\\,\\text{k}\\Omega$ an den Klemmen):\ndie Brücke schließt $R_2$ kurz → $|i_0| = \\frac{12\\,\\text{V}}{2\\,\\text{k}\\Omega} = 6\\,\\text{mA}$\nProbe: $\\frac{8\\,\\text{V}}{6\\,\\text{mA}} = \\frac{4}{3}\\,\\text{k}\\Omega = R_1 \\parallel R_2$ (Innenwiderstand)',
     },
     {
       term: 'Innenwiderstand',
       def: 'Kennwert einer linearen Quelle: $R = \\frac{u_0}{i_0}$, Innenleitwert $G = \\frac{1}{R}$.',
-      calc: '- Leerlaufspannung $u_0$ ($i = 0$) bestimmen\n- Kurzschlussstrom $i_0$ ($u = 0$) bestimmen\n- $R = \\frac{u_0}{i_0}$, $G = \\frac{1}{R}$\n\n**Beispiel:** $u_0 = 12\\,\\text{V}$, $i_0 = 4\\,\\text{A}$ → $R = 3\\,\\Omega$, $G = \\frac13\\,\\text{S}$',
+      calc: '1. Leerlaufspannung $u_0$ ($i = 0$) bestimmen\n2. Kurzschlussstrom $i_0$ ($u = 0$) bestimmen\n3. $R = \\frac{u_0}{i_0}$, $G = \\frac{1}{R}$\n\n**Beispiel:** $u_0 = 12\\,\\text{V}$, $i_0 = 4\\,\\text{A}$ → $R = 3\\,\\Omega$, $G = \\frac13\\,\\text{S}$',
     },
     {
       term: 'Unabhängige Quelle',
@@ -372,7 +372,7 @@ window.DECKS.push({
     {
       term: 'Ideale Diode',
       def: 'Idealisiertes Durchlass-/Sperrverhalten:\n- **Ast I:** $i = 0$ für $u \\le 0$ (sperrt)\n- **Ast II:** $u = 0$ für $i \\ge 0$ (leitet)\n\nVerlustlos; dual zur umgepolten idealen Diode.',
-      calc: 'Schaltung mit idealer Diode lösen (Ast annehmen und prüfen):\n- Ast annehmen, z. B. „leitet“: Diode durch Kurzschluss ersetzen ($u = 0$)\n- lineare Schaltung lösen\n- prüfen: „leitet“ verlangt $i \\ge 0$, „sperrt“ (Leerlauf, $i = 0$) verlangt $u \\le 0$\n- Widerspruch → den anderen Ast nehmen\n\n**Beispiel:** Quelle $u_Q$ mit $R = 1\\,\\text{k}\\Omega$ in Serie zur Diode (Durchlassrichtung):\n- $u_Q = 5\\,\\text{V}$, Annahme leitet: $i = 5\\,\\text{mA} \\ge 0$ ✓\n- $u_Q = -5\\,\\text{V}$: $i = -5\\,\\text{mA} < 0$ ✗ → sperrt, $i = 0$, $u = -5\\,\\text{V} \\le 0$ ✓',
+      calc: 'Schaltung mit idealer Diode lösen (Ast annehmen und prüfen):\n1. Ast annehmen, z. B. „leitet“: Diode durch Kurzschluss ersetzen ($u = 0$)\n2. lineare Schaltung lösen\n3. prüfen: „leitet“ verlangt $i \\ge 0$, „sperrt“ (Leerlauf, $i = 0$) verlangt $u \\le 0$\n4. Widerspruch → den anderen Ast nehmen\n\n**Beispiel:** Quelle $u_Q$ mit $R = 1\\,\\text{k}\\Omega$ in Serie zur Diode (Durchlassrichtung):\n- $u_Q = 5\\,\\text{V}$, Annahme leitet: $i = 5\\,\\text{mA} \\ge 0$ ✓\n- $u_Q = -5\\,\\text{V}$: $i = -5\\,\\text{mA} < 0$ ✗ → sperrt, $i = 0$, $u = -5\\,\\text{V} \\le 0$ ✓',
     },
     {
       term: 'Ideale Diode',
@@ -390,7 +390,7 @@ window.DECKS.push({
     {
       term: 'Arbeitspunkt',
       def: 'Gleichanteil aller Betriebsgrößen einer Schaltung $(u_{\\text{AP}}, i_{\\text{AP}})$ – Schnittpunkt von externer Quellenkennlinie (Lastgerade) und Lastkennlinie.',
-      calc: '- Lastgerade der Quelle aufstellen (z. B. $u = u_0 - R\\,i$)\n- Kennlinie der Last aufstellen\n- Schnittpunkt bestimmen – grafisch oder durch Gleichsetzen\n\n**Beispiel:** $u_0 = 5\\,\\text{V}$, $R = 1\\,\\text{k}\\Omega$, Last = Diode, leitend modelliert als konstante $0{,}7\\,\\text{V}$:\n- Lastgerade: $u = 5\\,\\text{V} - 1\\,\\text{k}\\Omega \\cdot i$\n- Diode: $u = 0{,}7\\,\\text{V}$\n- gleichsetzen: $i = \\frac{5 - 0{,}7}{1\\,\\text{k}\\Omega}\\,\\text{V} = 4{,}3\\,\\text{mA}$ → AP $(0{,}7\\,\\text{V};\\ 4{,}3\\,\\text{mA})$',
+      calc: '1. Lastgerade der Quelle aufstellen (z. B. $u = u_0 - R\\,i$)\n2. Kennlinie der Last aufstellen\n3. Schnittpunkt bestimmen – grafisch oder durch Gleichsetzen\n\n**Beispiel:** $u_0 = 5\\,\\text{V}$, $R = 1\\,\\text{k}\\Omega$, Last = Diode, leitend modelliert als konstante $0{,}7\\,\\text{V}$:\n- Lastgerade: $u = 5\\,\\text{V} - 1\\,\\text{k}\\Omega \\cdot i$\n- Diode: $u = 0{,}7\\,\\text{V}$\n- gleichsetzen: $i = \\frac{5 - 0{,}7}{1\\,\\text{k}\\Omega}\\,\\text{V} = 4{,}3\\,\\text{mA}$ → AP $(0{,}7\\,\\text{V};\\ 4{,}3\\,\\text{mA})$',
       more: '- Quelle $\\mathcal{Q}$ und Last $\\mathcal{L}$ zeitinvariant\n- **externe Kennlinie** der Quelle: Spiegelung an der $u$-Achse, $f_{\\mathcal{Q}_x}(u,i) = f_\\mathcal{Q}(u,-i)$\n- Arbeitspunktmenge $= \\mathcal{Q}_x \\cap \\mathcal{L}$, grafisch als Schnitt in der $u$-$i$-Ebene\n- kann leer sein (z. B. überidealisierte Spannungsquelle + ideale Diode)',
       moreLabel: 'Methode',
     },
@@ -423,14 +423,14 @@ window.DECKS.push({
     },
     {
       term: 'Linearisierung',
-      def: 'Ersetzen einer stetig differenzierbaren Kennlinie durch ihre Tangente im Arbeitspunkt $(A, B)$: $\\beta_{\\text{lin}}(a) = \\beta(A) + k\\,(a - A)$ mit $k = \\beta\'(A)$.',
-      calc: '- Arbeitspunkt $(A, B)$ bestimmen\n- Ableitung $k = \\beta\'(A)$ berechnen\n- Tangente: $\\beta_{\\text{lin}}(a) = B + k\\,(a - A)$\n\n**Beispiel:** Kennlinie $i = \\beta(u) = a\\,u^2$ mit $a = 1\\,\\text{mA}/\\text{V}^2$, AP bei $U = 2\\,\\text{V}$:\n- $I = \\beta(2\\,\\text{V}) = 4\\,\\text{mA}$\n- $k = \\beta\'(U) = 2aU = 4\\,\\text{mS}$ (Kleinsignalwiderstand $r = \\frac{1}{k} = 250\\,\\Omega$)\n- $i_{\\text{lin}}(u) = 4\\,\\text{mA} + 4\\,\\text{mS}\\,(u - 2\\,\\text{V})$\nProbe bei $u = 2{,}1\\,\\text{V}$: linear $4{,}4\\,\\text{mA}$, exakt $4{,}41\\,\\text{mA}$',
-      more: 'Ansatz: $\\beta(a) = \\beta(A) + k(a - A) + r(a, A)(a - A)$\n\nDer Fehlerterm muss schneller als linear verschwinden, also $r(a, A) \\to 0$ für $a \\to A$. Daraus folgt\n$$k = \\left.\\frac{\\mathrm{d}\\beta(a)}{\\mathrm{d}a}\\right|_{a = A}$$\n$k$ heißt Übertragungsfaktor bzw. Verstärkung.',
+      def: 'Ersetzen einer stetig differenzierbaren Kennlinie durch ihre Tangente im Arbeitspunkt $(A, B)$: $$\\beta_{\\text{lin}}(a) = \\beta(A) + k\\,(a - A)$$mit $k = \\beta\'(A)$.',
+      calc: '1. Arbeitspunkt $(A, B)$ bestimmen\n2. Ableitung $k = \\beta\'(A)$ berechnen\n3. Tangente: $\\beta_{\\text{lin}}(a) = B + k\\,(a - A)$\n\n**Beispiel:** Kennlinie $i = \\beta(u) = a\\,u^2$ mit $a = 1\\,\\text{mA}/\\text{V}^2$, AP bei $U = 2\\,\\text{V}$:\n- $I = \\beta(2\\,\\text{V}) = 4\\,\\text{mA}$\n- $k = \\beta\'(U) = 2aU = 4\\,\\text{mS}$ (Kleinsignalwiderstand $r = \\frac{1}{k} = 250\\,\\Omega$)\n- $i_{\\text{lin}}(u) = 4\\,\\text{mA} + 4\\,\\text{mS}\\,(u - 2\\,\\text{V})$\nProbe bei $u = 2{,}1\\,\\text{V}$: linear $4{,}4\\,\\text{mA}$, exakt $4{,}41\\,\\text{mA}$',
+      more: 'Ansatz: $$\\beta(a) = \\beta(A) + k(a - A) + r(a, A)(a - A)$$\n\nDer Fehlerterm muss schneller als linear verschwinden, also $r(a, A) \\to 0$ für $a \\to A$. Daraus folgt\n$$k = \\left.\\frac{\\mathrm{d}\\beta(a)}{\\mathrm{d}a}\\right|_{a = A}$$\n$k$ heißt Übertragungsfaktor bzw. Verstärkung.',
       moreLabel: 'Herleitung',
     },
     {
       term: 'Linearisierung eines Eintors',
-      def: '- **stromgesteuert:** $u_{\\text{lin}} = r_\\mathcal{F}(I) - R_\\mathcal{F} I + R_\\mathcal{F}\\, i$ → Spannungsquelle in Serie mit $R_\\mathcal{F}$\n- **spannungsgesteuert:** Stromquelle parallel zu $G_\\mathcal{F}$',
+      def: '- **stromgesteuert:** $$u_{\\text{lin}} = r_\\mathcal{F}(I) - R_\\mathcal{F} I + R_\\mathcal{F}\\, i$$→ Spannungsquelle in Serie mit $R_\\mathcal{F}$\n- **spannungsgesteuert:** Stromquelle parallel zu $G_\\mathcal{F}$',
       more: '- Kleinsignalwiderstand $R_\\mathcal{F} = \\left.\\frac{\\mathrm{d}r_\\mathcal{F}}{\\mathrm{d}i}\\right|_{I}$\n- Kleinsignalleitwert $G_\\mathcal{F} = \\left.\\frac{\\mathrm{d}g_\\mathcal{F}}{\\mathrm{d}u}\\right|_{U}$\n- da $g_\\mathcal{F}$ und $r_\\mathcal{F}$ Umkehrfunktionen sind: $G_\\mathcal{F} = \\frac{1}{R_\\mathcal{F}}$\n- beide Ersatzschaltbilder gehen durch Quellenumwandlung ineinander über',
       moreLabel: 'Methode',
     },
@@ -443,12 +443,12 @@ window.DECKS.push({
     {
       term: 'Kleinsignal-Ersatzschaltbild',
       def: 'Ergibt eine rein lineare Schaltung:\n- nichtlineare Elemente → Kleinsignalwiderstände bzw. -leitwerte\n- Konstantspannungsquellen → Kurzschluss\n- Konstantstromquellen → Leerlauf',
-      calc: '- Arbeitspunkt bestimmen (Großsignal-Analyse)\n- je nichtlinearem Element den Kleinsignalwiderstand = Steigung im AP bestimmen\n- Konstantspannungsquellen → Kurzschluss, Konstantstromquellen → Leerlauf\n- lineares Netzwerk mit den Kleinsignalgrößen analysieren\n\n**Beispiel:** $U_0 = 6\\,\\text{V}$ plus Kleinsignal $\\Delta u_q$, in Serie $R = 1\\,\\text{k}\\Omega$, Last $i = a\\,u^2$ mit $a = 1\\,\\text{mA}/\\text{V}^2$:\n- AP: $6\\,\\text{V} = u + 1\\,\\text{k}\\Omega \\cdot a\\,u^2$ → $U = 2\\,\\text{V}$, $I = 4\\,\\text{mA}$\n- Last im AP: $r = \\frac{1}{2aU} = 250\\,\\Omega$\n- $U_0$ → Kurzschluss, übrig: $\\Delta u_q$, $R$, $r$ in Serie\n- Spannungsteiler: $\\Delta u = \\Delta u_q \\cdot \\frac{250}{1000 + 250} = 0{,}2\\,\\Delta u_q$',
+      calc: '1. Arbeitspunkt bestimmen (Großsignal-Analyse)\n2. je nichtlinearem Element den Kleinsignalwiderstand = Steigung im AP bestimmen\n3. Konstantspannungsquellen → Kurzschluss, Konstantstromquellen → Leerlauf\n4. lineares Netzwerk mit den Kleinsignalgrößen analysieren\n\n**Beispiel:** $U_0 = 6\\,\\text{V}$ plus Kleinsignal $\\Delta u_q$, in Serie $R = 1\\,\\text{k}\\Omega$, Last $i = a\\,u^2$ mit $a = 1\\,\\text{mA}/\\text{V}^2$:\n- AP: $6\\,\\text{V} = u + 1\\,\\text{k}\\Omega \\cdot a\\,u^2$ → $U = 2\\,\\text{V}$, $I = 4\\,\\text{mA}$\n- Last im AP: $r = \\frac{1}{2aU} = 250\\,\\Omega$\n- $U_0$ → Kurzschluss, übrig: $\\Delta u_q$, $R$, $r$ in Serie\n- Spannungsteiler: $$\\Delta u = \\Delta u_q \\cdot \\frac{250}{1000 + 250} = 0{,}2\\,\\Delta u_q$$',
     },
     {
       term: 'Kleinsignalleitwert einer Diode',
       def: '$G_D = \\left.\\frac{\\mathrm{d}i}{\\mathrm{d}u}\\right|_U = \\frac{I_s}{U_T}\\, e^{U/U_T} \\approx \\frac{I}{U_T}$ (für $I \\gg I_s$).',
-      calc: '- Arbeitspunktstrom $I$ aus der Großsignal-Analyse bestimmen\n- $G_D \\approx \\frac{I}{U_T}$, Kleinsignalwiderstand $R_D = \\frac{U_T}{I}$\n- im Kleinsignal-Ersatzschaltbild die Diode durch $R_D$ ersetzen\n\n**Beispiel:** $I = 1\\,\\text{mA}$, $U_T = 25\\,\\text{mV}$ → $G_D = 40\\,\\text{mS}$, $R_D = 25\\,\\Omega$',
+      calc: '1. Arbeitspunktstrom $I$ aus der Großsignal-Analyse bestimmen\n2. $G_D \\approx \\frac{I}{U_T}$, Kleinsignalwiderstand $R_D = \\frac{U_T}{I}$\n3. im Kleinsignal-Ersatzschaltbild die Diode durch $R_D$ ersetzen\n\n**Beispiel:** $I = 1\\,\\text{mA}$, $U_T = 25\\,\\text{mV}$ → $G_D = 40\\,\\text{mS}$, $R_D = 25\\,\\Omega$',
     },
     {
       term: 'Kleinsignal-Ersatzschaltung (Diode)',
@@ -501,22 +501,22 @@ window.DECKS.push({
     {
       term: 'Leitwertsmatrix $G$',
       def: 'Spannungsgesteuerte Beschreibung $\\boldsymbol{i} = G\\boldsymbol{u}$. Existiert, wenn $U$ invertierbar ist: $G = I\\,U^{-1}$.',
-      calc: 'Elemente einzeln bestimmen:\n- $g_{11}, g_{21}$: Ausgang kurzschließen ($u_2 = 0$), $g_{11} = i_1/u_1$, $g_{21} = i_2/u_1$\n- $g_{12}, g_{22}$: Eingang kurzschließen ($u_1 = 0$), $g_{12} = i_1/u_2$, $g_{22} = i_2/u_2$\n\n**Beispiel:** Längswiderstand $R$ zwischen Tor 1 und Tor 2 (gemeinsame Masse):\n- $u_2 = 0$: $i_1 = \\frac{u_1}{R}$, $i_2 = -\\frac{u_1}{R}$ → $g_{11} = \\frac{1}{R}$, $g_{21} = -\\frac{1}{R}$\n- $u_1 = 0$: symmetrisch → $g_{12} = -\\frac{1}{R}$, $g_{22} = \\frac{1}{R}$\n$$G = \\frac{1}{R}\\begin{bmatrix}1 & -1\\\\ -1 & 1\\end{bmatrix}$$',
+      calc: 'Elemente einzeln bestimmen:\n1. $g_{11}, g_{21}$: Ausgang kurzschließen ($u_2 = 0$), $g_{11} = i_1/u_1$, $g_{21} = i_2/u_1$\n2. $g_{12}, g_{22}$: Eingang kurzschließen ($u_1 = 0$), $g_{12} = i_1/u_2$, $g_{22} = i_2/u_2$\n\n**Beispiel:** Längswiderstand $R$ zwischen Tor 1 und Tor 2 (gemeinsame Masse):\n- $u_2 = 0$: $i_1 = \\frac{u_1}{R}$, $i_2 = -\\frac{u_1}{R}$ → $g_{11} = \\frac{1}{R}$, $g_{21} = -\\frac{1}{R}$\n- $u_1 = 0$: symmetrisch → $g_{12} = -\\frac{1}{R}$, $g_{22} = \\frac{1}{R}$\n$$G = \\frac{1}{R}\\begin{bmatrix}1 & -1\\\\ -1 & 1\\end{bmatrix}$$',
     },
     {
       term: 'Widerstandsmatrix $R$',
       def: 'Stromgesteuerte Beschreibung $\\boldsymbol{u} = R\\boldsymbol{i}$.\n- existiert, wenn $M$ invertierbar ist\n- falls beide existieren: $R = G^{-1}$',
-      calc: 'Elemente einzeln bestimmen:\n- $r_{11}, r_{21}$: Ausgang leerlaufen lassen ($i_2 = 0$), $r_{11} = u_1/i_1$, $r_{21} = u_2/i_1$\n- $r_{12}, r_{22}$: Eingang leerlaufen lassen ($i_1 = 0$), $r_{12} = u_1/i_2$, $r_{22} = u_2/i_2$\n- oder $R = G^{-1}$\n\n**Beispiel:** Querwiderstand $R$ (beide Tore liegen an $R$):\n- $i_2 = 0$: $u_1 = u_2 = R\\,i_1$ → $r_{11} = r_{21} = R$\n- $i_1 = 0$: ebenso $r_{12} = r_{22} = R$\n$$R_{\\text{Matrix}} = R\\begin{bmatrix}1 & 1\\\\ 1 & 1\\end{bmatrix}$$\nsingulär → $G$ existiert hier nicht',
+      calc: 'Elemente einzeln bestimmen:\n1. $r_{11}, r_{21}$: Ausgang leerlaufen lassen ($i_2 = 0$), $r_{11} = u_1/i_1$, $r_{21} = u_2/i_1$\n2. $r_{12}, r_{22}$: Eingang leerlaufen lassen ($i_1 = 0$), $r_{12} = u_1/i_2$, $r_{22} = u_2/i_2$\n3. oder $R = G^{-1}$\n\n**Beispiel:** Querwiderstand $R$ (beide Tore liegen an $R$):\n- $i_2 = 0$: $u_1 = u_2 = R\\,i_1$ → $r_{11} = r_{21} = R$\n- $i_1 = 0$: ebenso $r_{12} = r_{22} = R$\n$$R_{\\text{Matrix}} = R\\begin{bmatrix}1 & 1\\\\ 1 & 1\\end{bmatrix}$$\nsingulär → $G$ existiert hier nicht',
     },
     {
       term: 'Kettenmatrix $A$',
       def: '$\\begin{bmatrix}u_1\\\\ i_1\\end{bmatrix} = A \\begin{bmatrix}u_2\\\\ -i_2\\end{bmatrix}$ – Achtung: Minuszeichen bei $i_2$, damit Kettenschaltungen einfach multipliziert werden können.',
-      calc: 'Elemente einzeln bestimmen (Achtung: $-i_2$):\n- Ausgang leer ($i_2 = 0$): $a_{11} = \\frac{u_1}{u_2}$, $a_{21} = \\frac{i_1}{u_2}$\n- Ausgang kurz ($u_2 = 0$): $a_{12} = \\frac{u_1}{-i_2}$, $a_{22} = \\frac{i_1}{-i_2}$\n\n**Beispiel:**\n- Längswiderstand $R$: $u_1 = u_2 + R\\,i_1$, $i_1 = -i_2$ → $A = \\begin{bmatrix}1 & R\\\\ 0 & 1\\end{bmatrix}$\n- Querleitwert $G$: $u_1 = u_2$, $i_1 = G u_2 - i_2$ → $A = \\begin{bmatrix}1 & 0\\\\ G & 1\\end{bmatrix}$',
+      calc: 'Elemente einzeln bestimmen (Achtung: $-i_2$):\n1. Ausgang leer ($i_2 = 0$): $a_{11} = \\frac{u_1}{u_2}$, $a_{21} = \\frac{i_1}{u_2}$\n2. Ausgang kurz ($u_2 = 0$): $a_{12} = \\frac{u_1}{-i_2}$, $a_{22} = \\frac{i_1}{-i_2}$\n\n**Beispiel:**\n- Längswiderstand $R$: $u_1 = u_2 + R\\,i_1$, $i_1 = -i_2$ → $A = \\begin{bmatrix}1 & R\\\\ 0 & 1\\end{bmatrix}$\n- Querleitwert $G$: $u_1 = u_2$, $i_1 = G u_2 - i_2$ → $A = \\begin{bmatrix}1 & 0\\\\ G & 1\\end{bmatrix}$',
     },
     {
       term: 'Hybridmatrix $H$',
       def: '$\\begin{bmatrix}u_1\\\\ i_2\\end{bmatrix} = H \\begin{bmatrix}i_1\\\\ u_2\\end{bmatrix}$ – gemischte Beschreibung (Strom an Tor 1, Spannung an Tor 2 steuern).',
-      calc: 'Elemente einzeln bestimmen:\n- Ausgang kurz ($u_2 = 0$): $h_{11} = \\frac{u_1}{i_1}$, $h_{21} = \\frac{i_2}{i_1}$\n- Eingang leer ($i_1 = 0$): $h_{12} = \\frac{u_1}{u_2}$, $h_{22} = \\frac{i_2}{u_2}$\n\n**Beispiel:** Längswiderstand $R$:\n- $u_2 = 0$: $u_1 = R\\,i_1$, $i_2 = -i_1$ → $h_{11} = R$, $h_{21} = -1$\n- $i_1 = 0$: $u_1 = u_2$, $i_2 = 0$ → $h_{12} = 1$, $h_{22} = 0$\n$$H = \\begin{bmatrix}R & 1\\\\ -1 & 0\\end{bmatrix}$$',
+      calc: 'Elemente einzeln bestimmen:\n1. Ausgang kurz ($u_2 = 0$): $h_{11} = \\frac{u_1}{i_1}$, $h_{21} = \\frac{i_2}{i_1}$\n2. Eingang leer ($i_1 = 0$): $h_{12} = \\frac{u_1}{u_2}$, $h_{22} = \\frac{i_2}{u_2}$\n\n**Beispiel:** Längswiderstand $R$:\n- $u_2 = 0$: $u_1 = R\\,i_1$, $i_2 = -i_1$ → $h_{11} = R$, $h_{21} = -1$\n- $i_1 = 0$: $u_1 = u_2$, $i_2 = 0$ → $h_{12} = 1$, $h_{22} = 0$\n$$H = \\begin{bmatrix}R & 1\\\\ -1 & 0\\end{bmatrix}$$',
     },
     {
       term: 'Inverse Hybridmatrix $H\'$',
@@ -540,7 +540,7 @@ window.DECKS.push({
     },
     {
       term: 'Linearisierung von Zweitoren',
-      def: 'Im Arbeitspunkt $(\\boldsymbol{U}, \\boldsymbol{I})$: $\\boldsymbol{i}_{\\text{lin}} = \\boldsymbol{g}(\\boldsymbol{U}) + J\\,(\\boldsymbol{u} - \\boldsymbol{U})$ mit der Jacobimatrix $J = \\frac{\\partial \\boldsymbol{g}}{\\partial \\boldsymbol{u}^{\\mathrm{T}}}$.',
+      def: 'Im Arbeitspunkt $(\\boldsymbol{U}, \\boldsymbol{I})$: $$\\boldsymbol{i}_{\\text{lin}} = \\boldsymbol{g}(\\boldsymbol{U}) + J\\,(\\boldsymbol{u} - \\boldsymbol{U})$$mit der Jacobimatrix $J = \\frac{\\partial \\boldsymbol{g}}{\\partial \\boldsymbol{u}^{\\mathrm{T}}}$.',
     },
     {
       term: 'Jacobimatrix',
@@ -548,17 +548,17 @@ window.DECKS.push({
     },
     {
       term: 'Verlustloses Zweitor',
-      def: 'Die aufgenommene Gesamtleistung verschwindet immer: $p_1 + p_2 = u_1 i_1 + u_2 i_2 = \\boldsymbol{u}^{\\mathrm{T}}\\boldsymbol{i} = 0$.',
+      def: 'Die aufgenommene Gesamtleistung verschwindet immer: $$p_1 + p_2 = u_1 i_1 + u_2 i_2 = \\boldsymbol{u}^{\\mathrm{T}}\\boldsymbol{i} = 0$$',
       more: 'Für streng lineare Zweitore mit Betriebsmatrix $\\begin{bmatrix}U\\\\ I\\end{bmatrix}$:\n$$U^{\\mathrm{T}} I + I^{\\mathrm{T}} U = \\boldsymbol{0}$$\nBegründung: Der schiefsymmetrische Anteil von $U^{\\mathrm{T}}I$ liefert in der quadratischen Form immer 0 ($h = \\boldsymbol{c}^{\\mathrm{T}}A\\boldsymbol{c} = -h$), also muss der symmetrische Anteil verschwinden.\n\nBeispiel: Umpolung.',
       moreLabel: 'Bedingung',
-      calc: 'Verlustlosigkeit prüfen:\n- eine vorhandene Matrix bestimmen ($R$, $G$ oder $H$)\n- Leistung $p = \\boldsymbol{i}^{\\mathrm{T}} R\\, \\boldsymbol{i}$ muss für alle $\\boldsymbol{i}$ verschwinden ⇔ $R + R^{\\mathrm{T}} = 0$ (schiefsymmetrisch)\n- analog $G + G^{\\mathrm{T}} = 0$ bzw. $H + H^{\\mathrm{T}} = 0$\n\n**Beispiel:** Gyrator $R = \\begin{bmatrix}0 & -R_d\\\\ R_d & 0\\end{bmatrix}$: $R + R^{\\mathrm{T}} = 0$ → verlustlos',
+      calc: 'Verlustlosigkeit prüfen:\n1. eine vorhandene Matrix bestimmen ($R$, $G$ oder $H$)\n2. Leistung $p = \\boldsymbol{i}^{\\mathrm{T}} R\\, \\boldsymbol{i}$ muss für alle $\\boldsymbol{i}$ verschwinden ⇔ $R + R^{\\mathrm{T}} = 0$ (schiefsymmetrisch)\n3. analog $G + G^{\\mathrm{T}} = 0$ bzw. $H + H^{\\mathrm{T}} = 0$\n\n**Beispiel:** Gyrator $R = \\begin{bmatrix}0 & -R_d\\\\ R_d & 0\\end{bmatrix}$: $R + R^{\\mathrm{T}} = 0$ → verlustlos',
     },
     {
       term: 'Passives Zweitor',
       def: 'Die insgesamt aufgenommene Leistung ist immer $\\ge 0$: $u_1 i_1 + u_2 i_2 \\ge 0$. Nicht nötig, dass jedes Tor einzeln Leistung aufnimmt (z. B. Spannungsteiler).',
       more: 'Streng linear: passiv, wenn der symmetrische Anteil\n$$U^{\\mathrm{T}} I + I^{\\mathrm{T}} U$$\npositiv (semi)definit ist.\n\n**Aktiv** = nicht passiv, z. B. Verstärker (negativer Widerstand).',
       moreLabel: 'Bedingung',
-      calc: 'Passivität prüfen:\n- $p = \\boldsymbol{i}^{\\mathrm{T}} R\\, \\boldsymbol{i} \\ge 0$ für alle $\\boldsymbol{i}$ ⇔ $R + R^{\\mathrm{T}}$ positiv semidefinit\n- symmetrische $2 \\times 2$-Matrix $\\begin{bmatrix}a & b\\\\ b & c\\end{bmatrix}$ ist positiv semidefinit ⇔ $a \\ge 0$, $c \\ge 0$ und $ac - b^2 \\ge 0$\n\n**Beispiel:** $R = \\begin{bmatrix}2 & 3\\\\ 1 & 1\\end{bmatrix}\\Omega$: $R + R^{\\mathrm{T}} = \\begin{bmatrix}4 & 4\\\\ 4 & 2\\end{bmatrix}$, $4 \\cdot 2 - 4^2 < 0$ → indefinit → aktiv',
+      calc: 'Passivität prüfen:\n1. $p = \\boldsymbol{i}^{\\mathrm{T}} R\\, \\boldsymbol{i} \\ge 0$ für alle $\\boldsymbol{i}$ ⇔ $R + R^{\\mathrm{T}}$ positiv semidefinit\n2. symmetrische $2 \\times 2$-Matrix $\\begin{bmatrix}a & b\\\\ b & c\\end{bmatrix}$ ist positiv semidefinit ⇔ $a \\ge 0$, $c \\ge 0$ und $ac - b^2 \\ge 0$\n\n**Beispiel:** $R = \\begin{bmatrix}2 & 3\\\\ 1 & 1\\end{bmatrix}\\Omega$: $R + R^{\\mathrm{T}} = \\begin{bmatrix}4 & 4\\\\ 4 & 2\\end{bmatrix}$, $4 \\cdot 2 - 4^2 < 0$ → indefinit → aktiv',
     },
     {
       term: 'Zeitvariantes Zweitor',
@@ -583,7 +583,7 @@ window.DECKS.push({
       def: 'Vertauscht man Ursache (Quelle) und Wirkung (Nullquelle gleichen Typs) zwischen den Toren, bleibt ihr Verhältnis gleich. Allgemein: $U^{\\mathrm{T}} I = I^{\\mathrm{T}} U$.',
       more: 'Bedingungen (je nach existierender Matrix):\n- $r_{12} = r_{21}$, also $R = R^{\\mathrm{T}}$\n- $g_{12} = g_{21}$, also $G = G^{\\mathrm{T}}$\n- $h_{12} = -h_{21}$, $\\;h\'_{12} = -h\'_{21}$\n- $\\det A = 1$, $\\;\\det A\' = 1$\n\nReziprok sind alle Zweitore nur aus Widerständen, Übertragern (sowie C und L).',
       moreLabel: 'Bedingungen',
-      calc: '- eine vorhandene Zweitormatrix bestimmen\n- passende Bedingung prüfen: $R = R^{\\mathrm{T}}$, $G = G^{\\mathrm{T}}$, $h_{12} = -h_{21}$ oder $\\det A = 1$\n\n**Beispiel:**\n- Längswiderstand: $A = \\begin{bmatrix}1 & R\\\\ 0 & 1\\end{bmatrix}$, $\\det A = 1$ → reziprok\n- VCCS: $G = \\begin{bmatrix}0 & 0\\\\ g & 0\\end{bmatrix} \\neq G^{\\mathrm{T}}$ → nicht reziprok',
+      calc: '1. eine vorhandene Zweitormatrix bestimmen\n2. passende Bedingung prüfen: $R = R^{\\mathrm{T}}$, $G = G^{\\mathrm{T}}$, $h_{12} = -h_{21}$ oder $\\det A = 1$\n\n**Beispiel:**\n- Längswiderstand: $A = \\begin{bmatrix}1 & R\\\\ 0 & 1\\end{bmatrix}$, $\\det A = 1$ → reziprok\n- VCCS: $G = \\begin{bmatrix}0 & 0\\\\ g & 0\\end{bmatrix} \\neq G^{\\mathrm{T}}$ → nicht reziprok',
     },
     {
       term: 'Antireziprok',
@@ -636,7 +636,7 @@ window.DECKS.push({
       def: 'Verlustloses und reziprokes Zweitor:\n- $u_1 = \\ddot u\\, u_2$\n- $i_2 = -\\ddot u\\, i_1$\n\n$\\ddot u$: Übersetzungsverhältnis (Windungszahlverhältnis).',
       more: '$$H = \\begin{bmatrix}0 & \\ddot u\\\\ -\\ddot u & 0\\end{bmatrix} \\qquad H\' = \\begin{bmatrix}0 & -\\frac{1}{\\ddot u}\\\\ \\frac{1}{\\ddot u} & 0\\end{bmatrix}$$ $$A = \\begin{bmatrix}\\ddot u & 0\\\\ 0 & \\frac{1}{\\ddot u}\\end{bmatrix} \\qquad A\' = \\begin{bmatrix}\\frac{1}{\\ddot u} & 0\\\\ 0 & \\ddot u\\end{bmatrix}$$\n- $H$ und $H\'$ schiefsymmetrisch; $G$ und $R$ existieren nicht\n- gilt auch für Gleichgrößen (Idealisierung!)\n- umkehrbar für $\\ddot u = \\pm 1$\n- Abschluss mit $R$: am Tor 1 wirkt $R_{\\text{ein}} = \\ddot u^2 R$ → Positiv-Immittanz-Konverter (PIK)',
       moreLabel: 'Matrizen',
-      calc: 'Eingangswiderstand bei Abschluss mit $R_L$:\n- Abschluss: $u_2 = -R_L\\, i_2$\n- $u_1 = \\ddot u\\, u_2$ und $i_1 = -\\frac{i_2}{\\ddot u}$\n- $R_{\\text{ein}} = \\frac{u_1}{i_1} = -\\ddot u^2 \\frac{u_2}{i_2} = \\ddot u^2 R_L$\n\n**Beispiel:** $\\ddot u = 10$, $R_L = 8\\,\\Omega$ → $R_{\\text{ein}} = 800\\,\\Omega$',
+      calc: 'Eingangswiderstand bei Abschluss mit $R_L$:\n1. Abschluss: $u_2 = -R_L\\, i_2$\n2. $u_1 = \\ddot u\\, u_2$ und $i_1 = -\\frac{i_2}{\\ddot u}$\n3. $R_{\\text{ein}} = \\frac{u_1}{i_1} = -\\ddot u^2 \\frac{u_2}{i_2} = \\ddot u^2 R_L$\n\n**Beispiel:** $\\ddot u = 10$, $R_L = 8\\,\\Omega$ → $R_{\\text{ein}} = 800\\,\\Omega$',
     },
     {
       term: 'Idealer Übertrager',
@@ -648,7 +648,7 @@ window.DECKS.push({
       def: 'Verlustloses Zweitor, für das $G$ und $R$ existieren: $R = \\begin{bmatrix}0 & -R_d\\\\ R_d & 0\\end{bmatrix}$. Wandelt einen Zweipol in seinen dualen (Dualwandler).',
       more: '- $G = R^{-1} = \\begin{bmatrix}0 & G_d\\\\ -G_d & 0\\end{bmatrix}$, $G_d = 1/R_d$ (Gyrationsleitwert)\n- Kettenmatrizen $A = \\begin{bmatrix}0 & R_d\\\\ G_d & 0\\end{bmatrix}$, $A\' = \\begin{bmatrix}0 & -R_d\\\\ -G_d & 0\\end{bmatrix}$, $\\det A = \\det A\' = -1$\n- keine Hybridmatrizen (da $r_{11} = r_{22} = 0$)\n- Abschluss mit $R$: $R_{\\text{ein}} = \\frac{R_d^2}{R}$ (duales Element)\n- antireziprok und antimetrisch; Positiv-Immittanz-Inverter (PII)\n- Realisierung: zwei VCCS parallel oder zwei CCVS in Serie mit entgegengesetztem Steuerfaktor',
       moreLabel: 'Matrizen',
-      calc: 'Eingangswiderstand bei Abschluss mit $R_L$:\n- Abschluss: $u_2 = -R_L\\, i_2$\n- aus $R$: $u_1 = -R_d\\, i_2$, $u_2 = R_d\\, i_1$\n- $i_2 = -\\frac{u_2}{R_L} = -\\frac{R_d\\, i_1}{R_L}$ → $u_1 = \\frac{R_d^2}{R_L}\\, i_1$\n\n**Beispiel:** $R_d = 1\\,\\text{k}\\Omega$, $R_L = 100\\,\\Omega$ → $R_{\\text{ein}} = 10\\,\\text{k}\\Omega$. Mit Kapazität $C = 1\\,\\mu\\text{F}$ am Ausgang wirkt der Eingang wie eine Induktivität $L = R_d^2 C = 1\\,\\text{H}$.',
+      calc: 'Eingangswiderstand bei Abschluss mit $R_L$:\n1. Abschluss: $u_2 = -R_L\\, i_2$\n2. aus $R$: $u_1 = -R_d\\, i_2$, $u_2 = R_d\\, i_1$\n3. $i_2 = -\\frac{u_2}{R_L} = -\\frac{R_d\\, i_1}{R_L}$ → $u_1 = \\frac{R_d^2}{R_L}\\, i_1$\n\n**Beispiel:** $R_d = 1\\,\\text{k}\\Omega$, $R_L = 100\\,\\Omega$ → $R_{\\text{ein}} = 10\\,\\text{k}\\Omega$. Mit Kapazität $C = 1\\,\\mu\\text{F}$ am Ausgang wirkt der Eingang wie eine Induktivität $L = R_d^2 C = 1\\,\\text{H}$.',
     },
     {
       term: 'Gyrator',
@@ -673,7 +673,7 @@ window.DECKS.push({
     {
       term: 'Parallelschaltung von Zweitoren',
       def: 'Eingänge parallel, Ausgänge parallel: $\\boldsymbol{u}$ gleich, Ströme addieren sich → $G_\\mathcal{G} = G_1 + G_2$.',
-      calc: '- Torbedingung prüfen (z. B. durchgehende gemeinsame Masse bei Dreipolen)\n- Leitwertsmatrizen $G_1$, $G_2$ der Teil-Zweitore bestimmen\n- addieren: $G = G_1 + G_2$\n\n**Beispiel:** zwei Längswiderstände $R$ parallel: $G = \\frac{2}{R}\\begin{bmatrix}1 & -1\\\\ -1 & 1\\end{bmatrix}$ – wie ein Längswiderstand $\\frac{R}{2}$',
+      calc: '1. Torbedingung prüfen (z. B. durchgehende gemeinsame Masse bei Dreipolen)\n2. Leitwertsmatrizen $G_1$, $G_2$ der Teil-Zweitore bestimmen\n3. addieren: $G = G_1 + G_2$\n\n**Beispiel:** zwei Längswiderstände $R$ parallel: $G = \\frac{2}{R}\\begin{bmatrix}1 & -1\\\\ -1 & 1\\end{bmatrix}$ – wie ein Längswiderstand $\\frac{R}{2}$',
     },
     {
       term: 'Parallelschaltung von Zweitoren',
@@ -683,7 +683,7 @@ window.DECKS.push({
     {
       term: 'Serienschaltung von Zweitoren',
       def: 'Eingänge in Serie, Ausgänge in Serie: Ströme gleich, Spannungen addieren sich → $R_\\mathcal{G} = R_1 + R_2$.',
-      calc: '- Torbedingung prüfen\n- Widerstandsmatrizen $R_1$, $R_2$ bestimmen\n- addieren: $R = R_1 + R_2$\n\n**Beispiel:** $R_1 = \\begin{bmatrix}2 & 1\\\\ 1 & 3\\end{bmatrix}\\Omega$, $R_2 = \\begin{bmatrix}1 & 0\\\\ 0 & 1\\end{bmatrix}\\Omega$ → $R = \\begin{bmatrix}3 & 1\\\\ 1 & 4\\end{bmatrix}\\Omega$',
+      calc: '1. Torbedingung prüfen\n2. Widerstandsmatrizen $R_1$, $R_2$ bestimmen\n3. addieren: $R = R_1 + R_2$\n\n**Beispiel:** $R_1 = \\begin{bmatrix}2 & 1\\\\ 1 & 3\\end{bmatrix}\\Omega$, $R_2 = \\begin{bmatrix}1 & 0\\\\ 0 & 1\\end{bmatrix}\\Omega$ → $R = \\begin{bmatrix}3 & 1\\\\ 1 & 4\\end{bmatrix}\\Omega$',
     },
     {
       term: 'Serienschaltung von Zweitoren',
@@ -702,7 +702,7 @@ window.DECKS.push({
     {
       term: 'Kettenschaltung',
       def: 'Ausgang von $\\mathcal{F}_1$ an Eingang von $\\mathcal{F}_2$: Kettenmatrizen multiplizieren, $A_\\mathcal{G} = A_1 A_2$. Torbedingungen innen automatisch erfüllt.',
-      calc: '- Kettenmatrizen $A_1$, $A_2$ der Teilzweitore bestimmen\n- in Reihenfolge multiplizieren: $A = A_1 A_2$\n\n**Beispiel:** Längswiderstand $R$, danach Querleitwert $G$:\n$$A = \\begin{bmatrix}1 & R\\\\ 0 & 1\\end{bmatrix}\\begin{bmatrix}1 & 0\\\\ G & 1\\end{bmatrix} = \\begin{bmatrix}1 + RG & R\\\\ G & 1\\end{bmatrix}$$\nLeerlauf ($i_2 = 0$): $\\frac{u_2}{u_1} = \\frac{1}{a_{11}} = \\frac{1}{1 + RG}$ – der Spannungsteiler',
+      calc: '1. Kettenmatrizen $A_1$, $A_2$ der Teilzweitore bestimmen\n2. in Reihenfolge multiplizieren: $A = A_1 A_2$\n\n**Beispiel:** Längswiderstand $R$, danach Querleitwert $G$:\n$$A = \\begin{bmatrix}1 & R\\\\ 0 & 1\\end{bmatrix}\\begin{bmatrix}1 & 0\\\\ G & 1\\end{bmatrix} = \\begin{bmatrix}1 + RG & R\\\\ G & 1\\end{bmatrix}$$\nLeerlauf ($i_2 = 0$): $\\frac{u_2}{u_1} = \\frac{1}{a_{11}} = \\frac{1}{1 + RG}$ – der Spannungsteiler',
       more: '- deshalb das Minuszeichen in der Kettenbeschreibung: $\\begin{bmatrix}u_1\\\\ i_1\\end{bmatrix} = A\\begin{bmatrix}u_2\\\\ -i_2\\end{bmatrix}$\n- nichtlinear: Verkettung der Funktionen $\\boldsymbol{a}_\\mathcal{G} = \\boldsymbol{a}_1 \\circ \\boldsymbol{a}_2$\n- inverse Kettenmatrix: umgekehrte Reihenfolge, $A\'_\\mathcal{G} = A\'_2 A\'_1$',
       moreLabel: 'Methode',
     },
@@ -765,8 +765,8 @@ window.DECKS.push({
     {
       term: 'Invertierender Verstärker',
       def: 'Eingang über $R_1$ an den invertierenden Eingang, Rückkopplung $R_0$, (+) auf Masse: $v_u = \\frac{u_0}{u_1} = -\\frac{R_0}{R_1}$.',
-      calc: 'Verstärkung mit dem Nullormodell:\n- Nullator: $u_d = 0$ → (−)-Eingang liegt auf Masse (virtuelle Masse)\n- $i_- = 0$ → durch $R_1$ und $R_0$ fließt derselbe Strom $i = u_1 / R_1$\n- $u_2 = -R_0\\, i$ → $v_u = -\\frac{R_0}{R_1}$\n\n**Beispiel:** $R_1 = 10\\,\\text{k}\\Omega$, $R_0 = 47\\,\\text{k}\\Omega$, $u_1 = 0{,}2\\,\\text{V}$:\n- $i = \\frac{0{,}2\\,\\text{V}}{10\\,\\text{k}\\Omega} = 20\\,\\mu\\text{A}$\n- $u_2 = -47\\,\\text{k}\\Omega \\cdot 20\\,\\mu\\text{A} = -0{,}94\\,\\text{V}$, also $v_u = -4{,}7$',
-      more: '- Nullor: $u_d = 0$ → invertierender Eingang ist virtuelle Masse\n- $i_1 = \\frac{u_1}{R_1}$, derselbe Strom fließt durch $R_0$: $u_0 = -R_0\\, i_1$\n- mehrere Eingänge: $u_0 = -R_0\\left(\\frac{u_1}{R_1} + \\frac{u_2}{R_2} + \\dots\\right)$\n- bei endlicher Verstärkung $A_0$ weicht $v_u$ nur minimal ab (z. B. 0,1 %)\n- **Polung wichtig:** bei vertauschten Eingängen nur Sättigung stabil, der lineare Arbeitspunkt ist instabil',
+      calc: 'Verstärkung mit dem Nullormodell:\n1. Nullator: $u_d = 0$ → (−)-Eingang liegt auf Masse (virtuelle Masse)\n2. $i_- = 0$ → durch $R_1$ und $R_0$ fließt derselbe Strom $i = u_1 / R_1$\n3. $u_2 = -R_0\\, i$ → $v_u = -\\frac{R_0}{R_1}$\n\n**Beispiel:** $R_1 = 10\\,\\text{k}\\Omega$, $R_0 = 47\\,\\text{k}\\Omega$, $u_1 = 0{,}2\\,\\text{V}$:\n- $i = \\frac{0{,}2\\,\\text{V}}{10\\,\\text{k}\\Omega} = 20\\,\\mu\\text{A}$\n- $u_2 = -47\\,\\text{k}\\Omega \\cdot 20\\,\\mu\\text{A} = -0{,}94\\,\\text{V}$, also $v_u = -4{,}7$',
+      more: '- Nullor: $u_d = 0$ → invertierender Eingang ist virtuelle Masse\n- $i_1 = \\frac{u_1}{R_1}$, derselbe Strom fließt durch $R_0$: $u_0 = -R_0\\, i_1$\n- mehrere Eingänge: $$u_0 = -R_0\\left(\\frac{u_1}{R_1} + \\frac{u_2}{R_2} + \\dots\\right)$$\n- bei endlicher Verstärkung $A_0$ weicht $v_u$ nur minimal ab (z. B. 0,1 %)\n- **Polung wichtig:** bei vertauschten Eingängen nur Sättigung stabil, der lineare Arbeitspunkt ist instabil',
       moreLabel: 'Herleitung',
     },
     {
@@ -777,7 +777,7 @@ window.DECKS.push({
     {
       term: 'Nichtinvertierender Verstärker',
       def: 'Eingang direkt an (+), Spannungsteiler $R_0$/$R_1$ vom Ausgang an (−): $v_u = 1 + \\frac{R_0}{R_1}$. Ausgang hat dasselbe Vorzeichen wie der Eingang.',
-      calc: '- Nullator: $u_d = 0$ → am (−)-Eingang liegt $u_1$\n- Spannungsteiler am Ausgang: $u_1 = u_2 \\frac{R_1}{R_0 + R_1}$\n- umstellen: $v_u = \\frac{u_2}{u_1} = 1 + \\frac{R_0}{R_1}$\n\n**Beispiel:** $R_0 = 9\\,\\text{k}\\Omega$, $R_1 = 1\\,\\text{k}\\Omega$, $u_1 = 0{,}5\\,\\text{V}$:\n- $v_u = 1 + \\frac{9}{1} = 10$ → $u_2 = 5\\,\\text{V}$\n- Probe Spannungsteiler: $5\\,\\text{V} \\cdot \\frac{1}{9 + 1} = 0{,}5\\,\\text{V} = u_1$',
+      calc: '1. Nullator: $u_d = 0$ → am (−)-Eingang liegt $u_1$\n2. Spannungsteiler am Ausgang: $u_1 = u_2 \\frac{R_1}{R_0 + R_1}$\n3. umstellen: $v_u = \\frac{u_2}{u_1} = 1 + \\frac{R_0}{R_1}$\n\n**Beispiel:** $R_0 = 9\\,\\text{k}\\Omega$, $R_1 = 1\\,\\text{k}\\Omega$, $u_1 = 0{,}5\\,\\text{V}$:\n- $v_u = 1 + \\frac{9}{1} = 10$ → $u_2 = 5\\,\\text{V}$\n- Probe Spannungsteiler: $5\\,\\text{V} \\cdot \\frac{1}{9 + 1} = 0{,}5\\,\\text{V} = u_1$',
     },
     {
       term: 'Nichtinvertierender Verstärker',
@@ -808,7 +808,7 @@ window.DECKS.push({
     {
       term: 'Lineare Op-Amp-Schaltung',
       def: 'Durch die Beschaltung ist sichergestellt, dass der Op-Amp nur im linearen Bereich arbeitet – er kann allein durch einen Nullor modelliert werden.',
-      calc: '- Op-Amp durch Nullor ersetzen (Eingang Nullator, Ausgang Norator)\n- Nullator: $u_d = 0$ und $i_+ = i_- = 0$ ansetzen\n- KCL an den Eingangsknoten aufstellen\n- nach der Ausgangsspannung auflösen\n\n**Beispiel (Summierer):** $u_a$ über $R_a$ und $u_b$ über $R_b$ an (−), Rückkopplung $R_0$, (+) auf Masse:\n- Nullator: (−)-Eingang auf $0\\,\\text{V}$, kein Strom hinein\n- KCL: $\\frac{u_a}{R_a} + \\frac{u_b}{R_b} + \\frac{u_2}{R_0} = 0$\n- $u_2 = -R_0\\left(\\frac{u_a}{R_a} + \\frac{u_b}{R_b}\\right)$; mit $R_a = R_b = R_0$, $u_a = 1\\,\\text{V}$, $u_b = 2\\,\\text{V}$: $u_2 = -3\\,\\text{V}$',
+      calc: '1. Op-Amp durch Nullor ersetzen (Eingang Nullator, Ausgang Norator)\n2. Nullator: $u_d = 0$ und $i_+ = i_- = 0$ ansetzen\n3. KCL an den Eingangsknoten aufstellen\n4. nach der Ausgangsspannung auflösen\n\n**Beispiel (Summierer):** $u_a$ über $R_a$ und $u_b$ über $R_b$ an (−), Rückkopplung $R_0$, (+) auf Masse:\n- Nullator: (−)-Eingang auf $0\\,\\text{V}$, kein Strom hinein\n- KCL: $\\frac{u_a}{R_a} + \\frac{u_b}{R_b} + \\frac{u_2}{R_0} = 0$\n- $u_2 = -R_0\\left(\\frac{u_a}{R_a} + \\frac{u_b}{R_b}\\right)$; mit $R_a = R_b = R_0$, $u_a = 1\\,\\text{V}$, $u_b = 2\\,\\text{V}$: $u_2 = -3\\,\\text{V}$',
     },
     {
       term: 'Virtuelle Masse',
@@ -824,7 +824,7 @@ window.DECKS.push({
       def: 'Kombination aus invertierendem und nichtinvertierendem Verstärker: bildet eine beliebige Linearkombination der Eingangsspannungen.',
       more: '- Eingänge $u_1, \\dots, u_n$ über $G_1, \\dots, G_n$ an (−) → negative Koeffizienten\n- Eingänge $u_1\', \\dots, u_m\'$ über $G_1\', \\dots, G_m\'$ an (+) → positive Koeffizienten\n- Potential $u_z$ an (+) aus KCL, wegen Nullator auch an (−)\n- KCL am (−)-Eingang liefert $u_0$ als Linearkombination',
       moreLabel: 'Methode',
-      calc: '- Nullator: (−)-Eingang hat dasselbe Potential wie (+), kein Eingangsstrom\n- (+) auf Masse: (−) ist virtuelle Masse\n- KCL am (−)-Eingang: Ströme durch die Eingangswiderstände fließen alle durch $R_0$\n- $u_0 = -R_0\\left(\\frac{u_1}{R_1} + \\frac{u_2}{R_2} + \\dots\\right)$\n\n**Beispiel:** $R_0 = R_1 = 10\\,\\text{k}\\Omega$, $R_2 = 5\\,\\text{k}\\Omega$, $u_1 = 1\\,\\text{V}$, $u_2 = 0{,}5\\,\\text{V}$:\n$u_0 = -10\\,\\text{k}\\Omega\\left(\\frac{1\\,\\text{V}}{10\\,\\text{k}\\Omega} + \\frac{0{,}5\\,\\text{V}}{5\\,\\text{k}\\Omega}\\right) = -2\\,\\text{V}$',
+      calc: '1. Nullator: (−)-Eingang hat dasselbe Potential wie (+), kein Eingangsstrom\n2. (+) auf Masse: (−) ist virtuelle Masse\n3. KCL am (−)-Eingang: Ströme durch die Eingangswiderstände fließen alle durch $R_0$\n4. $u_0 = -R_0\\left(\\frac{u_1}{R_1} + \\frac{u_2}{R_2} + \\dots\\right)$\n\n**Beispiel:** $R_0 = R_1 = 10\\,\\text{k}\\Omega$, $R_2 = 5\\,\\text{k}\\Omega$, $u_1 = 1\\,\\text{V}$, $u_2 = 0{,}5\\,\\text{V}$:\n$u_0 = -10\\,\\text{k}\\Omega\\left(\\frac{1\\,\\text{V}}{10\\,\\text{k}\\Omega} + \\frac{0{,}5\\,\\text{V}}{5\\,\\text{k}\\Omega}\\right) = -2\\,\\text{V}$',
     },
     {
       term: 'Summierer',
@@ -856,11 +856,11 @@ window.DECKS.push({
     {
       term: 'Anzahl expliziter Beschreibungsformen eines p-Tors',
       def: '$\\binom{2p}{p}$ – man wählt $p$ der $2p$ Torgrößen als unabhängige Variable\n- nicht jede Form muss existieren',
-      calc: '- $2p$ Torgrößen zählen\n- $p$ davon als Eingangsgrößen auswählen: $\\binom{2p}{p}$\n\n**Beispiel:** Zweitor ($p = 2$): $\\binom{4}{2} = 6$ (R, G, H, H\', A, A\')\nDreitor ($p = 3$): $\\binom{6}{3} = \\frac{6 \\cdot 5 \\cdot 4}{3!} = 20$',
+      calc: '1. $2p$ Torgrößen zählen\n2. $p$ davon als Eingangsgrößen auswählen: $\\binom{2p}{p}$\n\n**Beispiel:** Zweitor ($p = 2$): $\\binom{4}{2} = 6$ (R, G, H, H\', A, A\')\nDreitor ($p = 3$): $\\binom{6}{3} = \\frac{6 \\cdot 5 \\cdot 4}{3!} = 20$',
     },
     {
       term: 'Implizite Beschreibung eines p-Tors',
-      def: '- nichtlinear: $\\mathcal{F} = \\{ (\\boldsymbol{u}, \\boldsymbol{i}) \\mid \\boldsymbol{f}(\\boldsymbol{u}, \\boldsymbol{i}) = \\boldsymbol{0} \\}$ mit $p$ Gleichungen\n- streng linear: $\\mathcal{F} = \\operatorname{Kern}[M, N]$, d. h. $M\\boldsymbol{u} + N\\boldsymbol{i} = \\boldsymbol{0}$\n- $M, N \\in \\mathbb{R}^{p \\times p}$, $\\operatorname{Rang}[M, N] = p$',
+      def: '- nichtlinear: $$\\mathcal{F} = \\{ (\\boldsymbol{u}, \\boldsymbol{i}) \\mid \\boldsymbol{f}(\\boldsymbol{u}, \\boldsymbol{i}) = \\boldsymbol{0} \\}$$mit $p$ Gleichungen\n- streng linear: $\\mathcal{F} = \\operatorname{Kern}[M, N]$, d. h. $M\\boldsymbol{u} + N\\boldsymbol{i} = \\boldsymbol{0}$\n- $M, N \\in \\mathbb{R}^{p \\times p}$, $\\operatorname{Rang}[M, N] = p$',
     },
     {
       term: 'Parametrische Beschreibung eines p-Tors',
@@ -885,17 +885,17 @@ window.DECKS.push({
     {
       term: 'Kettenschaltung von 2m-Toren',
       def: 'Ausgangstore $b$ von Mehrtor 1 an die Eingangstore $a$ von Mehrtor 2. Gesamt-Kettenmatrix:\n$$A = A_1 A_2$$',
-      calc: '- Verbindung: $\\boldsymbol{u}_{b1} = \\boldsymbol{u}_{a2}$, $-\\boldsymbol{i}_{b1} = \\boldsymbol{i}_{a2}$\n- also $\\begin{bmatrix}\\boldsymbol{u}_{b1}\\\\ -\\boldsymbol{i}_{b1}\\end{bmatrix} = \\begin{bmatrix}\\boldsymbol{u}_{a2}\\\\ \\boldsymbol{i}_{a2}\\end{bmatrix} = A_2 \\begin{bmatrix}\\boldsymbol{u}_{b2}\\\\ -\\boldsymbol{i}_{b2}\\end{bmatrix}$\n- in die Gleichung von Mehrtor 1 einsetzen: $A = A_1 A_2$ (Reihenfolge beachten!)\n\n**Beispiel** ($m = 1$): $A_1 = \\begin{bmatrix}1 & 2\\\\ 0 & 1\\end{bmatrix}$, $A_2 = \\begin{bmatrix}1 & 0\\\\ 0{,}5 & 1\\end{bmatrix}$:\n$A = \\begin{bmatrix}1 + 2 \\cdot 0{,}5 & 2\\\\ 0{,}5 & 1\\end{bmatrix} = \\begin{bmatrix}2 & 2\\\\ 0{,}5 & 1\\end{bmatrix}$',
+      calc: '1. Verbindung: $\\boldsymbol{u}_{b1} = \\boldsymbol{u}_{a2}$, $-\\boldsymbol{i}_{b1} = \\boldsymbol{i}_{a2}$\n2. also $$\\begin{bmatrix}\\boldsymbol{u}_{b1}\\\\ -\\boldsymbol{i}_{b1}\\end{bmatrix} = \\begin{bmatrix}\\boldsymbol{u}_{a2}\\\\ \\boldsymbol{i}_{a2}\\end{bmatrix} = A_2 \\begin{bmatrix}\\boldsymbol{u}_{b2}\\\\ -\\boldsymbol{i}_{b2}\\end{bmatrix}$$\n3. in die Gleichung von Mehrtor 1 einsetzen: $A = A_1 A_2$ (Reihenfolge beachten!)\n\n**Beispiel** ($m = 1$): $A_1 = \\begin{bmatrix}1 & 2\\\\ 0 & 1\\end{bmatrix}$, $A_2 = \\begin{bmatrix}1 & 0\\\\ 0{,}5 & 1\\end{bmatrix}$:\n$A = \\begin{bmatrix}1 + 2 \\cdot 0{,}5 & 2\\\\ 0{,}5 & 1\\end{bmatrix} = \\begin{bmatrix}2 & 2\\\\ 0{,}5 & 1\\end{bmatrix}$',
     },
     {
       term: 'Verlustloses p-Tor',
       def: 'Aufgenommene Gesamtleistung ist in jedem Betriebspunkt null:\n$$P = \\boldsymbol{u}^{\\mathrm{T}}\\boldsymbol{i} = \\sum_{\\mu=1}^{p} u_\\mu i_\\mu = 0$$\n- streng linear: $R = -R^{\\mathrm{T}}$, $G = -G^{\\mathrm{T}}$ bzw. $H = -H^{\\mathrm{T}}$ (schiefsymmetrisch)',
-      calc: '- eine vorhandene Matrix bestimmen ($R$, $G$ oder $H$)\n- $P = \\boldsymbol{i}^{\\mathrm{T}} R\\, \\boldsymbol{i}$ verschwindet für alle $\\boldsymbol{i}$ ⇔ $R + R^{\\mathrm{T}} = 0$\n- Hauptdiagonale muss also null sein, $r_{\\nu\\mu} = -r_{\\mu\\nu}$\n\n**Beispiel:** Dreitor-Zirkulator\n$R = \\begin{bmatrix}0 & R & -R\\\\ -R & 0 & R\\\\ R & -R & 0\\end{bmatrix}$:\nDiagonale 0, $r_{12} = R = -r_{21}$, $r_{13} = -R = -r_{31}$, $r_{23} = R = -r_{32}$ → verlustlos',
+      calc: '1. eine vorhandene Matrix bestimmen ($R$, $G$ oder $H$)\n2. $P = \\boldsymbol{i}^{\\mathrm{T}} R\\, \\boldsymbol{i}$ verschwindet für alle $\\boldsymbol{i}$ ⇔ $R + R^{\\mathrm{T}} = 0$\n3. Hauptdiagonale muss also null sein, $r_{\\nu\\mu} = -r_{\\mu\\nu}$\n\n**Beispiel:** Dreitor-Zirkulator\n$R = \\begin{bmatrix}0 & R & -R\\\\ -R & 0 & R\\\\ R & -R & 0\\end{bmatrix}$:\nDiagonale 0, $r_{12} = R = -r_{21}$, $r_{13} = -R = -r_{31}$, $r_{23} = R = -r_{32}$ → verlustlos',
     },
     {
       term: 'Reziprokes p-Tor',
       def: 'Streng linear:\n- $R = R^{\\mathrm{T}}$ bzw. $G = G^{\\mathrm{T}}$ (symmetrisch)\n- Hybridform $H = \\begin{bmatrix}H_{aa} & H_{ab}\\\\ H_{ba} & H_{bb}\\end{bmatrix}$: $H_{aa} = H_{aa}^{\\mathrm{T}}$, $H_{bb} = H_{bb}^{\\mathrm{T}}$, $H_{ba} = -H_{ab}^{\\mathrm{T}}$',
-      calc: '- Matrix bestimmen und mit ihrer Transponierten vergleichen\n- $R$ oder $G$: symmetrisch? → reziprok\n- $H$: Diagonalblöcke symmetrisch und Nebenblöcke $H_{ba} = -H_{ab}^{\\mathrm{T}}$?\n\n**Beispiele:**\n- Zirkulator: $R^{\\mathrm{T}} = -R \\ne R$ → **nicht** reziprok\n- Mehrtor-Übertrager: $H = \\begin{bmatrix}\\boldsymbol{0} & H_{ab}\\\\ -H_{ab}^{\\mathrm{T}} & \\boldsymbol{0}\\end{bmatrix}$ → reziprok (und verlustlos)',
+      calc: '1. Matrix bestimmen und mit ihrer Transponierten vergleichen\n2. $R$ oder $G$: symmetrisch? → reziprok\n3. $H$: Diagonalblöcke symmetrisch und Nebenblöcke $H_{ba} = -H_{ab}^{\\mathrm{T}}$?\n\n**Beispiele:**\n- Zirkulator: $R^{\\mathrm{T}} = -R \\ne R$ → **nicht** reziprok\n- Mehrtor-Übertrager: $H = \\begin{bmatrix}\\boldsymbol{0} & H_{ab}\\\\ -H_{ab}^{\\mathrm{T}} & \\boldsymbol{0}\\end{bmatrix}$ → reziprok (und verlustlos)',
     },
     {
       term: 'Passives p-Tor',
@@ -910,17 +910,17 @@ window.DECKS.push({
       def: 'Idealer Übertrager mit einer Wicklung je Tor (Windungsverhältnisse $1 : \\frac{1}{ü_2} : \\dots : \\frac{1}{ü_p}$):\n- $u_1 = ü_k\\, u_k$ für $k = 2, \\dots, p$\n- $i_1 + \\sum_{k=2}^{p} \\frac{1}{ü_k}\\, i_k = 0$',
       more: '- $p-1$ Zweitor-Übertrager $ü_k : 1$, deren Primärseiten parallel an Tor 1 liegen\n- Strom an Tor 1 teilt sich auf: $i_1 = \\sum_k i_{1k}$\n- Tor $k$ liegt an der Sekundärseite des $k$-ten Übertragers',
       moreLabel: 'Realisierung',
-      calc: '- Spannungen: $u_k = \\frac{u_1}{ü_k}$\n- Ströme der Tore $k$ aus der Last bestimmen\n- Strom an Tor 1: $i_1 = -\\sum_k \\frac{i_k}{ü_k}$\n- Probe: $\\sum u_\\mu i_\\mu = 0$ (verlustlos)\n\n**Beispiel:** $p = 3$, $ü_2 = 2$, $ü_3 = 4$, $u_1 = 12\\,\\text{V}$, $i_2 = -2\\,\\text{A}$, $i_3 = -4\\,\\text{A}$:\n- $u_2 = 6\\,\\text{V}$, $u_3 = 3\\,\\text{V}$\n- $i_1 = -\\left(\\frac{-2}{2} + \\frac{-4}{4}\\right)\\text{A} = 2\\,\\text{A}$\n- Probe: $24 - 12 - 12 = 0\\,\\text{W}$',
+      calc: '1. Spannungen: $u_k = \\frac{u_1}{ü_k}$\n2. Ströme der Tore $k$ aus der Last bestimmen\n3. Strom an Tor 1: $i_1 = -\\sum_k \\frac{i_k}{ü_k}$\n4. Probe: $\\sum u_\\mu i_\\mu = 0$ (verlustlos)\n\n**Beispiel:** $p = 3$, $ü_2 = 2$, $ü_3 = 4$, $u_1 = 12\\,\\text{V}$, $i_2 = -2\\,\\text{A}$, $i_3 = -4\\,\\text{A}$:\n- $u_2 = 6\\,\\text{V}$, $u_3 = 3\\,\\text{V}$\n- $i_1 = -\\left(\\frac{-2}{2} + \\frac{-4}{4}\\right)\\text{A} = 2\\,\\text{A}$\n- Probe: $24 - 12 - 12 = 0\\,\\text{W}$',
     },
     {
       term: 'Hybridmatrix des Mehrwicklungsübertragers',
       def: 'Mit $a$ = Tore $2 \\dots p$, $b$ = Tor 1 und $\\boldsymbol{h} = \\left[\\frac{1}{ü_2}, \\dots, \\frac{1}{ü_p}\\right]^{\\mathrm{T}}$:\n$$\\begin{bmatrix}\\boldsymbol{u}_a\\\\ i_1\\end{bmatrix} = \\begin{bmatrix}\\boldsymbol{0} & \\boldsymbol{h}\\\\ -\\boldsymbol{h}^{\\mathrm{T}} & 0\\end{bmatrix} \\begin{bmatrix}\\boldsymbol{i}_a\\\\ u_1\\end{bmatrix}$$',
-      calc: '- Spannungsgleichungen nach $u_k$ auflösen: $u_k = \\frac{1}{ü_k} u_1$ → Block $\\boldsymbol{h}$\n- Stromgleichung nach $i_1$ auflösen: $i_1 = -\\sum_k \\frac{1}{ü_k} i_k$ → Block $-\\boldsymbol{h}^{\\mathrm{T}}$\n- Diagonalblöcke sind null\n\n**Beispiel:** $ü_2 = 2$, $ü_3 = 4$:\n$$H = \\begin{bmatrix}0 & 0 & \\tfrac12\\\\ 0 & 0 & \\tfrac14\\\\ -\\tfrac12 & -\\tfrac14 & 0\\end{bmatrix}$$\n$H = -H^{\\mathrm{T}}$ → verlustlos und reziprok',
+      calc: '1. Spannungsgleichungen nach $u_k$ auflösen: $u_k = \\frac{1}{ü_k} u_1$ → Block $\\boldsymbol{h}$\n2. Stromgleichung nach $i_1$ auflösen: $i_1 = -\\sum_k \\frac{1}{ü_k} i_k$ → Block $-\\boldsymbol{h}^{\\mathrm{T}}$\n3. Diagonalblöcke sind null\n\n**Beispiel:** $ü_2 = 2$, $ü_3 = 4$:\n$$H = \\begin{bmatrix}0 & 0 & \\tfrac12\\\\ 0 & 0 & \\tfrac14\\\\ -\\tfrac12 & -\\tfrac14 & 0\\end{bmatrix}$$\n$H = -H^{\\mathrm{T}}$ → verlustlos und reziprok',
     },
     {
       term: 'Zirkulator',
       def: 'Verlustloses, nicht reziprokes Mehrtor (v. a. Mikrowellentechnik): Leistung von Tor 1 geht zu Tor 2, von Tor 2 zu Tor 3, usw.',
-      more: 'Dreitor-Zirkulator:\n$$R = \\begin{bmatrix}0 & R & -R\\\\ -R & 0 & R\\\\ R & -R & 0\\end{bmatrix} \\quad \\text{oder} \\quad G = \\begin{bmatrix}0 & G & -G\\\\ -G & 0 & G\\\\ G & -G & 0\\end{bmatrix}$$\n- $R = -R^{\\mathrm{T}}$ bzw. $G = -G^{\\mathrm{T}}$ → verlustlos, nicht reziprok\n- Anwendung: Senden und Empfangen über dieselbe Antenne\n- realisierbar mit einem Gyrator; $p$-Tor-Zirkulatoren aus mehreren Dreitor-Zirkulatoren',
+      more: 'Dreitor-Zirkulator:\n$$R = \\begin{bmatrix}0 & R & -R\\\\ -R & 0 & R\\\\ R & -R & 0\\end{bmatrix}$$\noder\n$$G = \\begin{bmatrix}0 & G & -G\\\\ -G & 0 & G\\\\ G & -G & 0\\end{bmatrix}$$\n- $R = -R^{\\mathrm{T}}$ bzw. $G = -G^{\\mathrm{T}}$ → verlustlos, nicht reziprok\n- Anwendung: Senden und Empfangen über dieselbe Antenne\n- realisierbar mit einem Gyrator; $p$-Tor-Zirkulatoren aus mehreren Dreitor-Zirkulatoren',
       moreLabel: 'Methode',
     },
     {
@@ -931,7 +931,7 @@ window.DECKS.push({
     {
       term: 'Zirkulator mit Quelle und Abschlusswiderständen',
       def: 'Quelle $u_0$ mit $R_i = R$ an Tor 1, Widerstand $R$ an Tor 2 und 3:\n- $u_1 = \\frac{u_0}{2}$, $i_1 = i_2 = \\frac{u_0}{2R}$\n- $u_3 = i_3 = 0$\n- die ganze Leistung von Tor 1 kommt an Tor 2 an, Tor 3 bekommt nichts',
-      calc: '- Torgleichungen: $u_1 = R(i_2 - i_3)$, $u_2 = R(i_3 - i_1)$, $u_3 = R(i_1 - i_2)$\n- Lasten (Verbraucher an Tor 2, 3): $u_2 = -R i_2$, $u_3 = -R i_3$\n- Tor 3: $R(i_1 - i_2) = -R i_3$; Tor 2: $R(i_3 - i_1) = -R i_2$\n- beide zusammen: $i_3 = i_2 - i_1 = i_1 - i_2$ ⇒ $i_1 = i_2$, $i_3 = 0$\n- Tor 1: $u_1 = R i_1$ und $u_1 = u_0 - R i_1$ ⇒ $i_1 = \\frac{u_0}{2R}$\n\n**Beispiel:** $u_0 = 10\\,\\text{V}$, $R = 50\\,\\Omega$:\n$i_1 = i_2 = 0{,}1\\,\\text{A}$, $u_1 = 5\\,\\text{V}$, $u_2 = -5\\,\\text{V}$\nLeistung an $R$ (Tor 2): $\\frac{u_0^2}{4R} = 0{,}5\\,\\text{W}$ = verfügbare Leistung der Quelle',
+      calc: '1. Torgleichungen: $u_1 = R(i_2 - i_3)$, $u_2 = R(i_3 - i_1)$, $u_3 = R(i_1 - i_2)$\n2. Lasten (Verbraucher an Tor 2, 3): $u_2 = -R i_2$, $u_3 = -R i_3$\n3. Tor 3: $R(i_1 - i_2) = -R i_3$; Tor 2: $R(i_3 - i_1) = -R i_2$\n4. beide zusammen: $i_3 = i_2 - i_1 = i_1 - i_2$ ⇒ $i_1 = i_2$, $i_3 = 0$\n5. Tor 1: $u_1 = R i_1$ und $u_1 = u_0 - R i_1$ ⇒ $i_1 = \\frac{u_0}{2R}$\n\n**Beispiel:** $u_0 = 10\\,\\text{V}$, $R = 50\\,\\Omega$:\n$i_1 = i_2 = 0{,}1\\,\\text{A}$, $u_1 = 5\\,\\text{V}$, $u_2 = -5\\,\\text{V}$\nLeistung an $R$ (Tor 2): $\\frac{u_0^2}{4R} = 0{,}5\\,\\text{W}$ = verfügbare Leistung der Quelle',
     },
     {
       term: 'Zirkulator an einer Antenne',
@@ -970,7 +970,7 @@ window.DECKS.push({
     {
       term: 'Dividierer aus Multiplizierer und Op-Amp',
       def: 'Multiplizierer im Rückkopplungszweig eines invertierenden Op-Amps:\n- Eingang $u_4$ über $R$ und Multipliziererausgang $u_3$ über $R$ an den invertierenden Eingang\n- Multiplizierer bekommt $u_1$ und die Op-Amp-Ausgangsspannung $u_2$\n- Ergebnis: $u_2 = -U_M \\frac{u_4}{u_1}$, also ein Dividierer mit $U_D = -U_M$',
-      calc: '- idealer Op-Amp: $u_d = 0$, Eingangsstrom 0\n- Knoten am invertierenden Eingang: $\\frac{u_4}{R} + \\frac{u_3}{R} = 0$ ⇒ $u_3 = -u_4$\n- Multiplizierer: $u_3 = \\frac{u_1 u_2}{U_M}$\n- gleichsetzen: $\\frac{u_1 u_2}{U_M} = -u_4$ ⇒ $u_2 = -U_M \\frac{u_4}{u_1}$\n\n**Beispiel:** $U_M = 10\\,\\text{V}$, $u_4 = 2\\,\\text{V}$, $u_1 = 4\\,\\text{V}$:\n$u_2 = -10\\,\\text{V} \\cdot \\frac{2}{4} = -5\\,\\text{V}$\nProbe: $u_3 = \\frac{4 \\cdot (-5)}{10}\\,\\text{V} = -2\\,\\text{V} = -u_4$ ✓',
+      calc: '1. idealer Op-Amp: $u_d = 0$, Eingangsstrom 0\n2. Knoten am invertierenden Eingang: $\\frac{u_4}{R} + \\frac{u_3}{R} = 0$ ⇒ $u_3 = -u_4$\n3. Multiplizierer: $u_3 = \\frac{u_1 u_2}{U_M}$\n4. gleichsetzen: $\\frac{u_1 u_2}{U_M} = -u_4$ ⇒ $u_2 = -U_M \\frac{u_4}{u_1}$\n\n**Beispiel:** $U_M = 10\\,\\text{V}$, $u_4 = 2\\,\\text{V}$, $u_1 = 4\\,\\text{V}$:\n$u_2 = -10\\,\\text{V} \\cdot \\frac{2}{4} = -5\\,\\text{V}$\nProbe: $$u_3 = \\frac{4 \\cdot (-5)}{10}\\,\\text{V} = -2\\,\\text{V} = -u_4$$✓',
     },
 
     { chapter: '7 Allgemeine Analyseverfahren' },
@@ -999,7 +999,7 @@ window.DECKS.push({
       def: 'Genau $n - 1$ unabhängige KCL- und $s = b - (n-1)$ unabhängige KVL-Gleichungen – zusammen $b$. Die übrigen $b$ Gleichungen liefern die Elemente ($2b$ Unbekannte).',
       more: 'Konstruktion mit einem Baum:\n- erst Baumzweige, dann Verbindungskanten nummerieren\n- **KVL:** je eine Schleife pro Verbindungskante, nur über Baumzweige geschlossen, Richtung der Verbindungskante → $s$ Gleichungen\n- **KCL:** je ein Superknoten, dessen Hülle genau ein Baumzweig durchstößt, Richtung des Baumzweigs → $n-1$ Gleichungen',
       moreLabel: 'Methode',
-      calc: '- Knoten $n$ und Zweige $b$ zählen\n- KCL-Gleichungen: $n - 1$\n- KVL-Gleichungen: $s = b - n + 1$\n- dazu $b$ Elementgleichungen → $2b$ Gleichungen für $2b$ Unbekannte\n\n**Beispiel:** $n = 4$, $b = 6$: 3 KCL, 3 KVL, 6 Elementgleichungen → 12 Gleichungen',
+      calc: '1. Knoten $n$ und Zweige $b$ zählen\n2. KCL-Gleichungen: $n - 1$\n3. KVL-Gleichungen: $s = b - n + 1$\n4. dazu $b$ Elementgleichungen → $2b$ Gleichungen für $2b$ Unbekannte\n\n**Beispiel:** $n = 4$, $b = 6$: 3 KCL, 3 KVL, 6 Elementgleichungen → 12 Gleichungen',
     },
     {
       term: 'Mascheninzidenzmatrix $B$',
@@ -1048,7 +1048,7 @@ window.DECKS.push({
     {
       term: 'Maschenstromanalyse',
       def: 'Dual zur Knotenspannungsanalyse: KVL in Nullraum- ($B\\boldsymbol{u} = \\boldsymbol{0}$), KCL in Bildraum-Darstellung ($\\boldsymbol{i} = B^{\\mathrm{T}}\\boldsymbol{i}_m$) mit Maschenströmen. Nur für planare Netzwerke.',
-      calc: '- planares Netzwerk: je Masche (Fenster) einen Maschenstrom mit Richtung festlegen\n- KVL je Masche aufstellen; Zweigströme = Summe der anliegenden Maschenströme\n- Gleichungssystem nach den Maschenströmen lösen\n- Zweigströme und -spannungen daraus berechnen\n\n**Beispiel:** Masche 1: $u_q = 10\\,\\text{V}$, $R_1 = 2\\,\\Omega$; Masche 2: $R_2 = 4\\,\\Omega$; gemeinsamer Zweig $R_3 = 4\\,\\Omega$; beide Maschenströme im Uhrzeigersinn:\n- Masche 1: $(R_1 + R_3)\\,i_1 - R_3\\,i_2 = u_q$ → $6 i_1 - 4 i_2 = 10$\n- Masche 2: $-R_3\\,i_1 + (R_2 + R_3)\\,i_2 = 0$ → $i_1 = 2 i_2$\n- $i_2 = 1{,}25\\,\\text{A}$, $i_1 = 2{,}5\\,\\text{A}$; Strom in $R_3$: $i_1 - i_2 = 1{,}25\\,\\text{A}$',
+      calc: '1. planares Netzwerk: je Masche (Fenster) einen Maschenstrom mit Richtung festlegen\n2. KVL je Masche aufstellen; Zweigströme = Summe der anliegenden Maschenströme\n3. Gleichungssystem nach den Maschenströmen lösen\n4. Zweigströme und -spannungen daraus berechnen\n\n**Beispiel:** Masche 1: $u_q = 10\\,\\text{V}$, $R_1 = 2\\,\\Omega$; Masche 2: $R_2 = 4\\,\\Omega$; gemeinsamer Zweig $R_3 = 4\\,\\Omega$; beide Maschenströme im Uhrzeigersinn:\n- Masche 1: $(R_1 + R_3)\\,i_1 - R_3\\,i_2 = u_q$ → $6 i_1 - 4 i_2 = 10$\n- Masche 2: $$-R_3\\,i_1 + (R_2 + R_3)\\,i_2 = 0$$→ $i_1 = 2 i_2$\n- $i_2 = 1{,}25\\,\\text{A}$, $i_1 = 2{,}5\\,\\text{A}$; Strom in $R_3$: $i_1 - i_2 = 1{,}25\\,\\text{A}$',
       more: '- **Masche:** elementare Schleife eines planaren Graphen ($s$ Stück)\n- Kantenstrom = Summe der anliegenden Maschenströme (negativ bei entgegengesetzter Orientierung)\n- Maschentableausystem: $2b + s$ Gleichungen\n- nicht planare Netzwerke lassen sich mit idealen 1:1-Übertragern planar machen',
       moreLabel: 'Methode',
     },
@@ -1069,12 +1069,12 @@ window.DECKS.push({
       def: 'Iteratives Nullstellen-Suchverfahren: Tangente im aktuellen Schätzwert mit der Achse schneiden, $x^{(j+1)} = x^{(j)} - \\frac{f(x^{(j)})}{f\'(x^{(j)})}$.',
       more: 'Mehrdimensional mit der Jacobimatrix $J$:\n$$\\boldsymbol{x}^{(j+1)} = \\boldsymbol{x}^{(j)} - J^{-1}(\\boldsymbol{x}^{(j)})\\, \\boldsymbol{f}(\\boldsymbol{x}^{(j)})$$\n- lokales Verfahren: Startwert entscheidend, findet nur eine von mehreren Lösungen, kann divergieren\n- langsame Konvergenz, wenn die Steigung an der Nullstelle verschwindet\n- konvergiert immer bei konvexem/konkavem $f$ mit genau einer Nullstelle\n- schaltungstechnisch: wiederholte Analyse eines linearen Netzwerks, in dem jedes nichtlineare Element durch seine affine Linearisierung ersetzt ist',
       moreLabel: 'Methode',
-      calc: '- Startwert $x^{(0)}$ wählen (nahe der vermuteten Lösung)\n- $f(x^{(j)})$ und $f\'(x^{(j)})$ berechnen\n- $x^{(j+1)} = x^{(j)} - \\frac{f(x^{(j)})}{f\'(x^{(j)})}$\n- wiederholen, bis sich $x$ kaum noch ändert\n\n**Beispiel:** $f(x) = x^2 - 2$, $x^{(0)} = 1$:\n- $x^{(1)} = 1 - \\frac{-1}{2} = 1{,}5$\n- $x^{(2)} = 1{,}5 - \\frac{0{,}25}{3} \\approx 1{,}4167$\n- $x^{(3)} \\approx 1{,}414216 \\approx \\sqrt2$',
+      calc: '1. Startwert $x^{(0)}$ wählen (nahe der vermuteten Lösung)\n2. $f(x^{(j)})$ und $f\'(x^{(j)})$ berechnen\n3. $x^{(j+1)} = x^{(j)} - \\frac{f(x^{(j)})}{f\'(x^{(j)})}$\n4. wiederholen, bis sich $x$ kaum noch ändert\n\n**Beispiel:** $f(x) = x^2 - 2$, $x^{(0)} = 1$:\n- $x^{(1)} = 1 - \\frac{-1}{2} = 1{,}5$\n- $x^{(2)} = 1{,}5 - \\frac{0{,}25}{3} \\approx 1{,}4167$\n- $x^{(3)} \\approx 1{,}414216 \\approx \\sqrt2$',
     },
     {
       term: 'Reduzierte Knotenspannungsanalyse',
       def: 'Gleichungssystem nur in den Knotenspannungen: $G_k\\, \\boldsymbol{u}_k = \\boldsymbol{i}_q$ mit $G_k = A G A^{\\mathrm{T}}$.\n- Voraussetzung: alle Elemente spannungsgesteuert ($N$ invertierbar)',
-      calc: '- Spannungsquellen mit Serienwiderstand in Stromquellen umwandeln\n- $G_k$ und $\\boldsymbol{i}_q$ aufstellen\n- $G_k \\boldsymbol{u}_k = \\boldsymbol{i}_q$ lösen\n- Zweigspannungen aus Knotenspannungen: $u_{\\alpha\\beta} = u_\\alpha - u_\\beta$\n\n**Beispiel:** $u_q = 10\\,\\text{V}$ mit $R_1 = 2\\,\\Omega$ in Serie an Knoten 1, von dort $R_2 = R_3 = 4\\,\\Omega$ nach Masse:\n- Quelle umwandeln: $i_q = \\frac{10\\,\\text{V}}{2\\,\\Omega} = 5\\,\\text{A}$ parallel $G_1 = 0{,}5\\,\\text{S}$\n- $G_k = 0{,}5 + 0{,}25 + 0{,}25 = 1\\,\\text{S}$, $\\;i_q = 5\\,\\text{A}$\n- $u_1 = \\frac{5\\,\\text{A}}{1\\,\\text{S}} = 5\\,\\text{V}$, Strom in $R_3$: $\\frac{5\\,\\text{V}}{4\\,\\Omega} = 1{,}25\\,\\text{A}$',
+      calc: '1. Spannungsquellen mit Serienwiderstand in Stromquellen umwandeln\n2. $G_k$ und $\\boldsymbol{i}_q$ aufstellen\n3. $G_k \\boldsymbol{u}_k = \\boldsymbol{i}_q$ lösen\n4. Zweigspannungen aus Knotenspannungen: $u_{\\alpha\\beta} = u_\\alpha - u_\\beta$\n\n**Beispiel:** $u_q = 10\\,\\text{V}$ mit $R_1 = 2\\,\\Omega$ in Serie an Knoten 1, von dort $R_2 = R_3 = 4\\,\\Omega$ nach Masse:\n- Quelle umwandeln: $i_q = \\frac{10\\,\\text{V}}{2\\,\\Omega} = 5\\,\\text{A}$ parallel $G_1 = 0{,}5\\,\\text{S}$\n- $G_k = 0{,}5 + 0{,}25 + 0{,}25 = 1\\,\\text{S}$, $\\;i_q = 5\\,\\text{A}$\n- $u_1 = \\frac{5\\,\\text{A}}{1\\,\\text{S}} = 5\\,\\text{V}$, Strom in $R_3$: $\\frac{5\\,\\text{V}}{4\\,\\Omega} = 1{,}25\\,\\text{A}$',
       more: 'Herleitung aus dem Knotentableau:\n- Elemente: $\\boldsymbol{i} = G\\boldsymbol{u} + \\boldsymbol{i}_0$ mit Kantenleitwertsmatrix $G = -N^{-1}M$ und $\\boldsymbol{i}_0 = N^{-1}\\boldsymbol{e}$\n- KVL: $\\boldsymbol{u} = A^{\\mathrm{T}}\\boldsymbol{u}_k$\n- KCL: $A\\boldsymbol{i} = \\boldsymbol{0}$\n$$\\Rightarrow\\; \\underbrace{A G A^{\\mathrm{T}}}_{G_k}\\, \\boldsymbol{u}_k = \\underbrace{-A\\, \\boldsymbol{i}_0}_{\\boldsymbol{i}_q}$$\nJede Zeile ist das KCL eines Knotens, ausgedrückt durch Knotenspannungen.',
       moreLabel: 'Herleitung',
     },
@@ -1126,16 +1126,16 @@ window.DECKS.push({
     {
       term: 'Superpositionsprinzip',
       def: 'In einem linearen, eindeutig lösbaren Netzwerk ist jede Spannung und jeder Strom die Summe der Reaktionen auf die einzelnen unabhängigen Quellen.',
-      calc: '- nur für lineare Netzwerke\n- jeweils **eine** unabhängige Quelle aktiv lassen, alle anderen nullsetzen (Spannungsquelle → Kurzschluss, Stromquelle → Leerlauf)\n- gesuchte Größe für jede Quelle einzeln berechnen\n- Teilergebnisse addieren\n\n**Beispiel:** $u_q = 6\\,\\text{V}$ über $R_1 = 2\\,\\Omega$ an Knoten $k$, $R_2 = 4\\,\\Omega$ von $k$ nach Masse, Stromquelle $i_q = 3\\,\\text{A}$ in $k$; gesucht $u_k$:\n- nur $u_q$ ($i_q$ → Leerlauf): $u\' = 6\\,\\text{V} \\cdot \\frac{4}{6} = 4\\,\\text{V}$\n- nur $i_q$ ($u_q$ → Kurzschluss): $u\'\' = 3\\,\\text{A} \\cdot (2 \\parallel 4)\\,\\Omega = 3\\,\\text{A} \\cdot \\frac{4}{3}\\,\\Omega = 4\\,\\text{V}$\n- $u_k = u\' + u\'\' = 8\\,\\text{V}$',
+      calc: '1. nur für lineare Netzwerke\n2. jeweils **eine** unabhängige Quelle aktiv lassen, alle anderen nullsetzen (Spannungsquelle → Kurzschluss, Stromquelle → Leerlauf)\n3. gesuchte Größe für jede Quelle einzeln berechnen\n4. Teilergebnisse addieren\n\n**Beispiel:** $u_q = 6\\,\\text{V}$ über $R_1 = 2\\,\\Omega$ an Knoten $k$, $R_2 = 4\\,\\Omega$ von $k$ nach Masse, Stromquelle $i_q = 3\\,\\text{A}$ in $k$; gesucht $u_k$:\n- nur $u_q$ ($i_q$ → Leerlauf): $u\' = 6\\,\\text{V} \\cdot \\frac{4}{6} = 4\\,\\text{V}$\n- nur $i_q$ ($u_q$ → Kurzschluss): $$u\'\' = 3\\,\\text{A} \\cdot (2 \\parallel 4)\\,\\Omega = 3\\,\\text{A} \\cdot \\frac{4}{3}\\,\\Omega = 4\\,\\text{V}$$\n- $u_k = u\' + u\'\' = 8\\,\\text{V}$',
       more: '- Beweis über die Tableaumatrix: $\\begin{bmatrix}\\boldsymbol{u}\\\\ \\boldsymbol{i}\\end{bmatrix} = T^{-1}\\begin{bmatrix}\\boldsymbol{0}\\\\ \\boldsymbol{e}\\end{bmatrix}$ ist linear in $\\boldsymbol{e}$\n- Vorgehen: jeweils eine Quelle behalten, alle anderen durch **Nullquellen** ersetzen\n- Spannungsquelle → Kurzschluss, Stromquelle → Leerlauf\n- Teilantworten addieren',
       moreLabel: 'Methode',
     },
     {
       term: 'Differenzverstärker',
       def: 'Op-Amp mit $R_1, R_2$ am (−)- und Teiler $R_3, R_4$ am (+)-Eingang. Für $\\frac{R_1}{R_2} = \\frac{R_3}{R_4}$ gilt $u_a = \\frac{R_2}{R_1}(u_{02} - u_{01})$.',
-      more: 'Mit Superposition:\n- nur $u_{01}$: invertierender Verstärker, $u_{a1} = -\\frac{R_2}{R_1}u_{01}$\n- nur $u_{02}$: Spannungsteiler + nichtinvertierender Verstärker, $u_{a2} = \\frac{R_4}{R_3 + R_4}\\left(1 + \\frac{R_2}{R_1}\\right)u_{02}$\n- $u_a = u_{a1} + u_{a2}$',
+      more: 'Mit Superposition:\n- nur $u_{01}$: invertierender Verstärker, $u_{a1} = -\\frac{R_2}{R_1}u_{01}$\n- nur $u_{02}$: Spannungsteiler + nichtinvertierender Verstärker, $$u_{a2} = \\frac{R_4}{R_3 + R_4}\\left(1 + \\frac{R_2}{R_1}\\right)u_{02}$$\n- $u_a = u_{a1} + u_{a2}$',
       moreLabel: 'Herleitung',
-      calc: '- Superposition: erst nur $u_{01}$ (invertierend), dann nur $u_{02}$ (Teiler + nichtinvertierend)\n- $u_{a1} = -\\frac{R_2}{R_1}u_{01}$, $\\;u_{a2} = \\frac{R_4}{R_3 + R_4}\\left(1 + \\frac{R_2}{R_1}\\right)u_{02}$\n- addieren: $u_a = u_{a1} + u_{a2}$\n\n**Beispiel:** $R_1 = R_3 = 10\\,\\text{k}\\Omega$, $R_2 = R_4 = 20\\,\\text{k}\\Omega$, $u_{01} = 1\\,\\text{V}$, $u_{02} = 1{,}5\\,\\text{V}$:\n- $u_{a1} = -2\\,\\text{V}$, $\\;u_{a2} = \\frac23 \\cdot 3 \\cdot 1{,}5\\,\\text{V} = 3\\,\\text{V}$\n- $u_a = 1\\,\\text{V} = 2\\,(u_{02} - u_{01})$ ✓',
+      calc: '1. Superposition: erst nur $u_{01}$ (invertierend), dann nur $u_{02}$ (Teiler + nichtinvertierend)\n2. $u_{a1} = -\\frac{R_2}{R_1}u_{01}$, $\\;u_{a2} = \\frac{R_4}{R_3 + R_4}\\left(1 + \\frac{R_2}{R_1}\\right)u_{02}$\n3. addieren: $u_a = u_{a1} + u_{a2}$\n\n**Beispiel:** $R_1 = R_3 = 10\\,\\text{k}\\Omega$, $R_2 = R_4 = 20\\,\\text{k}\\Omega$, $u_{01} = 1\\,\\text{V}$, $u_{02} = 1{,}5\\,\\text{V}$:\n- $u_{a1} = -2\\,\\text{V}$, $\\;u_{a2} = \\frac23 \\cdot 3 \\cdot 1{,}5\\,\\text{V} = 3\\,\\text{V}$\n- $u_a = 1\\,\\text{V} = 2\\,(u_{02} - u_{01})$ ✓',
     },
     {
       term: 'Differenzverstärker',
@@ -1145,7 +1145,7 @@ window.DECKS.push({
     {
       term: 'Zweipolersatzschaltungen',
       def: 'Jede lineare, resistive, intern eindeutig lösbare Schaltung mit einem Klemmenpaar verhält sich wie eine lineare Quelle: Helmholtz/Thévenin- oder Mayer/Norton-Ersatzzweipol.',
-      calc: 'Ersatzspannungsquelle bestimmen:\n- Leerlaufspannung $u_0$ berechnen\n- Innenwiderstand $R_i$ berechnen (Quellen nullsetzen oder $R_i = -u_0/i_0$ mit den Zählpfeilen aus Kap. 8)\n- Ersatz: $u_0$ in Serie mit $R_i$ (bzw. Stromquelle $i_0 = u_0/R_i$ parallel zu $R_i$)\n\n**Beispiel:** $u_q = 12\\,\\text{V}$ mit $R_1 = 2\\,\\text{k}\\Omega$ in Serie, $R_2 = 4\\,\\text{k}\\Omega$ an den Klemmen:\n- Leerlauf: $u_0 = 12\\,\\text{V} \\cdot \\frac{4}{6} = 8\\,\\text{V}$\n- $u_q$ → Kurzschluss: $R_i = R_1 \\parallel R_2 = \\frac{4}{3}\\,\\text{k}\\Omega$\n- Ersatz: $8\\,\\text{V}$ in Serie mit $1{,}33\\,\\text{k}\\Omega$; mit Last $R_L = R_i$ liegt an der Last $4\\,\\text{V}$',
+      calc: 'Ersatzspannungsquelle bestimmen:\n1. Leerlaufspannung $u_0$ berechnen\n2. Innenwiderstand $R_i$ berechnen (Quellen nullsetzen oder $R_i = -u_0/i_0$ mit den Zählpfeilen aus Kap. 8)\n3. Ersatz: $u_0$ in Serie mit $R_i$ (bzw. Stromquelle $i_0 = u_0/R_i$ parallel zu $R_i$)\n\n**Beispiel:** $u_q = 12\\,\\text{V}$ mit $R_1 = 2\\,\\text{k}\\Omega$ in Serie, $R_2 = 4\\,\\text{k}\\Omega$ an den Klemmen:\n- Leerlauf: $u_0 = 12\\,\\text{V} \\cdot \\frac{4}{6} = 8\\,\\text{V}$\n- $u_q$ → Kurzschluss: $R_i = R_1 \\parallel R_2 = \\frac{4}{3}\\,\\text{k}\\Omega$\n- Ersatz: $8\\,\\text{V}$ in Serie mit $1{,}33\\,\\text{k}\\Omega$; mit Last $R_L = R_i$ liegt an der Last $4\\,\\text{V}$',
       more: '- **Thévenin:** Spannungsquelle $u_0$ in Serie mit $R_i$: $u = u_0 + R_i\\, i$ (für $m \\neq 0$)\n- **Norton:** Stromquelle $i_0$ parallel zu $G_i$ (für $n \\neq 0$)\n- Bestimmung: Leerlaufspannung $u_0$ und Kurzschlussstrom $i_0$ messen, $R_i = -\\frac{u_0}{i_0}$ (Vorzeichen je nach Zählpfeil)\n- oder: alle unabhängigen Quellen durch Nullquellen ersetzen und von außen erregen (gesteuerte Quellen bleiben!)\n- für $G_i \\neq 0$ und $R_i \\neq 0$ existieren beide',
       moreLabel: 'Methode',
     },
@@ -1182,7 +1182,7 @@ window.DECKS.push({
     {
       term: 'Ladung und Fluss',
       def: 'Zusätzliche Betriebsgrößen:\n- **Ladung** $q(t) = \\int_{-\\infty}^{t} i(\\tau)\\,\\mathrm{d}\\tau$, Einheit Coulomb ($1\\,\\text{C} = 1\\,\\text{As}$)\n- **Fluss** $\\Phi(t) = \\int_{-\\infty}^{t} u(\\tau)\\,\\mathrm{d}\\tau$, Einheit Weber ($1\\,\\text{Wb} = 1\\,\\text{Vs}$)',
-      more: 'Mit Bezugszeitpunkt $t_0$:\n$$q(t) = q(t_0) + \\int_{t_0}^{t} i(\\tau)\\,\\mathrm{d}\\tau, \\qquad \\Phi(t) = \\Phi(t_0) + \\int_{t_0}^{t} u(\\tau)\\,\\mathrm{d}\\tau$$\nUmgekehrt: $i = \\frac{\\mathrm{d}q}{\\mathrm{d}t}$, $u = \\frac{\\mathrm{d}\\Phi}{\\mathrm{d}t}$.',
+      more: 'Mit Bezugszeitpunkt $t_0$:\n$$q(t) = q(t_0) + \\int_{t_0}^{t} i(\\tau)\\,\\mathrm{d}\\tau$$\n$$\\Phi(t) = \\Phi(t_0) + \\int_{t_0}^{t} u(\\tau)\\,\\mathrm{d}\\tau$$\nUmgekehrt: $i = \\frac{\\mathrm{d}q}{\\mathrm{d}t}$, $u = \\frac{\\mathrm{d}\\Phi}{\\mathrm{d}t}$.',
       moreLabel: 'Definition',
     },
     {
@@ -1227,14 +1227,14 @@ window.DECKS.push({
       def: '$q(t) = C\\,u(t)$, also $i = C\\frac{\\mathrm{d}u}{\\mathrm{d}t}$. Einheit Farad: $1\\,\\text{F} = 1\\,\\frac{\\text{C}}{\\text{V}} = 1\\,\\frac{\\text{As}}{\\text{V}}$.',
       more: 'Integralform:\n$$u(t) = u(t_0) + \\frac{1}{C}\\int_{t_0}^{t} i(\\tau)\\,\\mathrm{d}\\tau$$\nDifferentialform:\n$$i(t) = C\\,\\frac{\\mathrm{d}u(t)}{\\mathrm{d}t}$$',
       moreLabel: 'Gleichungen',
-      calc: '- Strom aus Spannung: $i = C\\,\\frac{\\mathrm{d}u}{\\mathrm{d}t}$ (ableiten)\n- Spannung aus Strom: $u(t) = u(t_0) + \\frac{1}{C}\\int_{t_0}^{t} i\\,\\mathrm{d}\\tau$ (integrieren, Anfangswert nicht vergessen)\n\n**Beispiel:** $C = 10\\,\\mu\\text{F}$:\n- $u(t) = 5\\,\\text{V}\\sin(1000\\,\\text{s}^{-1}\\,t)$ → $i(t) = 50\\,\\text{mA}\\cos(1000\\,\\text{s}^{-1}\\,t)$\n- konstanter Strom $2\\,\\text{mA}$ ab $u(0) = 0$ → $u(t) = 200\\,\\frac{\\text{V}}{\\text{s}}\\cdot t$',
+      calc: '1. Strom aus Spannung: $i = C\\,\\frac{\\mathrm{d}u}{\\mathrm{d}t}$ (ableiten)\n2. Spannung aus Strom: $u(t) = u(t_0) + \\frac{1}{C}\\int_{t_0}^{t} i\\,\\mathrm{d}\\tau$ (integrieren, Anfangswert nicht vergessen)\n\n**Beispiel:** $C = 10\\,\\mu\\text{F}$:\n- $u(t) = 5\\,\\text{V}\\sin(1000\\,\\text{s}^{-1}\\,t)$ → $$i(t) = 50\\,\\text{mA}\\cos(1000\\,\\text{s}^{-1}\\,t)$$\n- konstanter Strom $2\\,\\text{mA}$ ab $u(0) = 0$ → $u(t) = 200\\,\\frac{\\text{V}}{\\text{s}}\\cdot t$',
     },
     {
       term: 'Lineare Induktivität',
       def: '$\\Phi(t) = L\\,i(t)$, also $u = L\\frac{\\mathrm{d}i}{\\mathrm{d}t}$. Einheit Henry: $1\\,\\text{H} = 1\\,\\frac{\\text{Wb}}{\\text{A}} = 1\\,\\frac{\\text{Vs}}{\\text{A}}$.',
       more: 'Integralform:\n$$i(t) = i(t_0) + \\frac{1}{L}\\int_{t_0}^{t} u(\\tau)\\,\\mathrm{d}\\tau$$\nDifferentialform:\n$$u(t) = L\\,\\frac{\\mathrm{d}i(t)}{\\mathrm{d}t}$$',
       moreLabel: 'Gleichungen',
-      calc: '- Spannung aus Strom: $u = L\\,\\frac{\\mathrm{d}i}{\\mathrm{d}t}$ (ableiten)\n- Strom aus Spannung: $i(t) = i(t_0) + \\frac{1}{L}\\int_{t_0}^{t} u\\,\\mathrm{d}\\tau$\n\n**Beispiel:** $L = 5\\,\\text{mH}$, Strom steigt linear um $2\\,\\text{A}$ in $1\\,\\text{ms}$:\n$u = L\\,\\frac{\\Delta i}{\\Delta t} = 5\\,\\text{mH} \\cdot 2000\\,\\frac{\\text{A}}{\\text{s}} = 10\\,\\text{V}$',
+      calc: '1. Spannung aus Strom: $u = L\\,\\frac{\\mathrm{d}i}{\\mathrm{d}t}$ (ableiten)\n2. Strom aus Spannung: $$i(t) = i(t_0) + \\frac{1}{L}\\int_{t_0}^{t} u\\,\\mathrm{d}\\tau$$\n\n**Beispiel:** $L = 5\\,\\text{mH}$, Strom steigt linear um $2\\,\\text{A}$ in $1\\,\\text{ms}$:\n$u = L\\,\\frac{\\Delta i}{\\Delta t} = 5\\,\\text{mH} \\cdot 2000\\,\\frac{\\text{A}}{\\text{s}} = 10\\,\\text{V}$',
     },
     {
       term: 'Lineare Kapazität und Induktivität',
@@ -1270,7 +1270,7 @@ window.DECKS.push({
     {
       term: 'Stetigkeitsregel',
       def: '- **Kapazität:** Spannung ist stetig, solange der Strom beschränkt ist\n- **Induktivität:** Strom ist stetig, solange die Spannung beschränkt ist',
-      more: 'Beweis für die Kapazität:\n$$|u_C(t_0 + \\Delta t) - u_C(t_0)| \\le \\frac{1}{C}\\,\\Delta t \\cdot \\max|i_C| \\;\\to\\; 0 \\quad (\\Delta t \\to 0)$$\nGilt auch für nichtlineare Kapazitäten mit stetiger ladungsgesteuerter Beschreibung $u = \\chi(q)$ (zeitvariant: $\\chi(q,t)$ stetig in $q$ und $t$). Bei überidealisierten Schaltungen (unbeschränkter Strom) kann sie verletzt sein.',
+      more: 'Beweis für die Kapazität:\n$$\\begin{aligned}|u_C(t_0 + \\Delta t) - u_C(t_0)| &\\le \\frac{1}{C}\\,\\Delta t \\cdot \\max|i_C|\\\\ &\\to 0 \\quad (\\Delta t \\to 0)\\end{aligned}$$\nGilt auch für nichtlineare Kapazitäten mit stetiger ladungsgesteuerter Beschreibung $u = \\chi(q)$ (zeitvariant: $\\chi(q,t)$ stetig in $q$ und $t$). Bei überidealisierten Schaltungen (unbeschränkter Strom) kann sie verletzt sein.',
       moreLabel: 'Beweis',
     },
     {
@@ -1282,7 +1282,7 @@ window.DECKS.push({
     {
       term: 'Gespeicherte Energie',
       def: 'Bezug: Relaxationspunkt im Ursprung.\n- **Kapazität:** $E_C = \\frac{1}{2} C u^2 = \\frac{q^2}{2C}$\n- **Induktivität:** $E_L = \\frac{1}{2} L i^2 = \\frac{\\Phi^2}{2L}$',
-      calc: '- **Kapazität:** Spannung $u$ bestimmen, $E_C = \\frac{1}{2} C u^2$\n- **Induktivität:** Strom $i$ bestimmen, $E_L = \\frac{1}{2} L i^2$\n\n**Beispiel:**\n- $C = 10\\,\\mu\\text{F}$ bei $u = 5\\,\\text{V}$: $E_C = \\frac{1}{2} \\cdot 10\\,\\mu\\text{F} \\cdot 25\\,\\text{V}^2 = 125\\,\\mu\\text{J}$\n- $L = 2\\,\\text{mH}$ bei $i = 3\\,\\text{A}$: $E_L = \\frac{1}{2} \\cdot 2\\,\\text{mH} \\cdot 9\\,\\text{A}^2 = 9\\,\\text{mJ}$',
+      calc: '- **Kapazität:** Spannung $u$ bestimmen, $E_C = \\frac{1}{2} C u^2$\n- **Induktivität:** Strom $i$ bestimmen, $E_L = \\frac{1}{2} L i^2$\n\n**Beispiel:**\n- $C = 10\\,\\mu\\text{F}$ bei $u = 5\\,\\text{V}$: $$E_C = \\frac{1}{2} \\cdot 10\\,\\mu\\text{F} \\cdot 25\\,\\text{V}^2 = 125\\,\\mu\\text{J}$$\n- $L = 2\\,\\text{mH}$ bei $i = 3\\,\\text{A}$: $$E_L = \\frac{1}{2} \\cdot 2\\,\\text{mH} \\cdot 9\\,\\text{A}^2 = 9\\,\\text{mJ}$$',
     },
     {
       term: 'Relaxationspunkt (Ruhepunkt)',
@@ -1290,17 +1290,17 @@ window.DECKS.push({
     },
     {
       term: 'Lineare zeitvariante Kapazität',
-      def: '$q(t) = C(t)\\,u(t)$, also $i(t) = C(t)\\,\\dot u(t) + \\dot C(t)\\,u(t)$. Über die Änderung von $C(t)$ wird mechanisch Energie zu- oder abgeführt (z. B. Plattenabstand).',
+      def: '$q(t) = C(t)\\,u(t)$, also $$i(t) = C(t)\\,\\dot u(t) + \\dot C(t)\\,u(t)$$Über die Änderung von $C(t)$ wird mechanisch Energie zu- oder abgeführt (z. B. Plattenabstand).',
     },
     {
       term: 'Parallelschaltung von Kapazitäten',
       def: '- Kapazitäten addieren sich: $C = C_1 + C_2$ (wie Leitwerte)\n- Anfangsspannungen (als Spannungsquelle in Serie) müssen gleich sein: $u_{01} = u_{02} = u_0$',
-      calc: '- Kapazitäten addieren: $C = C_1 + C_2$\n\n**Beispiel:** $2{,}2\\,\\mu\\text{F} + 4{,}7\\,\\mu\\text{F} = 6{,}9\\,\\mu\\text{F}$',
+      calc: '- Kapazitäten addieren: $C = C_1 + C_2$\n\n**Beispiel:** $$2{,}2\\,\\mu\\text{F} + 4{,}7\\,\\mu\\text{F} = 6{,}9\\,\\mu\\text{F}$$',
     },
     {
       term: 'Serienschaltung von Kapazitäten',
-      def: '- Kapazität: $C = C_1 \\parallel C_2 = \\frac{C_1 C_2}{C_1 + C_2}$ (wie Leitwerte in Serie)\n- Anfangsspannungen addieren sich: $u_0 = u_{01} + u_{02}$',
-      calc: '- $C = \\frac{C_1 C_2}{C_1 + C_2}$ (wie Leitwerte in Serie)\n- Anfangsspannungen addieren: $u_0 = u_{01} + u_{02}$\n\n**Beispiel:** $C_1 = 2\\,\\mu\\text{F}$, $C_2 = 6\\,\\mu\\text{F}$, $u_{01} = 1\\,\\text{V}$, $u_{02} = 2\\,\\text{V}$:\n$C = \\frac{2 \\cdot 6}{2 + 6}\\,\\mu\\text{F} = 1{,}5\\,\\mu\\text{F}$, $\\;u_0 = 3\\,\\text{V}$',
+      def: '- Kapazität: $$C = C_1 \\parallel C_2 = \\frac{C_1 C_2}{C_1 + C_2}$$(wie Leitwerte in Serie)\n- Anfangsspannungen addieren sich: $u_0 = u_{01} + u_{02}$',
+      calc: '1. $C = \\frac{C_1 C_2}{C_1 + C_2}$ (wie Leitwerte in Serie)\n2. Anfangsspannungen addieren: $u_0 = u_{01} + u_{02}$\n\n**Beispiel:** $C_1 = 2\\,\\mu\\text{F}$, $C_2 = 6\\,\\mu\\text{F}$, $u_{01} = 1\\,\\text{V}$, $u_{02} = 2\\,\\text{V}$:\n$C = \\frac{2 \\cdot 6}{2 + 6}\\,\\mu\\text{F} = 1{,}5\\,\\mu\\text{F}$, $\\;u_0 = 3\\,\\text{V}$',
     },
     {
       term: 'Zusammenschaltung von Induktivitäten',
@@ -1336,14 +1336,14 @@ window.DECKS.push({
     {
       term: 'Eingeschwungener Zustand (steady state)',
       def: 'Zustand nach Abklingen aller Einschwingvorgänge (Transienten). In einer linearen Schaltung mit Sinusquellen der Frequenz $\\omega$ sind dann alle Größen sinusförmig mit derselben Frequenz.',
-      more: '- lineare Elemente und Kirchhoff-Gesetze ändern Sinusform und $\\omega$ nicht, nur Amplitude und Phase\n- z. B. Ableitung: $\\frac{\\mathrm{d}}{\\mathrm{d}t}A_m\\cos(\\omega t + \\alpha) = \\omega A_m \\cos(\\omega t + \\alpha + \\tfrac{\\pi}{2})$\n- Quellen mit verschiedenen Frequenzen: Superposition der einzelnen Anteile\n- Einschwingvorgänge: Vorlesung Systemtheorie',
+      more: '- lineare Elemente und Kirchhoff-Gesetze ändern Sinusform und $\\omega$ nicht, nur Amplitude und Phase\n- z. B. Ableitung: $$\\frac{\\mathrm{d}}{\\mathrm{d}t}A_m\\cos(\\omega t + \\alpha) = \\omega A_m \\cos(\\omega t + \\alpha + \\tfrac{\\pi}{2})$$\n- Quellen mit verschiedenen Frequenzen: Superposition der einzelnen Anteile\n- Einschwingvorgänge: Vorlesung Systemtheorie',
       moreLabel: 'Begründung',
     },
     {
       term: 'Komplexer Zeiger',
       def: 'Zu $a(t) = A_m\\cos(\\omega t + \\alpha)$ gehört der Zeiger $\\underline{A} = A_m\\, e^{j\\alpha}$. Rückweg: $a(t) = \\operatorname{Re}\\{\\underline{A}\\, e^{j\\omega t}\\}$.',
-      calc: '- **Zeitfunktion → Zeiger:** Amplitude $A_m$ und Phase $\\alpha$ ablesen, $\\underline{A} = A_m e^{j\\alpha}$\n- **Zeiger → Zeitfunktion:** $a(t) = \\operatorname{Re}\\{\\underline{A}\\, e^{j\\omega t}\\} = |\\underline{A}| \\cos(\\omega t + \\arg \\underline{A})$\n\n**Beispiel:**\n- $a(t) = 5\\cos(\\omega t - 30^\\circ)$ → $\\underline{A} = 5\\,e^{-j30^\\circ}$\n- $\\sin$ erst umschreiben: $3\\sin(\\omega t) = 3\\cos(\\omega t - 90^\\circ)$ → $\\underline{A} = -3j$\n- $\\underline{A} = 3 + 4j = 5\\,e^{j53{,}1^\\circ}$ → $a(t) = 5\\cos(\\omega t + 53{,}1^\\circ)$',
-      more: '- $A_m = |\\underline{A}|$, $\\alpha = \\arg(\\underline{A})$\n- Beweis mit Euler: $e^{j\\varphi} = \\cos\\varphi + j\\sin\\varphi$\n\nDrei Hilfssätze:\n- **Eindeutigkeit:** $a(t) = b(t)\\;\\forall t \\Leftrightarrow \\underline{A} = \\underline{B}$\n- **Linearität:** Zeiger einer Linearkombination = gleiche Linearkombination der Zeiger\n- **Differentiation:** $\\frac{\\mathrm{d}a}{\\mathrm{d}t} \\;\\leftrightarrow\\; j\\omega\\,\\underline{A}$',
+      calc: '- **Zeitfunktion → Zeiger:** Amplitude $A_m$ und Phase $\\alpha$ ablesen, $\\underline{A} = A_m e^{j\\alpha}$\n- **Zeiger → Zeitfunktion:** $$a(t) = \\operatorname{Re}\\{\\underline{A}\\, e^{j\\omega t}\\} = |\\underline{A}| \\cos(\\omega t + \\arg \\underline{A})$$\n\n**Beispiel:**\n- $a(t) = 5\\cos(\\omega t - 30^\\circ)$ → $\\underline{A} = 5\\,e^{-j30^\\circ}$\n- $\\sin$ erst umschreiben: $$3\\sin(\\omega t) = 3\\cos(\\omega t - 90^\\circ)$$→ $\\underline{A} = -3j$\n- $\\underline{A} = 3 + 4j = 5\\,e^{j53{,}1^\\circ}$ → $a(t) = 5\\cos(\\omega t + 53{,}1^\\circ)$',
+      more: '- $A_m = |\\underline{A}|$, $\\alpha = \\arg(\\underline{A})$\n- Beweis mit Euler: $e^{j\\varphi} = \\cos\\varphi + j\\sin\\varphi$\n\nDrei Hilfssätze:\n- **Eindeutigkeit:** $$a(t) = b(t)\\;\\forall t \\Leftrightarrow \\underline{A} = \\underline{B}$$\n- **Linearität:** Zeiger einer Linearkombination = gleiche Linearkombination der Zeiger\n- **Differentiation:** $\\frac{\\mathrm{d}a}{\\mathrm{d}t} \\;\\leftrightarrow\\; j\\omega\\,\\underline{A}$',
       moreLabel: 'Hilfssätze',
     },
     {
@@ -1353,7 +1353,7 @@ window.DECKS.push({
     {
       term: 'Elementgleichungen in Zeigerdarstellung',
       def: '- **Widerstand:** $\\underline{U} = R\\,\\underline{I}$\n- **Leitwert:** $\\underline{I} = G\\,\\underline{U}$\n- **Kapazität:** $\\underline{I} = j\\omega C\\,\\underline{U}$\n- **Induktivität:** $\\underline{U} = j\\omega L\\,\\underline{I}$',
-      calc: 'Netzwerk im eingeschwungenen Zustand berechnen:\n- alle Quellen als Zeiger schreiben\n- $R$, $j\\omega L$, $\\frac{1}{j\\omega C}$ wie Widerstände behandeln\n- mit den bekannten Regeln (Teiler, Knotenanalyse) komplex rechnen\n- Ergebnis-Zeiger in Zeitfunktion zurückwandeln\n\n**Beispiel:** $u(t) = 10\\,\\text{V}\\cos(\\omega t)$ an $R = 1\\,\\text{k}\\Omega$ in Serie mit $C$, $\\frac{1}{\\omega C} = 1\\,\\text{k}\\Omega$:\n- $\\underline{U} = 10\\,\\text{V}$\n- $\\underline{Z} = R + \\frac{1}{j\\omega C} = (1 - j)\\,\\text{k}\\Omega = \\sqrt{2}\\,\\text{k}\\Omega \\cdot e^{-j45^\\circ}$\n- $\\underline{I} = \\frac{\\underline{U}}{\\underline{Z}} = 7{,}07\\,\\text{mA} \\cdot e^{j45^\\circ}$\n- $i(t) = 7{,}07\\,\\text{mA}\\cos(\\omega t + 45^\\circ)$ (Strom eilt vor)',
+      calc: 'Netzwerk im eingeschwungenen Zustand berechnen:\n1. alle Quellen als Zeiger schreiben\n2. $R$, $j\\omega L$, $\\frac{1}{j\\omega C}$ wie Widerstände behandeln\n3. mit den bekannten Regeln (Teiler, Knotenanalyse) komplex rechnen\n4. Ergebnis-Zeiger in Zeitfunktion zurückwandeln\n\n**Beispiel:** $u(t) = 10\\,\\text{V}\\cos(\\omega t)$ an $R = 1\\,\\text{k}\\Omega$ in Serie mit $C$, $\\frac{1}{\\omega C} = 1\\,\\text{k}\\Omega$:\n- $\\underline{U} = 10\\,\\text{V}$\n- $\\underline{Z} = R + \\frac{1}{j\\omega C} = (1 - j)\\,\\text{k}\\Omega = \\sqrt{2}\\,\\text{k}\\Omega \\cdot e^{-j45^\\circ}$\n- $\\underline{I} = \\frac{\\underline{U}}{\\underline{Z}} = 7{,}07\\,\\text{mA} \\cdot e^{j45^\\circ}$\n- $i(t) = 7{,}07\\,\\text{mA}\\cos(\\omega t + 45^\\circ)$ (Strom eilt vor)',
     },
     {
       term: 'R, G, C und L',
@@ -1370,16 +1370,16 @@ window.DECKS.push({
     },
     {
       term: 'Tableau in Zeigerdarstellung',
-      def: 'Elementgleichungen $(M_0 + j\\omega M_1)\\underline{\\boldsymbol{U}} + (N_0 + j\\omega N_1)\\underline{\\boldsymbol{I}} = \\underline{\\boldsymbol{E}}$: algebraisches System mit komplexen Koeffizienten – für jede Frequenz $\\omega$ neu zu lösen (Frequenzgang).',
+      def: 'Elementgleichungen $$(M_0 + j\\omega M_1)\\underline{\\boldsymbol{U}} + (N_0 + j\\omega N_1)\\underline{\\boldsymbol{I}} = \\underline{\\boldsymbol{E}}$$algebraisches System mit komplexen Koeffizienten – für jede Frequenz $\\omega$ neu zu lösen (Frequenzgang).',
     },
     {
       term: 'Momentanleistung',
-      def: 'Augenblickliche Leistung $p(t) = u(t)\\,i(t)$. Bei Sinusgrößen: $p(t) = \\frac{U_m I_m}{2}\\left[\\cos(\\alpha_U - \\alpha_I) + \\cos(2\\omega t + \\alpha_U + \\alpha_I)\\right]$.',
+      def: 'Augenblickliche Leistung $p(t) = u(t)\\,i(t)$. Bei Sinusgrößen: $$\\begin{aligned}p(t) = \\frac{U_m I_m}{2}\\Big[&\\cos(\\alpha_U - \\alpha_I)\\\\ &+ \\cos(2\\omega t + \\alpha_U + \\alpha_I)\\Big]\\end{aligned}$$',
     },
     {
       term: 'Wirkleistung',
-      def: 'Mittelwert der Momentanleistung über eine Periode: $P_W = \\frac{1}{T}\\int_0^T p(t)\\,\\mathrm{d}t = U_{\\text{eff}} I_{\\text{eff}} \\cos(\\alpha_U - \\alpha_I)$.',
-      calc: '- Effektivwerte $U_{\\text{eff}}$, $I_{\\text{eff}}$ bestimmen\n- Phasenverschiebung $\\varphi = \\alpha_U - \\alpha_I$ bestimmen\n- $P = U_{\\text{eff}} I_{\\text{eff}} \\cos\\varphi$\n\n**Beispiel:** $u = 10\\,\\text{V}\\cos(\\omega t)$, $i = 7{,}07\\,\\text{mA}\\cos(\\omega t + 45^\\circ)$ (RC-Serie, $R = 1\\,\\text{k}\\Omega$):\n- $U_{\\text{eff}} = 7{,}07\\,\\text{V}$, $I_{\\text{eff}} = 5\\,\\text{mA}$, $\\varphi = 0^\\circ - 45^\\circ = -45^\\circ$\n- $P = 7{,}07\\,\\text{V} \\cdot 5\\,\\text{mA} \\cdot \\cos(-45^\\circ) = 25\\,\\text{mW}$\nProbe: $I_{\\text{eff}}^2 R = (5\\,\\text{mA})^2 \\cdot 1\\,\\text{k}\\Omega = 25\\,\\text{mW}$',
+      def: 'Mittelwert der Momentanleistung über eine Periode: $$\\begin{aligned}P_W &= \\frac{1}{T}\\int_0^T p(t)\\,\\mathrm{d}t\\\\ &= U_{\\text{eff}} I_{\\text{eff}} \\cos(\\alpha_U - \\alpha_I)\\end{aligned}$$',
+      calc: '1. Effektivwerte $U_{\\text{eff}}$, $I_{\\text{eff}}$ bestimmen\n2. Phasenverschiebung $\\varphi = \\alpha_U - \\alpha_I$ bestimmen\n3. $P = U_{\\text{eff}} I_{\\text{eff}} \\cos\\varphi$\n\n**Beispiel:** $u = 10\\,\\text{V}\\cos(\\omega t)$, $i = 7{,}07\\,\\text{mA}\\cos(\\omega t + 45^\\circ)$ (RC-Serie, $R = 1\\,\\text{k}\\Omega$):\n- $U_{\\text{eff}} = 7{,}07\\,\\text{V}$, $I_{\\text{eff}} = 5\\,\\text{mA}$, $\\varphi = 0^\\circ - 45^\\circ = -45^\\circ$\n- $P = 7{,}07\\,\\text{V} \\cdot 5\\,\\text{mA} \\cdot \\cos(-45^\\circ) = 25\\,\\text{mW}$\nProbe: $$I_{\\text{eff}}^2 R = (5\\,\\text{mA})^2 \\cdot 1\\,\\text{k}\\Omega = 25\\,\\text{mW}$$',
     },
     {
       term: 'Effektivwert',
@@ -1389,14 +1389,14 @@ window.DECKS.push({
     {
       term: 'Blindleistung',
       def: '$P_B = U_{\\text{eff}} I_{\\text{eff}} \\sin(\\alpha_U - \\alpha_I)$. Liefert keinen Beitrag zur Stromwärme, ist aber v. a. in der Energietechnik wichtig.',
-      calc: '- Effektivwerte und $\\varphi = \\alpha_U - \\alpha_I$ bestimmen\n- $P_B = U_{\\text{eff}} I_{\\text{eff}} \\sin\\varphi$\n\n**Beispiel:** RC-Serie wie bei der Wirkleistung: $U_{\\text{eff}} = 7{,}07\\,\\text{V}$, $I_{\\text{eff}} = 5\\,\\text{mA}$, $\\varphi = -45^\\circ$:\n$P_B = 7{,}07\\,\\text{V} \\cdot 5\\,\\text{mA} \\cdot \\sin(-45^\\circ) = -25\\,\\text{mvar}$\nnegativ → kapazitiv (Strom eilt vor)',
+      calc: '1. Effektivwerte und $\\varphi = \\alpha_U - \\alpha_I$ bestimmen\n2. $P_B = U_{\\text{eff}} I_{\\text{eff}} \\sin\\varphi$\n\n**Beispiel:** RC-Serie wie bei der Wirkleistung: $U_{\\text{eff}} = 7{,}07\\,\\text{V}$, $I_{\\text{eff}} = 5\\,\\text{mA}$, $\\varphi = -45^\\circ$:\n$P_B = 7{,}07\\,\\text{V} \\cdot 5\\,\\text{mA} \\cdot \\sin(-45^\\circ) = -25\\,\\text{mvar}$\nnegativ → kapazitiv (Strom eilt vor)',
     },
     {
       term: 'Komplexe Leistung',
       def: '$\\underline{P} = \\frac{1}{2}\\underline{U}\\,\\underline{I}^* = U_{\\text{eff}} I_{\\text{eff}}\\, e^{j(\\alpha_U - \\alpha_I)} = P_W + j P_B$\n- Realteil: Wirkleistung $P_W$\n- Imaginärteil: Blindleistung $P_B$\n- Betrag: Scheinleistung $S = |\\underline{P}|$',
       more: '- hängt nur von der Phasendifferenz $\\alpha_U - \\alpha_I$ ab, nicht von den willkürlichen Anfangsphasen\n- Leistung ist ein Produkt zweier Zeitfunktionen → die Zeiger-Hilfssätze gelten hier nicht direkt\n- deshalb der konjugiert komplexe Strom $\\underline{I}^*$',
       moreLabel: 'Details',
-      calc: '- Zeiger $\\underline{U}$, $\\underline{I}$ (Amplituden) bestimmen\n- $\\underline{P} = \\frac12\\,\\underline{U}\\,\\underline{I}^*$ (Strom konjugieren!)\n- Realteil → $P_W$, Imaginärteil → $P_B$, Betrag → $S$\n\n**Beispiel:** $\\underline{U} = 10\\,\\text{V}$, $\\underline{I} = 2\\,\\text{A}\\,e^{-j\\pi/3}$:\n$\\underline{P} = \\frac12 \\cdot 10 \\cdot 2\\,e^{j\\pi/3}\\,\\text{VA} = (5 + j\\,8{,}66)\\,\\text{VA}$ → $P_W = 5\\,\\text{W}$, $P_B = 8{,}66\\,\\text{var}$, $S = 10\\,\\text{VA}$',
+      calc: '1. Zeiger $\\underline{U}$, $\\underline{I}$ (Amplituden) bestimmen\n2. $\\underline{P} = \\frac12\\,\\underline{U}\\,\\underline{I}^*$ (Strom konjugieren!)\n3. Realteil → $P_W$, Imaginärteil → $P_B$, Betrag → $S$\n\n**Beispiel:** $\\underline{U} = 10\\,\\text{V}$, $\\underline{I} = 2\\,\\text{A}\\,e^{-j\\pi/3}$:\n$\\underline{P} = \\frac12 \\cdot 10 \\cdot 2\\,e^{j\\pi/3}\\,\\text{VA} = (5 + j\\,8{,}66)\\,\\text{VA}$ → $P_W = 5\\,\\text{W}$, $P_B = 8{,}66\\,\\text{var}$, $S = 10\\,\\text{VA}$',
     },
 
     { chapter: 'A Anhang: Mathematische Grundlagen' },
@@ -1443,14 +1443,14 @@ window.DECKS.push({
     {
       term: 'Inzidenzmatrix $A_0$',
       def: '$n \\times b$-Matrix:\n- $+1$, wenn Kante $j$ in Knoten $i$ beginnt\n- $-1$, wenn sie dort endet\n- sonst 0\n\nOhne die Zeile des Bezugsknotens: reduzierte Inzidenzmatrix $A$ mit vollem Rang.',
-      calc: '- Zeile je Knoten, Spalte je Zweig\n- $+1$, wo der Zweig beginnt; $-1$, wo er endet; sonst 0\n- reduzierte Matrix $A$: Zeile des Bezugsknotens streichen\n\n**Beispiel:** Knoten 1, 2, 3; Zweig 1: $1 \\to 2$, Zweig 2: $2 \\to 3$, Zweig 3: $1 \\to 3$:\n$$A_0 = \\begin{bmatrix}1 & 0 & 1\\\\ -1 & 1 & 0\\\\ 0 & -1 & -1\\end{bmatrix}$$\nBezugsknoten 3 → $A = \\begin{bmatrix}1 & 0 & 1\\\\ -1 & 1 & 0\\end{bmatrix}$',
+      calc: '1. Zeile je Knoten, Spalte je Zweig\n2. $+1$, wo der Zweig beginnt; $-1$, wo er endet; sonst 0\n3. reduzierte Matrix $A$: Zeile des Bezugsknotens streichen\n\n**Beispiel:** Knoten 1, 2, 3; Zweig 1: $1 \\to 2$, Zweig 2: $2 \\to 3$, Zweig 3: $1 \\to 3$:\n$$A_0 = \\begin{bmatrix}1 & 0 & 1\\\\ -1 & 1 & 0\\\\ 0 & -1 & -1\\end{bmatrix}$$\nBezugsknoten 3 → $A = \\begin{bmatrix}1 & 0 & 1\\\\ -1 & 1 & 0\\end{bmatrix}$',
     },
     {
       term: 'Taylor-Approximation',
-      def: 'Annäherung $f(x) = T_r(x, X) + R_r(x, X)$ durch ein Polynom um die Stützstelle $X$; für $r = 1$ die lineare Approximation $f(x) \\approx f(X) + f\'(X)(x - X)$.',
+      def: 'Annäherung $$f(x) = T_r(x, X) + R_r(x, X)$$durch ein Polynom um die Stützstelle $X$; für $r = 1$ die lineare Approximation $$f(x) \\approx f(X) + f\'(X)(x - X)$$',
       more: 'Restglied nach Lagrange ($\\xi$ zwischen $x$ und $X$):\n$$R_1(x, X) = \\frac{f\'\'(\\xi)}{2}(x - X)^2$$\nDie Näherung ist umso genauer, je kleiner $\\Delta x = x - X$ ist – Grundlage der Kleinsignalnäherung.',
       moreLabel: 'Restglied',
-      calc: '- $f(X)$ und $f\'(X)$ an der Stützstelle berechnen\n- $T_1(x) = f(X) + f\'(X)(x - X)$\n- Fehler mit dem Restglied abschätzen: $|R_1| \\le \\frac{\\max|f\'\'|}{2}(x - X)^2$\n\n**Beispiel:** $e^x$ um $X = 0$: $T_1 = 1 + x$; $e^{0{,}1} \\approx 1{,}1$ (exakt $1{,}10517$), Fehlerschranke $\\frac{e^{0{,}1}}{2}\\cdot 0{,}01 \\approx 0{,}0055$',
+      calc: '1. $f(X)$ und $f\'(X)$ an der Stützstelle berechnen\n2. $T_1(x) = f(X) + f\'(X)(x - X)$\n3. Fehler mit dem Restglied abschätzen: $$|R_1| \\le \\frac{\\max|f\'\'|}{2}(x - X)^2$$\n\n**Beispiel:** $e^x$ um $X = 0$: $T_1 = 1 + x$; $e^{0{,}1} \\approx 1{,}1$ (exakt $1{,}10517$), Fehlerschranke $\\frac{e^{0{,}1}}{2}\\cdot 0{,}01 \\approx 0{,}0055$',
     },
     {
       term: 'Gradient',
@@ -1466,7 +1466,7 @@ window.DECKS.push({
     },
     {
       term: 'Linearkombination',
-      def: 'Ausdruck $c_1\\boldsymbol{a}_1 + \\dots + c_n\\boldsymbol{a}_n = A\\boldsymbol{c}$; die Menge aller Linearkombinationen ist die lineare Hülle der Vektoren.',
+      def: 'Ausdruck $$c_1\\boldsymbol{a}_1 + \\dots + c_n\\boldsymbol{a}_n = A\\boldsymbol{c};$$die Menge aller Linearkombinationen ist die lineare Hülle der Vektoren.',
     },
     {
       term: 'Bild (Spaltenraum)',
@@ -1475,7 +1475,7 @@ window.DECKS.push({
     {
       term: 'Kern (Nullraum)',
       def: '$\\operatorname{Kern}(B) = \\{\\boldsymbol{x} \\mid B\\boldsymbol{x} = \\boldsymbol{0}\\}$: Lösungsmenge des homogenen Gleichungssystems.',
-      calc: '- $A\\boldsymbol{x} = \\boldsymbol{0}$ mit Gauß lösen\n- freie Variablen als Parameter\n- Lösung als Linearkombination schreiben → Basisvektoren des Kerns\n\n**Beispiel:** $A = \\begin{bmatrix}1 & 0 & 1\\\\ -1 & 1 & 0\\end{bmatrix}$ (Inzidenzmatrix):\n- $x_1 + x_3 = 0$, $-x_1 + x_2 = 0$\n- frei: $x_3 = t$ → $x_1 = -t$, $x_2 = -t$\n- $\\operatorname{Kern}(A) = \\operatorname{span}\\{(-1, -1, 1)^{\\mathrm{T}}\\}$ = Umlaufstrom der einen Masche (erfüllt KCL)',
+      calc: '1. $A\\boldsymbol{x} = \\boldsymbol{0}$ mit Gauß lösen\n2. freie Variablen als Parameter\n3. Lösung als Linearkombination schreiben → Basisvektoren des Kerns\n\n**Beispiel:** $A = \\begin{bmatrix}1 & 0 & 1\\\\ -1 & 1 & 0\\end{bmatrix}$ (Inzidenzmatrix):\n- $x_1 + x_3 = 0$, $-x_1 + x_2 = 0$\n- frei: $x_3 = t$ → $x_1 = -t$, $x_2 = -t$\n- $\\operatorname{Kern}(A) = \\operatorname{span}\\{(-1, -1, 1)^{\\mathrm{T}}\\}$ = Umlaufstrom der einen Masche (erfüllt KCL)',
     },
     {
       term: 'Lineare Abhängigkeit',
@@ -1488,7 +1488,7 @@ window.DECKS.push({
     {
       term: 'Rang einer Matrix',
       def: 'Maximale Anzahl linear unabhängiger Spalten (= Zeilen) von $A$. Für $A \\in \\mathbb{R}^{m \\times n}$: $\\dim \\operatorname{Bild}(A) = r$, $\\dim \\operatorname{Kern}(A) = n - r$.',
-      calc: '- Matrix in Zeilenstufenform bringen\n- Nicht-Nullzeilen zählen\n\n**Beispiel:** $\\begin{bmatrix}1 & 2 & 3\\\\ 2 & 4 & 6\\\\ 1 & 0 & 1\\end{bmatrix} \\to \\begin{bmatrix}1 & 2 & 3\\\\ 0 & -2 & -2\\\\ 0 & 0 & 0\\end{bmatrix}$ → Rang 2 (Zeile 2 = 2 · Zeile 1)',
+      calc: '1. Matrix in Zeilenstufenform bringen\n2. Nicht-Nullzeilen zählen\n\n**Beispiel:** $$\\begin{bmatrix}1 & 2 & 3\\\\ 2 & 4 & 6\\\\ 1 & 0 & 1\\end{bmatrix} \\to \\begin{bmatrix}1 & 2 & 3\\\\ 0 & -2 & -2\\\\ 0 & 0 & 0\\end{bmatrix}$$→ Rang 2 (Zeile 2 = 2 · Zeile 1)',
     },
     {
       term: 'Orthogonalität',
@@ -1497,14 +1497,14 @@ window.DECKS.push({
     {
       term: 'Eigenwert und Eigenvektor',
       def: '$A\\boldsymbol{x} = \\lambda\\boldsymbol{x}$ mit $\\boldsymbol{x} \\neq \\boldsymbol{0}$:\n- $\\lambda$ ist Eigenwert, $\\boldsymbol{x}$ Eigenvektor\n- Eigenwerte = Nullstellen von $c(\\lambda) = \\det(A - \\lambda\\boldsymbol{1})$',
-      calc: '- charakteristisches Polynom $\\det(A - \\lambda \\boldsymbol{1}) = 0$ aufstellen\n- Nullstellen $\\lambda$ = Eigenwerte\n- je Eigenwert $\\text{kern}(A - \\lambda \\boldsymbol{1})$ bestimmen → Eigenvektoren\n\n**Beispiel:** $A = \\begin{bmatrix}2 & 1\\\\ 1 & 2\\end{bmatrix}$:\n- $\\det(A - \\lambda\\boldsymbol{1}) = (2 - \\lambda)^2 - 1 = 0$ → $\\lambda_1 = 1$, $\\lambda_2 = 3$\n- $\\lambda_1 = 1$: $\\begin{bmatrix}1 & 1\\\\ 1 & 1\\end{bmatrix}\\boldsymbol{x} = \\boldsymbol{0}$ → $\\boldsymbol{x}_1 = (1, -1)^{\\mathrm{T}}$\n- $\\lambda_2 = 3$: $\\begin{bmatrix}-1 & 1\\\\ 1 & -1\\end{bmatrix}\\boldsymbol{x} = \\boldsymbol{0}$ → $\\boldsymbol{x}_2 = (1, 1)^{\\mathrm{T}}$',
+      calc: '1. charakteristisches Polynom $\\det(A - \\lambda \\boldsymbol{1}) = 0$ aufstellen\n2. Nullstellen $\\lambda$ = Eigenwerte\n3. je Eigenwert $\\text{kern}(A - \\lambda \\boldsymbol{1})$ bestimmen → Eigenvektoren\n\n**Beispiel:** $A = \\begin{bmatrix}2 & 1\\\\ 1 & 2\\end{bmatrix}$:\n- $\\det(A - \\lambda\\boldsymbol{1}) = (2 - \\lambda)^2 - 1 = 0$ → $\\lambda_1 = 1$, $\\lambda_2 = 3$\n- $\\lambda_1 = 1$: $\\begin{bmatrix}1 & 1\\\\ 1 & 1\\end{bmatrix}\\boldsymbol{x} = \\boldsymbol{0}$ → $\\boldsymbol{x}_1 = (1, -1)^{\\mathrm{T}}$\n- $\\lambda_2 = 3$: $\\begin{bmatrix}-1 & 1\\\\ 1 & -1\\end{bmatrix}\\boldsymbol{x} = \\boldsymbol{0}$ → $\\boldsymbol{x}_2 = (1, 1)^{\\mathrm{T}}$',
       more: '- Eigenraum: alle Eigenvektoren zu $\\lambda_i$ (Unterraum)\n- algebraische Vielfachheit: Vielfachheit als Nullstelle\n- geometrische Vielfachheit: $n - \\operatorname{Rang}(A - \\lambda_i\\boldsymbol{1})$\n- **diagonalisierbar**, wenn es $n$ linear unabhängige Eigenvektoren gibt: $A = X\\Lambda X^{-1}$\n- sonst Jordan-Normalform mit Hauptvektoren\n- $A + \\alpha\\boldsymbol{1}$ hat Eigenwerte $\\lambda_i + \\alpha$',
       moreLabel: 'Details',
     },
     {
       term: 'Quadratische Form und Definitheit',
       def: '$h = \\boldsymbol{x}^{\\mathrm{T}}A\\boldsymbol{x}$:\n- **positiv definit:** $h > 0$ für alle $\\boldsymbol{x} \\neq \\boldsymbol{0}$\n- **positiv semidefinit:** $h \\ge 0$\n- **negativ (semi)definit:** $h < 0$ bzw. $h \\le 0$\n- **indefinit:** alle anderen Fälle (beide Vorzeichen)\n- Eigenwerte: positiv definit ⇔ alle $\\lambda_i > 0$, semidefinit ⇔ $\\lambda_i \\ge 0$\n- schiefsymmetrisches $A$: immer $h = 0$',
-      calc: '- symmetrischen Anteil $\\frac12(A + A^{\\mathrm{T}})$ bilden (nur der zählt)\n- Eigenwerte berechnen und Vorzeichen ansehen\n- $2 \\times 2$-Abkürzung für $\\begin{bmatrix}a & b\\\\ b & c\\end{bmatrix}$: positiv definit ⇔ $a > 0$ und $ac - b^2 > 0$\n\n**Beispiel:** $A = \\begin{bmatrix}2 & 1\\\\ 1 & 2\\end{bmatrix}$: Eigenwerte $1$ und $3$, beide $> 0$ → positiv definit',
+      calc: '1. symmetrischen Anteil $\\frac12(A + A^{\\mathrm{T}})$ bilden (nur der zählt)\n2. Eigenwerte berechnen und Vorzeichen ansehen\n3. $2 \\times 2$-Abkürzung für $\\begin{bmatrix}a & b\\\\ b & c\\end{bmatrix}$: positiv definit ⇔ $a > 0$ und $ac - b^2 > 0$\n\n**Beispiel:** $A = \\begin{bmatrix}2 & 1\\\\ 1 & 2\\end{bmatrix}$: Eigenwerte $1$ und $3$, beide $> 0$ → positiv definit',
     },
     // @@ENDE@@
   ],

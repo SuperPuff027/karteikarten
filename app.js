@@ -157,18 +157,25 @@
     return '<code>' + esc(src) + '</code>'; // Fallback, falls KaTeX nicht geladen ist
   }
 
-  // Minimal-Formatierung: Absätze, "- " Listen, **fett**
+  // Minimal-Formatierung: Absätze, "- " Listen, "1. " nummerierte Listen, **fett**
   function rich(text) {
     const inline = fmt;
     const blocks = String(text || '').trim().split(/\n\s*\n/);
-    const isItem = l => /^\s*[-•]\s+/.test(l);
+    const bullet = /^\s*[-•]\s+/, number = /^\s*(\d+)[.)]\s+/;
+    const kindOf = l => bullet.test(l) ? 'ul' : number.test(l) ? 'ol' : null;
     return blocks.map(b => {
-      // aufeinanderfolgende "- "-Zeilen werden zu einer Liste, der Rest zu Absätzen
-      let html = '', para = [], list = [];
+      // aufeinanderfolgende "- "- bzw. "1. "-Zeilen werden zu einer Liste, der Rest zu Absätzen
+      let html = '', para = [], list = [], kind = null;
       const flushP = () => { if (para.length) html += '<p>' + para.map(inline).join('<br>') + '</p>'; para = []; };
-      const flushL = () => { if (list.length) html += '<ul>' + list.map(l => '<li>' + inline(l.replace(/^\s*[-•]\s+/, '')) + '</li>').join('') + '</ul>'; list = []; };
+      const flushL = () => {
+        if (!list.length) return;
+        const start = kind === 'ol' ? +list[0].match(number)[1] : 1;
+        html += `<${kind}${start !== 1 ? ` start="${start}"` : ''}>` + list.map(l => '<li>' + inline(l.replace(kind === 'ol' ? number : bullet, '')) + '</li>').join('') + `</${kind}>`;
+        list = []; kind = null;
+      };
       for (const l of b.split('\n')) {
-        if (isItem(l)) { flushP(); list.push(l); } else { flushL(); para.push(l); }
+        const k = kindOf(l);
+        if (k) { flushP(); if (kind && k !== kind) flushL(); kind = k; list.push(l); } else { flushL(); para.push(l); }
       }
       flushP(); flushL();
       return html;
@@ -238,15 +245,29 @@
         size -= 0.5; t.style.fontSize = size + 'px';
       }
       c.style.overflowY = t.scrollHeight > avail ? 'auto' : 'visible';
-      // abgesetzte Formeln, die breiter als die Karte sind, auf Kartenbreite verkleinern (höchstens auf 70 %)
-      t.querySelectorAll('.katex-display').forEach(k => {
+      // Formeln brechen nie um (CSS nowrap). Ist eine breiter als ihre Zeile, wird sie
+      // schrittweise verkleinert (höchstens auf 70 %); abgesetzte Formeln scrollen danach notfalls quer
+      t.querySelectorAll('.katex-display, .katex').forEach(k => {
+        const display = k.classList.contains('katex-display');
+        if (!display && k.closest('.katex-display')) return;
         k.style.fontSize = '';
-        if (k.scrollWidth > k.clientWidth + 1) k.style.fontSize = Math.max(0.7, k.clientWidth / k.scrollWidth * 0.98) + 'em';
+        const box = display ? k : k.parentElement.closest('p, li, .text, .cap');
+        if (!box) return;
+        const room = () => display ? k.clientWidth : box.clientWidth;
+        const need = () => display ? k.scrollWidth : k.getBoundingClientRect().width;
+        const base = display ? 1 : 1.05;
+        let f = 1;
+        while (need() > room() + 1 && f > 0.7) {
+          f = Math.max(0.7, Math.min(f - 0.02, f * room() / need()));
+          k.style.fontSize = (base * f) + 'em';
+        }
       });
     });
   }
   let resizeTimer;
   addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(fitCards, 100); });
+  // KaTeX-Schriften laden erst beim ersten Formel-Rendern nach → danach neu einpassen
+  if (document.fonts) document.fonts.addEventListener('loadingdone', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(fitCards, 50); });
 
   function themeBtn() {
     return `<button class="icon-btn" data-action="theme" aria-label="Hell/Dunkel">${currentTheme() === 'dark' ? icon.sun : icon.moon}</button>`;
@@ -850,7 +871,7 @@
       </div>
       <form class="form" data-form="edit">
         ${fields}
-        <p class="muted form-hint">Formeln mit $…$, Listen mit „- “ am Zeilenanfang, **fett**.${c.own ? '' : ' Änderungen an Karten aus Skripten werden nur auf diesem Gerät gespeichert.'}</p>
+        <p class="muted form-hint">Formeln mit $…$, Listen mit „- “ oder „1. “ am Zeilenanfang, abgesetzte Formel mit $$…$$, **fett**.${c.own ? '' : ' Änderungen an Karten aus Skripten werden nur auf diesem Gerät gespeichert.'}</p>
         <div class="actions"><button type="button" class="btn ghost" data-action="cancel-edit">Abbrechen</button><button class="btn primary">Speichern</button></div>
       </form>
       ${c.edited ? '<div style="margin-top:14px;text-align:center"><button class="btn ghost" data-action="restore-card">Original wiederherstellen</button></div>' : ''}
