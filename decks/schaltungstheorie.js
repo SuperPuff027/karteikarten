@@ -751,6 +751,11 @@ window.DECKS.push({
       def: 'Grenzfall $A_0 \\to \\infty$: drei Äste\n(I) $u_2 = -U_{\\text{sat}}$ für $u_d < 0$\n(II) $|u_2| \\le U_{\\text{sat}}$ für $u_d = 0$\n(III) $u_2 = +U_{\\text{sat}}$ für $u_d > 0$',
     },
     {
+      term: 'Geltungsbereich des linearen Op-Amp-Betriebs',
+      def: 'Das Nullormodell (Ast II) gilt nur, solange der Ausgang nicht übersteuert:\n$$|u_2| \\le U_{\\text{sat}}$$\nDaraus folgt der erlaubte Bereich der Eingangsspannung, außerhalb ist der Op-Amp in Sättigung (Ast I oder III).',
+      calc: '1. Schaltung mit Nullormodell lösen: $u_2$ als Funktion der Eingangsspannung $u_1$\n2. Bedingung $|u_2| \\le U_{\\text{sat}}$ einsetzen\n3. nach $u_1$ auflösen → Geltungsbereich\n4. außerhalb: mit Ersatzschaltung (I) bzw. (III) rechnen und das Vorzeichen von $u_d$ prüfen\n\n**Beispiel:** invertierender Verstärker, $R_1 = 10\\,\\text{k}\\Omega$, $R_0 = 47\\,\\text{k}\\Omega$, $U_{\\text{sat}} = 12\\,\\text{V}$\n- linear: $$u_2 = -\\frac{R_0}{R_1}\\,u_1 = -4{,}7\\,u_1$$\n- Bedingung: $$4{,}7\\,|u_1| \\le 12\\,\\text{V}$$\n- Geltungsbereich: $$|u_1| \\le \\frac{R_1}{R_0}\\,U_{\\text{sat}} \\approx 2{,}55\\,\\text{V}$$\n- z. B. $u_1 = 3\\,\\text{V}$ liegt außerhalb → Sättigung, $u_2 = -12\\,\\text{V}$',
+    },
+    {
       term: 'Sättigungsbereich',
       def: 'Äste (I) und (III) des idealen Op-Amps: Eingang = Leerlauf, Ausgang = Spannungsquelle $\\mp U_{\\text{sat}}$.',
     },
