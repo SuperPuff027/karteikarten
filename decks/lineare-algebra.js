@@ -23,7 +23,7 @@ window.DECKS.push({
     },
     {
       term: 'Mengenoperationen',
-      def: '- **Durchschnitt** $A \\cap B$: in $A$ und in $B$\n- **Vereinigung** $A \\cup B$: in $A$ oder in $B$\n- **Differenz** $A \\setminus B$: in $A$, aber nicht in $B$\n- **symmetrische Differenz** $A \\triangle B = (A \\setminus B) \\cup (B \\setminus A)$',
+      def: '- **Durchschnitt** $A \\cap B$: in $A$ und in $B$\n- **Vereinigung** $A \\cup B$: in $A$ oder in $B$\n- **Differenz** $A \\setminus B$: in $A$, aber nicht in $B$\n- **symmetrische Differenz** $$A \\triangle B = (A \\setminus B) \\cup (B \\setminus A)$$',
     },
     {
       term: 'Abbildung (Funktion)',
@@ -45,7 +45,7 @@ window.DECKS.push({
     },
     {
       term: 'Vektoraddition',
-      def: 'Komponentenweise: $v + w = (v_1 + w_1, \\ldots, v_n + w_n)$.',
+      def: 'Komponentenweise: $$v + w = (v_1 + w_1, \\ldots, v_n + w_n)$$',
     },
     {
       term: 'Skalarmultiplikation',
@@ -58,14 +58,14 @@ window.DECKS.push({
     {
       term: 'Skalarprodukt',
       def: 'Standard-Skalarprodukt zweier Vektoren – eine Zahl: $$\\langle v, w \\rangle = v_1 w_1 + \\dots + v_n w_n$$',
-      calc: '- Einträge an gleicher Stelle multiplizieren\n- alle Produkte addieren\n\n$\\langle (1,2,3), (4,5,6) \\rangle = 4 + 10 + 18 = 32$',
-      more: '- symmetrisch: $\\langle v, w \\rangle = \\langle w, v \\rangle$\n- linear in jedem Argument: $\\langle u + v, w \\rangle = \\langle u, w \\rangle + \\langle v, w \\rangle$, $\\;\\langle \\lambda v, w \\rangle = \\lambda \\langle v, w \\rangle$\n- $\\langle v, v \\rangle \\ge 0$\n- $\\langle v, v \\rangle = 0 \\Leftrightarrow v = O$',
+      calc: '1. Einträge an gleicher Stelle multiplizieren\n2. alle Produkte addieren\n\n$$\\begin{aligned}\\langle (1,2,3), (4,5,6) \\rangle &= 4 + 10 + 18\\\\ &= 32\\end{aligned}$$',
+      more: '- symmetrisch: $\\langle v, w \\rangle = \\langle w, v \\rangle$\n- linear in jedem Argument: $$\\langle u + v, w \\rangle = \\langle u, w \\rangle + \\langle v, w \\rangle,$$ $\\;\\langle \\lambda v, w \\rangle = \\lambda \\langle v, w \\rangle$\n- $\\langle v, v \\rangle \\ge 0$\n- $\\langle v, v \\rangle = 0 \\Leftrightarrow v = O$',
       moreLabel: 'Eigenschaften',
     },
     {
       term: 'Euklidische Norm',
       def: 'Länge eines Vektors: $\\|v\\|_2 = \\sqrt{\\langle v, v \\rangle}$.\n- $\\|v\\|_2 = 0 \\Leftrightarrow v = O$\n- $\\|\\lambda v\\|_2 = |\\lambda|\\,\\|v\\|_2$\n- $\\|e_j\\|_2 = 1$',
-      calc: '- alle Einträge quadrieren\n- Quadrate addieren\n- Wurzel ziehen\n\n$\\|(3, 4)\\|_2 = \\sqrt{9 + 16} = 5$',
+      calc: '1. alle Einträge quadrieren\n2. Quadrate addieren\n3. Wurzel ziehen\n\n$\\|(3, 4)\\|_2 = \\sqrt{9 + 16} = 5$',
     },
     {
       term: 'Cauchy-Schwarz-Ungleichung',
@@ -78,7 +78,7 @@ window.DECKS.push({
     {
       term: 'Orthogonalität',
       def: '$v$ und $w$ heißen orthogonal, wenn $\\langle v, w \\rangle = 0$.',
-      calc: '- Skalarprodukt $\\langle v, w \\rangle$ berechnen\n- ist es 0 → orthogonal, sonst nicht',
+      calc: '1. Skalarprodukt $\\langle v, w \\rangle$ berechnen\n2. ist es 0 → orthogonal, sonst nicht',
     },
     {
       term: 'Satz von Pythagoras',
@@ -91,14 +91,14 @@ window.DECKS.push({
     {
       term: 'Projektion',
       def: 'Projektion von $v$ entlang $w \\neq O$: $$\\text{proj}_w(v) = \\frac{\\langle v, w \\rangle}{\\langle w, w \\rangle}\\, w$$',
-      calc: '- $\\langle v, w \\rangle$ berechnen\n- $\\langle w, w \\rangle$ berechnen\n- Quotient $\\frac{\\langle v, w \\rangle}{\\langle w, w \\rangle}$ bilden\n- $w$ mit diesem Faktor multiplizieren',
+      calc: '1. $\\langle v, w \\rangle$ berechnen\n2. $\\langle w, w \\rangle$ berechnen\n3. Quotient $\\frac{\\langle v, w \\rangle}{\\langle w, w \\rangle}$ bilden\n4. $w$ mit diesem Faktor multiplizieren',
       more: '- $\\text{proj}_w(v)$ ist der Punkt der Geraden durch den Ursprung mit Richtung $w$, der $v$ am nächsten liegt\n- $w$ und $v - \\text{proj}_w(v)$ sind orthogonal',
       moreLabel: 'Eigenschaften',
     },
     {
       term: 'Linearkombination',
       def: '$v = \\lambda_1 v^1 + \\dots + \\lambda_k v^k$ mit Koeffizienten $\\lambda_1, \\ldots, \\lambda_k \\in \\mathbb{R}$.\n\nJeder Vektor in $\\mathbb{R}^n$ ist eine Linearkombination der Standard-Einheitsvektoren.',
-      calc: 'Koeffizienten finden, um $v$ aus $v^1, \\ldots, v^k$ darzustellen:\n- $v^1, \\ldots, v^k$ als Spalten, $v$ als rechte Seite: $(v^1 \\cdots v^k \\mid v)$\n- mit Gauß lösen\n- Lösung = Koeffizienten; unlösbar → keine Linearkombination',
+      calc: 'Koeffizienten finden, um $v$ aus $v^1, \\ldots, v^k$ darzustellen:\n1. $v^1, \\ldots, v^k$ als Spalten, $v$ als rechte Seite: $(v^1 \\cdots v^k \\mid v)$\n2. mit Gauß lösen\n3. Lösung = Koeffizienten; unlösbar → keine Linearkombination',
     },
 
     {
@@ -115,7 +115,7 @@ window.DECKS.push({
     { chapter: '3 Lineare Gleichungssysteme' },
     {
       term: 'Lineare Gleichung',
-      def: 'Gleichung $a_1 x_1 + \\dots + a_n x_n = b$ in den Variablen $x_1, \\ldots, x_n$ mit festen Zahlen $a_i$, $b$.',
+      def: 'Gleichung $$a_1 x_1 + \\dots + a_n x_n = b$$ in den Variablen $x_1, \\ldots, x_n$ mit festen Zahlen $a_i$, $b$.',
     },
     {
       term: 'Lineares Gleichungssystem (LGS)',
@@ -124,16 +124,16 @@ window.DECKS.push({
     {
       term: 'Lösungsmenge eines LGS',
       def: 'Menge aller Vektoren mit $n$ Einträgen (für $x_1, \\ldots, x_n$), die **alle** Gleichungen erfüllen.',
-      calc: '- erweiterte Koeffizientenmatrix aufstellen\n- in (strenge) Zeilenstufenform bringen\n- Zeile $(0 \\ldots 0 \\mid \\beta \\neq 0)$ → keine Lösung\n- Spalten ohne führende 1 → freie Variablen, als Parameter $t_1, t_2, \\ldots$ setzen\n- übrige Variablen durch die Parameter ausdrücken',
+      calc: '1. erweiterte Koeffizientenmatrix aufstellen\n2. in (strenge) Zeilenstufenform bringen\n3. Zeile $(0 \\ldots 0 \\mid \\beta \\neq 0)$ → keine Lösung\n4. Spalten ohne führende 1 → freie Variablen, als Parameter $t_1, t_2, \\ldots$ setzen\n5. übrige Variablen durch die Parameter ausdrücken',
     },
     {
       term: 'LGS als Vektorproblem',
-      def: '- **Zeilensicht:** finde $x$ mit $\\langle a^1, x \\rangle = b_1, \\ldots, \\langle a^m, x \\rangle = b_m$\n- **Spaltensicht:** finde Koeffizienten $x_1, \\ldots, x_n$, um $b$ als Linearkombination von $a^1, \\ldots, a^n$ darzustellen',
+      def: '- **Zeilensicht:** finde $x$ mit $$\\langle a^1, x \\rangle = b_1, \\ldots, \\langle a^m, x \\rangle = b_m$$\n- **Spaltensicht:** finde Koeffizienten $x_1, \\ldots, x_n$, um $b$ als Linearkombination von $a^1, \\ldots, a^n$ darzustellen',
     },
     {
       term: 'Rückwärtseinsetzen',
       def: '**In Worten:** Ein LGS in Dreiecksform, dessen Diagonaleinträge alle ungleich 0 sind, hat genau eine Lösung. Man berechnet sie von unten nach oben.\n\n**Formal:** $a_{1,1}, \\ldots, a_{n,n} \\neq 0$ $\\Rightarrow$ genau eine Lösung:\n- $x_n = \\frac{b_n}{a_{n,n}}$\n- $x_i = \\frac{1}{a_{i,i}}\\left(b_i - a_{i,i+1}x_{i+1} - \\dots - a_{i,n}x_n\\right)$ für $i = n-1, \\ldots, 1$',
-      calc: '- letzte Gleichung nach $x_n$ auflösen\n- Wert in die vorletzte Gleichung einsetzen und nach $x_{n-1}$ auflösen\n- so weiter bis $x_1$\n\n**Beispiel:** $2x_1 + x_2 - x_3 = 3$, $\\;x_2 + 2x_3 = 5$, $\\;3x_3 = 6$:\n- $x_3 = 2$\n- $x_2 = 5 - 2 \\cdot 2 = 1$\n- $x_1 = \\frac{1}{2}(3 - 1 + 2) = 2$',
+      calc: '1. letzte Gleichung nach $x_n$ auflösen\n2. Wert in die vorletzte Gleichung einsetzen und nach $x_{n-1}$ auflösen\n3. so weiter bis $x_1$\n\n**Beispiel:** $2x_1 + x_2 - x_3 = 3$, $\\;x_2 + 2x_3 = 5$, $\\;3x_3 = 6$:\n- $x_3 = 2$\n- $x_2 = 5 - 2 \\cdot 2 = 1$\n- $x_1 = \\frac{1}{2}(3 - 1 + 2) = 2$',
     },
 
     { chapter: '4 Gauß-Elimination' },
@@ -154,12 +154,12 @@ window.DECKS.push({
       def: '- erweiterte Koeffizientenmatrix aufstellen\n- mit elementaren Zeilenumformungen in Zeilenstufenform bringen\n- durch Rückwärtseinsetzen lösen oder feststellen, dass das LGS nicht lösbar ist',
       more: '- am weitesten linke Spalte suchen, die nicht nur Nullen enthält\n- eine Zeile mit Eintrag $\\neq 0$ in dieser Spalte nach oben tauschen\n- diese Zeile so multiplizieren, dass der Eintrag 1 wird\n- Vielfache davon von den Zeilen darunter abziehen → darunter nur Nullen\n- erste Zeile abdecken und mit der Restmatrix weitermachen',
       moreLabel: 'Vorgehen',
-      calc: '- $(A \\mid b)$ aufschreiben\n- erste Spalte: Vielfache der ersten Zeile von den Zeilen darunter abziehen\n- mit der Restmatrix weitermachen, bis Zeilenstufenform erreicht ist\n- Widerspruchszeile $(0 \\ldots 0 \\mid \\beta \\neq 0)$? → nicht lösbar\n- sonst rückwärts einsetzen\n\n**Beispiel:** $x_1 + 2x_2 = 5$, $\\;3x_1 + 4x_2 = 11$:\n$$\\begin{aligned} &\\left(\\begin{array}{cc|c} 1 & 2 & 5 \\\\ 3 & 4 & 11 \\end{array}\\right) \\\\ \\xrightarrow{\\text{II} - 3\\,\\text{I}} &\\left(\\begin{array}{cc|c} 1 & 2 & 5 \\\\ 0 & -2 & -4 \\end{array}\\right) \\end{aligned}$$\n$x_2 = 2$, $\\;x_1 = 5 - 2 \\cdot 2 = 1$',
+      calc: '1. $(A \\mid b)$ aufschreiben\n2. erste Spalte: Vielfache der ersten Zeile von den Zeilen darunter abziehen\n3. mit der Restmatrix weitermachen, bis Zeilenstufenform erreicht ist\n4. Widerspruchszeile $(0 \\ldots 0 \\mid \\beta \\neq 0)$? → nicht lösbar\n5. sonst rückwärts einsetzen\n\n**Beispiel:** $x_1 + 2x_2 = 5$, $\\;3x_1 + 4x_2 = 11$:\n$$\\begin{aligned} &\\left(\\begin{array}{cc|c} 1 & 2 & 5 \\\\ 3 & 4 & 11 \\end{array}\\right) \\\\ \\xrightarrow{\\text{II} - 3\\,\\text{I}} &\\left(\\begin{array}{cc|c} 1 & 2 & 5 \\\\ 0 & -2 & -4 \\end{array}\\right) \\end{aligned}$$\n$x_2 = 2$, $\\;x_1 = 5 - 2 \\cdot 2 = 1$',
     },
     {
       term: 'Rang einer Matrix',
       def: 'Anzahl der Zeilen in der Zeilenstufenform, die nicht nur Nullen enthalten: $\\text{rang}(A)$.',
-      calc: '- Matrix in Zeilenstufenform bringen\n- Zeilen zählen, die nicht nur Nullen enthalten',
+      calc: '1. Matrix in Zeilenstufenform bringen\n2. Zeilen zählen, die nicht nur Nullen enthalten',
     },
     {
       term: 'Rang und freie Variablen',
@@ -168,7 +168,7 @@ window.DECKS.push({
     {
       term: 'Lösbarkeit eines LGS',
       def: '**In Worten:** Ein LGS ist genau dann lösbar, wenn beim Gauß-Verfahren keine widersprüchliche Zeile „$0 = \\beta$“ mit $\\beta \\neq 0$ entsteht – also wenn die rechte Seite den Rang nicht erhöht.\n\n**Formal:** $$Ax = b \\text{ lösbar} \\;\\Leftrightarrow\\; \\text{rang}(A) = \\text{rang}(A \\mid b)$$ $\\Leftrightarrow$ die ZSF von $(A \\mid b)$ hat keine Zeile $(0 \\ldots 0 \\mid \\beta)$ mit $\\beta \\neq 0$.',
-      calc: '- $(A \\mid b)$ in Zeilenstufenform bringen\n- Zeile $(0 \\ldots 0 \\mid \\beta)$ mit $\\beta \\neq 0$ → nicht lösbar\n- sonst lösbar; eindeutig, wenn $\\text{rang}(A) = n$ (keine freien Variablen)',
+      calc: '1. $(A \\mid b)$ in Zeilenstufenform bringen\n2. Zeile $(0 \\ldots 0 \\mid \\beta)$ mit $\\beta \\neq 0$ → nicht lösbar\n3. sonst lösbar; eindeutig, wenn $\\text{rang}(A) = n$ (keine freien Variablen)',
     },
 
     {
@@ -189,13 +189,13 @@ window.DECKS.push({
     {
       term: 'Gauß-Jordan-Elimination',
       def: '- erweiterte Koeffizientenmatrix aufschreiben\n- in strenge Zeilenstufenform bringen\n- Variablen zu führenden Einsen mithilfe der freien Variablen ausdrücken → Lösungsmenge',
-      calc: '- Gauß-Elimination bis zur Zeilenstufenform\n- jede Stufenzeile durch ihren ersten Eintrag teilen (führende 1)\n- von unten nach oben auch **oberhalb** der führenden Einsen Nullen erzeugen\n- Spalten ohne führende 1 = freie Variablen → Parameter $t, s, \\ldots$\n- führende Variablen ablesen\n\n**Beispiel:**\n$$\\begin{aligned} &\\left(\\begin{array}{ccc|c} 1 & 2 & 1 & 4 \\\\ 2 & 4 & 3 & 9 \\end{array}\\right) \\\\ \\to &\\left(\\begin{array}{ccc|c} 1 & 2 & 1 & 4 \\\\ 0 & 0 & 1 & 1 \\end{array}\\right) \\\\ \\to &\\left(\\begin{array}{ccc|c} 1 & 2 & 0 & 3 \\\\ 0 & 0 & 1 & 1 \\end{array}\\right) \\end{aligned}$$\n$x_2 = t$ frei: $x_1 = 3 - 2t$, $x_3 = 1$, also $x = (3, 0, 1)^{\\mathrm{T}} + t\\,(-2, 1, 0)^{\\mathrm{T}}$',
+      calc: '1. Gauß-Elimination bis zur Zeilenstufenform\n2. jede Stufenzeile durch ihren ersten Eintrag teilen (führende 1)\n3. von unten nach oben auch **oberhalb** der führenden Einsen Nullen erzeugen\n4. Spalten ohne führende 1 = freie Variablen → Parameter $t, s, \\ldots$\n5. führende Variablen ablesen\n\n**Beispiel:**\n$$\\begin{aligned} &\\left(\\begin{array}{ccc|c} 1 & 2 & 1 & 4 \\\\ 2 & 4 & 3 & 9 \\end{array}\\right) \\\\ \\to &\\left(\\begin{array}{ccc|c} 1 & 2 & 1 & 4 \\\\ 0 & 0 & 1 & 1 \\end{array}\\right) \\\\ \\to &\\left(\\begin{array}{ccc|c} 1 & 2 & 0 & 3 \\\\ 0 & 0 & 1 & 1 \\end{array}\\right) \\end{aligned}$$\n$x_2 = t$ frei: $x_1 = 3 - 2t$, $x_3 = 1$, also $$x = (3, 0, 1)^{\\mathrm{T}} + t\\,(-2, 1, 0)^{\\mathrm{T}}$$',
     },
 
     { chapter: '6 Anwendung: GPS' },
     {
       term: 'GPS als LGS',
-      def: 'Ziel: Position $(x, y, z)$ und Empfangszeit $t$ aus den Signalen von 4 Satelliten bestimmen (eigene Uhr ist zu ungenau).\n- Abstand über die Laufzeit: $d_i = v\\,(t - t_i)$\n- Abstand über die Koordinaten: $d_i = \\sqrt{(x - a_i)^2 + (y - b_i)^2 + (z - c_i)^2}$',
+      def: 'Ziel: Position $(x, y, z)$ und Empfangszeit $t$ aus den Signalen von 4 Satelliten bestimmen (eigene Uhr ist zu ungenau).\n- Abstand über die Laufzeit: $d_i = v\\,(t - t_i)$\n- Abstand über die Koordinaten: $$d_i = \\sqrt{(x - a_i)^2 + (y - b_i)^2 + (z - c_i)^2}$$',
     },
     {
       term: 'GPS: Vorgehen',
@@ -205,8 +205,8 @@ window.DECKS.push({
     { chapter: '8 Lineare Unabhängigkeit' },
     {
       term: 'Linear abhängig / unabhängig',
-      def: '- **linear abhängig:** es gibt $\\lambda_1, \\ldots, \\lambda_k$, nicht alle 0, mit $\\lambda_1 v^1 + \\dots + \\lambda_k v^k = O$\n- **linear unabhängig:** sonst – nur $\\lambda_1 = \\dots = \\lambda_k = 0$ liefert $O$',
-      calc: '- Vektoren als Spalten in eine Matrix $A$ schreiben\n- $A$ in Zeilenstufenform bringen\n- $\\text{rang}(A)$ = Anzahl der Vektoren → linear unabhängig\n- sonst (freie Variable in $Ax = O$) → linear abhängig',
+      def: '- **linear abhängig:** es gibt $\\lambda_1, \\ldots, \\lambda_k$, nicht alle 0, mit $$\\lambda_1 v^1 + \\dots + \\lambda_k v^k = O$$\n- **linear unabhängig:** sonst – nur $\\lambda_1 = \\dots = \\lambda_k = 0$ liefert $O$',
+      calc: '1. Vektoren als Spalten in eine Matrix $A$ schreiben\n2. $A$ in Zeilenstufenform bringen\n3. $\\text{rang}(A)$ = Anzahl der Vektoren → linear unabhängig\n4. sonst (freie Variable in $Ax = O$) → linear abhängig',
     },
     {
       term: 'Lineare Abhängigkeit erkennen',
@@ -237,12 +237,12 @@ window.DECKS.push({
     {
       term: 'Matrixaddition und Skalarmultiplikation',
       def: '- **Summe** $A + B$: eintragsweise addieren (gleiche Größe nötig)\n- **Skalarmultiplikation** $\\lambda A$: jeden Eintrag mit $\\lambda$ multiplizieren\n\n$-A := (-1) A$, $\\;A - B := A + (-B)$.',
-      calc: '- Größen prüfen (bei $A + B$ gleich)\n- zuerst jeden Eintrag mit dem Skalar multiplizieren, dann eintragsweise addieren\n\n$$\\begin{aligned} &2\\begin{pmatrix} 1 & 0 \\\\ 2 & -1 \\end{pmatrix} + \\begin{pmatrix} 0 & 3 \\\\ 1 & 1 \\end{pmatrix} \\\\ = &\\begin{pmatrix} 2 & 0 \\\\ 4 & -2 \\end{pmatrix} + \\begin{pmatrix} 0 & 3 \\\\ 1 & 1 \\end{pmatrix} = \\begin{pmatrix} 2 & 3 \\\\ 5 & -1 \\end{pmatrix} \\end{aligned}$$',
+      calc: '1. Größen prüfen (bei $A + B$ gleich)\n2. zuerst jeden Eintrag mit dem Skalar multiplizieren, dann eintragsweise addieren\n\n$$\\begin{aligned} &2\\begin{pmatrix} 1 & 0 \\\\ 2 & -1 \\end{pmatrix} + \\begin{pmatrix} 0 & 3 \\\\ 1 & 1 \\end{pmatrix} \\\\ = &\\begin{pmatrix} 2 & 0 \\\\ 4 & -2 \\end{pmatrix} + \\begin{pmatrix} 0 & 3 \\\\ 1 & 1 \\end{pmatrix} = \\begin{pmatrix} 2 & 3 \\\\ 5 & -1 \\end{pmatrix} \\end{aligned}$$',
     },
     {
       term: 'Matrizenmultiplikation',
       def: '$A \\in \\mathbb{R}^{m \\times p}$, $B \\in \\mathbb{R}^{p \\times n}$: $$c_{i,j} = \\sum_{k=1}^{p} a_{i,k}\\, b_{k,j}$$\n- nur definiert, wenn #Spalten von $A$ = #Zeilen von $B$\n- im Allgemeinen $AB \\neq BA$',
-      calc: '- prüfen: #Spalten von $A$ = #Zeilen von $B$\n- Ergebnis hat #Zeilen von $A$ und #Spalten von $B$\n- Eintrag $(i, j)$ = Zeile $i$ von $A$ mal Spalte $j$ von $B$ (Skalarprodukt)',
+      calc: '1. prüfen: #Spalten von $A$ = #Zeilen von $B$\n2. Ergebnis hat #Zeilen von $A$ und #Spalten von $B$\n3. Eintrag $(i, j)$ = Zeile $i$ von $A$ mal Spalte $j$ von $B$ (Skalarprodukt)',
       more: 'Eintrag $c_{i,j}$ = Skalarprodukt von Zeile $i$ von $A$ mit Spalte $j$ von $B$. $$\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}\\begin{pmatrix} 5 \\\\ 6 \\end{pmatrix} = \\begin{pmatrix} 1 \\cdot 5 + 2 \\cdot 6 \\\\ 3 \\cdot 5 + 4 \\cdot 6 \\end{pmatrix} = \\begin{pmatrix} 17 \\\\ 39 \\end{pmatrix}$$',
       moreLabel: 'Beispiel',
     },
@@ -253,7 +253,7 @@ window.DECKS.push({
     {
       term: 'Elementare Matrizen',
       def: 'Einheitsmatrix mit einer kleinen Änderung ($\\lambda \\neq 0$). Multiplikation von links mit $A$ bewirkt eine Zeilenumformung:\n- Zeilen $i$ und $j$ getauscht → vertauscht Zeilen $i$ und $j$ von $A$\n- $\\lambda$ an Stelle $(i,i)$ → multipliziert Zeile $i$ mit $\\lambda$\n- $\\lambda$ an Stelle $(i,j)$ → addiert das $\\lambda$-fache von Zeile $j$ zu Zeile $i$',
-      calc: '- die gewünschte Zeilenumformung auf die Einheitsmatrix $I$ anwenden → $E$\n- $EA$ führt dieselbe Umformung an $A$ aus\n- Inverse: Umformung rückgängig machen ($\\lambda \\to -\\lambda$ bei Addition, $\\lambda \\to \\frac{1}{\\lambda}$ bei Multiplikation, Tausch bleibt Tausch)\n\n**Beispiel** „Zeile 2 minus 3 · Zeile 1“ im $\\mathbb{R}^{2 \\times 2}$:\n$$E = \\begin{pmatrix} 1 & 0 \\\\ -3 & 1 \\end{pmatrix}$$ $$E^{-1} = \\begin{pmatrix} 1 & 0 \\\\ 3 & 1 \\end{pmatrix}$$',
+      calc: '1. die gewünschte Zeilenumformung auf die Einheitsmatrix $I$ anwenden → $E$\n2. $EA$ führt dieselbe Umformung an $A$ aus\n3. Inverse: Umformung rückgängig machen ($\\lambda \\to -\\lambda$ bei Addition, $\\lambda \\to \\frac{1}{\\lambda}$ bei Multiplikation, Tausch bleibt Tausch)\n\n**Beispiel** „Zeile 2 minus 3 · Zeile 1“ im $\\mathbb{R}^{2 \\times 2}$:\n$$E = \\begin{pmatrix} 1 & 0 \\\\ -3 & 1 \\end{pmatrix}$$ $$E^{-1} = \\begin{pmatrix} 1 & 0 \\\\ 3 & 1 \\end{pmatrix}$$',
     },
 
     { chapter: '10 Matrix-Algebra' },
@@ -272,7 +272,7 @@ window.DECKS.push({
     {
       term: 'Transponierte',
       def: '$A^{\\mathrm{T}}$: Zeilen und Spalten vertauscht; aus $(m \\times n)$ wird $(n \\times m)$.',
-      calc: '- Zeile 1 wird Spalte 1, Zeile 2 wird Spalte 2, …\n- also Eintrag $a_{i,j}$ an Position $(j, i)$ schreiben',
+      calc: '1. Zeile 1 wird Spalte 1, Zeile 2 wird Spalte 2, …\n2. also Eintrag $a_{i,j}$ an Position $(j, i)$ schreiben',
       more: '- $(A^{\\mathrm{T}})^{\\mathrm{T}} = A$\n- $(A + B)^{\\mathrm{T}} = A^{\\mathrm{T}} + B^{\\mathrm{T}}$\n- $(\\lambda A)^{\\mathrm{T}} = \\lambda A^{\\mathrm{T}}$\n- $(AB)^{\\mathrm{T}} = B^{\\mathrm{T}} A^{\\mathrm{T}}$ (Reihenfolge dreht sich um!)',
       moreLabel: 'Rechenregeln',
     },
@@ -283,24 +283,24 @@ window.DECKS.push({
     {
       term: 'Matrixpotenzen',
       def: '$A^k = A \\cdot A \\cdots A$ ($k$-mal), $A^0 = I$.\n- $A^p A^q = A^{p+q}$\n- $(A^p)^q = A^{pq}$\n- $(A^p)^{\\mathrm{T}} = (A^{\\mathrm{T}})^p$',
-      calc: '- $A^2$, $A^3$ ausrechnen und ein Muster erkennen\n- Muster per Induktion beweisen\n- Diagonalmatrix: einfach jeden Diagonaleintrag potenzieren\n\n$A = \\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix}$: $A^2 = \\begin{pmatrix} 1 & 2 \\\\ 0 & 1 \\end{pmatrix}$, $A^3 = \\begin{pmatrix} 1 & 3 \\\\ 0 & 1 \\end{pmatrix}$ → $A^k = \\begin{pmatrix} 1 & k \\\\ 0 & 1 \\end{pmatrix}$',
+      calc: '1. $A^2$, $A^3$ ausrechnen und ein Muster erkennen\n2. Muster per Induktion beweisen\n3. Diagonalmatrix: einfach jeden Diagonaleintrag potenzieren\n\n$A = \\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix}$: $A^2 = \\begin{pmatrix} 1 & 2 \\\\ 0 & 1 \\end{pmatrix}$, $A^3 = \\begin{pmatrix} 1 & 3 \\\\ 0 & 1 \\end{pmatrix}$ → $A^k = \\begin{pmatrix} 1 & k \\\\ 0 & 1 \\end{pmatrix}$',
     },
 
     { chapter: '11 Inverse Matrizen' },
     {
       term: 'Inverse Matrix',
       def: 'Gibt es zu $A \\in \\mathbb{R}^{n \\times n}$ ein $A^{-1}$ mit $AA^{-1} = A^{-1}A = I$, heißt $A$ invertierbar.\n- die Inverse ist eindeutig\n- elementare Matrizen sind invertierbar (Inverse wieder elementar)',
-      calc: '- $(A \\mid I)$ aufschreiben\n- Zeilenumformungen, bis links $I$ steht\n- rechts steht $A^{-1}$: $(I \\mid A^{-1})$\n- entsteht links eine Nullzeile → $A$ nicht invertierbar\n\nKontrolle: $AA^{-1} = I$.',
+      calc: '1. $(A \\mid I)$ aufschreiben\n2. Zeilenumformungen, bis links $I$ steht\n3. rechts steht $A^{-1}$: $(I \\mid A^{-1})$\n4. entsteht links eine Nullzeile → $A$ nicht invertierbar\n\nKontrolle: $AA^{-1} = I$.',
     },
     {
       term: 'LGS mit invertierbarer Matrix',
       def: '**In Worten:** Ist die Koeffizientenmatrix invertierbar, hat das LGS genau eine Lösung, nämlich $A^{-1} b$.\n\n**Formal:** $$\\begin{aligned} &A \\text{ invertierbar} \\\\ \\Rightarrow\\ &Ax = b \\text{ hat genau die Lösung } x = A^{-1} b \\end{aligned}$$',
-      calc: '- $A^{-1}$ berechnen (bei $2 \\times 2$ mit der Formel)\n- $x = A^{-1} b$ ausmultiplizieren\n- lohnt sich bei mehreren rechten Seiten $b$; sonst ist Gauß schneller\n\n**Beispiel:** $\\begin{pmatrix} 2 & 1 \\\\ 1 & 1 \\end{pmatrix} x = \\begin{pmatrix} 3 \\\\ 2 \\end{pmatrix}$: $A^{-1} = \\begin{pmatrix} 1 & -1 \\\\ -1 & 2 \\end{pmatrix}$, $x = \\begin{pmatrix} 3 - 2 \\\\ -3 + 4 \\end{pmatrix} = \\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix}$',
+      calc: '1. $A^{-1}$ berechnen (bei $2 \\times 2$ mit der Formel)\n2. $x = A^{-1} b$ ausmultiplizieren\n3. lohnt sich bei mehreren rechten Seiten $b$; sonst ist Gauß schneller\n\n**Beispiel:** $\\begin{pmatrix} 2 & 1 \\\\ 1 & 1 \\end{pmatrix} x = \\begin{pmatrix} 3 \\\\ 2 \\end{pmatrix}$: $A^{-1} = \\begin{pmatrix} 1 & -1 \\\\ -1 & 2 \\end{pmatrix}$, $x = \\begin{pmatrix} 3 - 2 \\\\ -3 + 4 \\end{pmatrix} = \\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix}$',
     },
     {
       term: 'Inverse einer 2×2-Matrix',
       def: 'Für $ad - bc \\neq 0$: $$\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}^{-1} = \\frac{1}{ad - bc}\\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix}$$',
-      calc: '- $ad - bc$ berechnen; ist es 0 → nicht invertierbar\n- $a$ und $d$ vertauschen\n- bei $b$ und $c$ das Vorzeichen wechseln\n- durch $ad - bc$ teilen\n- Probe: $AA^{-1} = I$\n\n$$\\begin{aligned} \\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}^{-1} &= \\frac{1}{4 - 6}\\begin{pmatrix} 4 & -2 \\\\ -3 & 1 \\end{pmatrix} \\\\ &= \\begin{pmatrix} -2 & 1 \\\\ \\frac32 & -\\frac12 \\end{pmatrix} \\end{aligned}$$',
+      calc: '1. $ad - bc$ berechnen; ist es 0 → nicht invertierbar\n2. $a$ und $d$ vertauschen\n3. bei $b$ und $c$ das Vorzeichen wechseln\n4. durch $ad - bc$ teilen\n5. Probe: $AA^{-1} = I$\n\n$$\\begin{aligned} \\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}^{-1} &= \\frac{1}{4 - 6}\\begin{pmatrix} 4 & -2 \\\\ -3 & 1 \\end{pmatrix} \\\\ &= \\begin{pmatrix} -2 & 1 \\\\ \\frac32 & -\\frac12 \\end{pmatrix} \\end{aligned}$$',
     },
     {
       term: 'Rechenregeln Inverse',
@@ -319,7 +319,7 @@ window.DECKS.push({
     {
       term: 'Lineares Erzeugnis (Span)',
       def: '$\\text{span}(\\{v^1, \\ldots, v^k\\})$: Menge aller Linearkombinationen von $v^1, \\ldots, v^k$. Ist immer ein Unterraum.',
-      calc: 'Liegt $b$ in $\\text{span}(\\{v^1, \\ldots, v^k\\})$?\n- Ansatz $\\lambda_1 v^1 + \\dots + \\lambda_k v^k = b$\n- als LGS mit den Spalten $v^1, \\ldots, v^k$ schreiben und mit Gauß lösen\n- lösbar ⇔ $b$ liegt im Span\n\n**Beispiel:** $v^1 = (1, 1, 0)$, $v^2 = (0, 1, 1)$, $b = (1, 3, 2)$:\n- $\\lambda_1 = 1$, $\\lambda_1 + \\lambda_2 = 3$, $\\lambda_2 = 2$ → widerspruchsfrei\n- $b = v^1 + 2v^2 \\in \\text{span}$',
+      calc: 'Liegt $b$ in $\\text{span}(\\{v^1, \\ldots, v^k\\})$?\n1. Ansatz $\\lambda_1 v^1 + \\dots + \\lambda_k v^k = b$\n2. als LGS mit den Spalten $v^1, \\ldots, v^k$ schreiben und mit Gauß lösen\n3. lösbar ⇔ $b$ liegt im Span\n\n**Beispiel:** $v^1 = (1, 1, 0)$, $v^2 = (0, 1, 1)$, $b = (1, 3, 2)$:\n- $\\lambda_1 = 1$, $\\lambda_1 + \\lambda_2 = 3$, $\\lambda_2 = 2$ → widerspruchsfrei\n- $b = v^1 + 2v^2 \\in \\text{span}$',
     },
     {
       term: 'Lösbarkeit über den Span',
@@ -328,17 +328,17 @@ window.DECKS.push({
     {
       term: 'Unterraum',
       def: '$U \\subseteq \\mathbb{R}^n$ mit:\n- $O \\in U$\n- $v, w \\in U \\Rightarrow v + w \\in U$\n- $v \\in U$, $\\lambda \\in \\mathbb{R} \\Rightarrow \\lambda v \\in U$',
-      calc: 'Unterraum-Nachweis:\n- $O \\in U$ prüfen – fehlt der Nullvektor, ist $U$ kein Unterraum\n- $v, w \\in U$ allgemein ansetzen und zeigen: $v + w$ erfüllt die Bedingung von $U$\n- $\\lambda v$ erfüllt die Bedingung\n- zum Widerlegen genügt ein konkretes Gegenbeispiel\n\n**Beispiel:** $U = \\{x \\in \\mathbb{R}^3 : x_1 + x_2 = x_3\\}$: $O \\in U$; $(v_1 + w_1) + (v_2 + w_2) = v_3 + w_3$; $\\lambda v_1 + \\lambda v_2 = \\lambda v_3$ → Unterraum. $\\{x : x_1 + x_2 = 1\\}$: $O \\notin U$ → kein Unterraum.',
+      calc: 'Unterraum-Nachweis:\n1. $O \\in U$ prüfen – fehlt der Nullvektor, ist $U$ kein Unterraum\n2. $v, w \\in U$ allgemein ansetzen und zeigen: $v + w$ erfüllt die Bedingung von $U$\n3. $\\lambda v$ erfüllt die Bedingung\n4. zum Widerlegen genügt ein konkretes Gegenbeispiel\n\n**Beispiel:** $$U = \\{x \\in \\mathbb{R}^3 : x_1 + x_2 = x_3\\}$$ $O \\in U$; $$(v_1 + w_1) + (v_2 + w_2) = v_3 + w_3;$$ $\\lambda v_1 + \\lambda v_2 = \\lambda v_3$ → Unterraum. $\\{x : x_1 + x_2 = 1\\}$: $O \\notin U$ → kein Unterraum.',
     },
     {
       term: 'Kern',
       def: '$\\text{kern}(A) = \\{x \\in \\mathbb{R}^n : Ax = O\\}$ – die Lösungsmenge des homogenen LGS. Ist ein Unterraum von $\\mathbb{R}^n$.',
-      calc: '- $(A \\mid O)$ in strenge Zeilenstufenform bringen\n- freie Variablen als Parameter $t_1, t_2, \\ldots$ setzen\n- führende Variablen durch die Parameter ausdrücken\n- $x$ als $t_1 v^1 + t_2 v^2 + \\dots$ schreiben → $v^1, v^2, \\ldots$ sind eine Basis des Kerns\n\n$\\dim(\\text{kern}(A))$ = Anzahl freier Variablen.',
+      calc: '1. $(A \\mid O)$ in strenge Zeilenstufenform bringen\n2. freie Variablen als Parameter $t_1, t_2, \\ldots$ setzen\n3. führende Variablen durch die Parameter ausdrücken\n4. $x$ als $t_1 v^1 + t_2 v^2 + \\dots$ schreiben → $v^1, v^2, \\ldots$ sind eine Basis des Kerns\n\n$\\dim(\\text{kern}(A))$ = Anzahl freier Variablen.',
     },
     {
       term: 'Struktur der Lösungsmenge',
       def: '**In Worten:** Kennt man eine Lösung, erhält man alle Lösungen, indem man die Lösungen des homogenen Systems dazu addiert: Lösungsmenge = spezielle Lösung + Kern.\n\n**Formal:** $$\\begin{aligned} &Ax\' = b \\\\ \\Rightarrow\\ &\\{x : Ax = b\\} = \\{x\' + x^0 : x^0 \\in \\text{kern}(A)\\} \\end{aligned}$$',
-      calc: '- eine spezielle Lösung $x\'$ von $Ax = b$ bestimmen\n- Kern von $A$ bestimmen (homogenes LGS)\n- Lösungsmenge $= \\{x\' + x^0 : x^0 \\in \\text{kern}(A)\\}$',
+      calc: '1. eine spezielle Lösung $x\'$ von $Ax = b$ bestimmen\n2. Kern von $A$ bestimmen (homogenes LGS)\n3. Lösungsmenge $$= \\{x\' + x^0 : x^0 \\in \\text{kern}(A)\\}$$',
     },
     {
       term: 'Spaltenraum und Zeilenraum',
@@ -348,19 +348,19 @@ window.DECKS.push({
     {
       term: 'Basis',
       def: 'Liste $v^1, \\ldots, v^k$ in einem Unterraum $U$ mit:\n- $v^1, \\ldots, v^k$ linear unabhängig\n- $\\text{span}(\\{v^1, \\ldots, v^k\\}) = U$\n\nJeder Unterraum hat eine Basis; alle Basen sind gleich lang.',
-      calc: 'Basis von $\\text{span}(\\{v^1, \\ldots, v^k\\})$:\n- Vektoren als Spalten in eine Matrix schreiben\n- in Zeilenstufenform bringen\n- Spalten mit führendem Eintrag merken\n- die zugehörigen ursprünglichen Vektoren bilden eine Basis',
+      calc: 'Basis von $\\text{span}(\\{v^1, \\ldots, v^k\\})$:\n1. Vektoren als Spalten in eine Matrix schreiben\n2. in Zeilenstufenform bringen\n3. Spalten mit führendem Eintrag merken\n4. die zugehörigen ursprünglichen Vektoren bilden eine Basis',
     },
 
     { chapter: '13 Rangsatz' },
     {
       term: 'Dimension',
       def: '$\\dim(U)$: Anzahl der Vektoren in einer Basis von $U$.\n\n$\\dim(\\text{kern}(A))$ = Anzahl der freien Variablen.',
-      calc: '- Basis des Unterraums bestimmen\n- Basisvektoren zählen\n\nFür Matrizen: $\\dim(\\text{col}(A)) = \\text{rang}(A)$, $\\;\\dim(\\text{kern}(A)) = n - \\text{rang}(A)$.',
+      calc: '1. Basis des Unterraums bestimmen\n2. Basisvektoren zählen\n\nFür Matrizen: $$\\dim(\\text{col}(A)) = \\text{rang}(A),$$ $$\\;\\dim(\\text{kern}(A)) = n - \\text{rang}(A)$$',
     },
     {
       term: 'Rangsatz',
       def: '**In Worten:** Rang und Dimension des Kerns einer Matrix ergeben zusammen die Anzahl ihrer Spalten.\n\n**Formal:** Für jedes $A \\in \\mathbb{R}^{m \\times n}$: $$\\text{rang}(A) + \\dim(\\text{kern}(A)) = n$$',
-      calc: '- $A$ in Zeilenstufenform bringen\n- $\\text{rang}(A)$ = Anzahl Nicht-Nullzeilen\n- $\\dim(\\text{kern}(A)) = n - \\text{rang}(A)$ mit $n$ = Anzahl **Spalten**\n\n**Beispiel:** $A \\in \\mathbb{R}^{3 \\times 5}$ mit $\\text{rang}(A) = 2$ → $\\dim(\\text{kern}(A)) = 5 - 2 = 3$ (drei freie Variablen)',
+      calc: '1. $A$ in Zeilenstufenform bringen\n2. $\\text{rang}(A)$ = Anzahl Nicht-Nullzeilen\n3. $\\dim(\\text{kern}(A)) = n - \\text{rang}(A)$ mit $n$ = Anzahl **Spalten**\n\n**Beispiel:** $A \\in \\mathbb{R}^{3 \\times 5}$ mit $\\text{rang}(A) = 2$ → $$\\dim(\\text{kern}(A)) = 5 - 2 = 3$$ (drei freie Variablen)',
     },
     {
       term: 'Zeilenrang = Spaltenrang',
@@ -371,7 +371,7 @@ window.DECKS.push({
     {
       term: 'Lineare Abbildung',
       def: '$f : \\mathbb{R}^n \\to \\mathbb{R}^m$ mit:\n- $f(v + w) = f(v) + f(w)$\n- $f(\\lambda v) = \\lambda f(v)$\n\nFolgt immer: $f(O) = O$.',
-      calc: 'Linearität prüfen:\n- $f(O) = O$? Sonst sofort nicht linear\n- $f(v + w)$ und $f(v) + f(w)$ allgemein ausrechnen und vergleichen\n- $f(\\lambda v)$ und $\\lambda f(v)$ vergleichen\n- Terme wie $x_1 x_2$, $x_1^2$, $|x_1|$ oder Konstanten zerstören die Linearität\n\n**Beispiel:** $f(x) = (x_1 + 2x_2,\\ 3x_1)$ ist linear; $g(x) = (x_1 + 1,\\ x_2)$ nicht, da $g(O) = (1, 0) \\neq O$',
+      calc: 'Linearität prüfen:\n1. $f(O) = O$? Sonst sofort nicht linear\n2. $f(v + w)$ und $f(v) + f(w)$ allgemein ausrechnen und vergleichen\n3. $f(\\lambda v)$ und $\\lambda f(v)$ vergleichen\n4. Terme wie $x_1 x_2$, $x_1^2$, $|x_1|$ oder Konstanten zerstören die Linearität\n\n**Beispiel:** $f(x) = (x_1 + 2x_2,\\ 3x_1)$ ist linear; $g(x) = (x_1 + 1,\\ x_2)$ nicht, da $g(O) = (1, 0) \\neq O$',
     },
     {
       term: 'Matrizen und lineare Abbildungen',
@@ -380,11 +380,11 @@ window.DECKS.push({
     {
       term: 'Abbildungsmatrix',
       def: '$[f] \\in \\mathbb{R}^{m \\times n}$: die Matrix mit $f(x) = [f]\\,x$. Ihre Spalten sind die Bilder der Einheitsvektoren: $f(e_1), \\ldots, f(e_n)$.',
-      calc: '- $f(e_1), \\ldots, f(e_n)$ berechnen\n- diese Vektoren als Spalten nebeneinanderschreiben → $[f]$',
+      calc: '1. $f(e_1), \\ldots, f(e_n)$ berechnen\n2. diese Vektoren als Spalten nebeneinanderschreiben → $[f]$',
     },
     {
       term: 'Kern und Bild einer linearen Abbildung',
-      def: '- **Kern** $\\text{kern}(f) = \\text{kern}([f])$\n- **Bild** $\\text{im}(f) = \\text{col}([f])$',
+      def: '- **Kern** $$\\text{kern}(f) = \\text{kern}([f])$$\n- **Bild** $\\text{im}(f) = \\text{col}([f])$',
       calc: '- Abbildungsmatrix $[f]$ aufstellen (Spalten = Bilder der Einheitsvektoren)\n- **Kern:** $[f]\\,x = O$ mit Gauß lösen, freie Variablen als Parameter → Basis\n- **Bild:** Spalten von $[f]$ an den Pivot-Positionen der Zeilenstufenform bilden eine Basis\n- Probe: $\\dim \\text{kern} + \\dim \\text{im} = n$\n\n**Beispiel:** $[f] = \\begin{pmatrix} 1 & 2 \\\\ 2 & 4 \\end{pmatrix} \\to \\begin{pmatrix} 1 & 2 \\\\ 0 & 0 \\end{pmatrix}$: $\\text{kern}(f) = \\text{span}\\{(-2, 1)\\}$, $\\text{im}(f) = \\text{span}\\{(1, 2)\\}$, $1 + 1 = 2$',
     },
     {
@@ -395,12 +395,12 @@ window.DECKS.push({
     {
       term: 'Festlegung durch eine Basis',
       def: '**In Worten:** Eine lineare Abbildung ist durch ihre Werte auf einer Basis vollständig festgelegt.\n\n**Formal:** Ist $b^1, \\ldots, b^n$ eine Basis: $$\\begin{aligned} &f, g \\text{ linear},\\ f(b^i) = g(b^i) \\ (i = 1, \\ldots, n) \\\\ \\Rightarrow\\ &f(v) = g(v) \\text{ für alle } v \\end{aligned}$$',
-      calc: '$f(v)$ aus den Werten auf einer Basis berechnen:\n- $v = \\mu_1 b^1 + \\dots + \\mu_n b^n$ schreiben (LGS für die $\\mu_i$)\n- Linearität: $f(v) = \\mu_1 f(b^1) + \\dots + \\mu_n f(b^n)$\n\n**Beispiel:** $f(1, 1) = (3, 0)$, $f(1, -1) = (1, 2)$, gesucht $f(2, 0)$:\n- $(2, 0) = (1, 1) + (1, -1)$\n- $f(2, 0) = (3, 0) + (1, 2) = (4, 2)$',
+      calc: '$f(v)$ aus den Werten auf einer Basis berechnen:\n1. $v = \\mu_1 b^1 + \\dots + \\mu_n b^n$ schreiben (LGS für die $\\mu_i$)\n2. Linearität: $$f(v) = \\mu_1 f(b^1) + \\dots + \\mu_n f(b^n)$$\n\n**Beispiel:** $f(1, 1) = (3, 0)$, $f(1, -1) = (1, 2)$, gesucht $f(2, 0)$:\n- $(2, 0) = (1, 1) + (1, -1)$\n- $f(2, 0) = (3, 0) + (1, 2) = (4, 2)$',
     },
 
     {
       term: 'Bild',
-      calc: '- Abbildungsmatrix $[f]$ aufstellen (Spalten $f(e_1), \\ldots, f(e_n)$)\n- $[f]$ in Zeilenstufenform bringen\n- Spalten mit führendem Eintrag merken\n- die zugehörigen Spalten der **ursprünglichen** Matrix sind eine Basis von $\\text{im}(f)$\n\n$\\dim(\\text{im}(f)) = \\text{rang}([f])$.',
+      calc: '1. Abbildungsmatrix $[f]$ aufstellen (Spalten $f(e_1), \\ldots, f(e_n)$)\n2. $[f]$ in Zeilenstufenform bringen\n3. Spalten mit führendem Eintrag merken\n4. die zugehörigen Spalten der **ursprünglichen** Matrix sind eine Basis von $\\text{im}(f)$\n\n$\\dim(\\text{im}(f)) = \\text{rang}([f])$.',
     },
 
     { chapter: '15 Basiswechsel' },
@@ -411,12 +411,12 @@ window.DECKS.push({
     {
       term: 'Koordinaten bezüglich einer Basis',
       def: 'Aus $v = \\mu_1 b^1 + \\dots + \\mu_k b^k$: $[v]_B = (\\mu_1, \\ldots, \\mu_k)^{\\mathrm{T}}$.\n\nBilden die Spalten von $B$ eine Basis von $\\mathbb{R}^n$: $[v]_B = B^{-1} v$.',
-      calc: '- Basisvektoren als Spalten in $B$ schreiben\n- LGS $B\\,y = v$ lösen (oder $y = B^{-1} v$)\n- Lösung $y$ = $[v]_B$',
+      calc: '1. Basisvektoren als Spalten in $B$ schreiben\n2. LGS $B\\,y = v$ lösen (oder $y = B^{-1} v$)\n3. Lösung $y$ = $[v]_B$',
     },
     {
       term: 'Abbildungsmatrix bezüglich einer Basis',
-      def: '$[f]_B$ hat die Spalten $[f(b^1)]_B, \\ldots, [f(b^n)]_B$. Berechnung: $$[f]_B = B^{-1}\\,[f]\\,B$$\n- es gilt $[f]_B\\,[x]_B = [f(x)]_B$',
-      calc: '- $[f]$ aufstellen\n- $B$ aus den Basisvektoren als Spalten bilden\n- $B^{-1}$ berechnen\n- $[f]_B = B^{-1}\\,[f]\\,B$ ausmultiplizieren',
+      def: '$[f]_B$ hat die Spalten $$[f(b^1)]_B, \\ldots, [f(b^n)]_B$$ Berechnung: $$[f]_B = B^{-1}\\,[f]\\,B$$\n- es gilt $[f]_B\\,[x]_B = [f(x)]_B$',
+      calc: '1. $[f]$ aufstellen\n2. $B$ aus den Basisvektoren als Spalten bilden\n3. $B^{-1}$ berechnen\n4. $[f]_B = B^{-1}\\,[f]\\,B$ ausmultiplizieren',
     },
     {
       term: 'Ziel des Basiswechsels',
@@ -427,17 +427,17 @@ window.DECKS.push({
     {
       term: 'Markov-Kette (Autovermietung)',
       def: 'Verteilung $x$ der Autos auf die Standorte A, B, C; die Übergangsmatrix $A$ enthält, welcher Anteil von wo nach wo fährt.\n- nach einem Tag: $Ax$\n- nach $k$ Tagen: $A^k x$',
-      calc: '- Übergangsmatrix aufstellen: Spalte $j$ = Anteile, die von Standort $j$ zu den Standorten gehen\n- Startverteilung $x$ als Spaltenvektor\n- nach $k$ Tagen: $A^k x$ ausrechnen',
+      calc: '1. Übergangsmatrix aufstellen: Spalte $j$ = Anteile, die von Standort $j$ zu den Standorten gehen\n2. Startverteilung $x$ als Spaltenvektor\n3. nach $k$ Tagen: $A^k x$ ausrechnen',
     },
     {
       term: 'Potenzen per Basiswechsel',
       def: 'Für invertierbares $B$: $$A^k = B\\,([A]_B)^k\\,B^{-1}$$ Ist $[A]_B$ einfach (z. B. Diagonalmatrix), lässt sich $A^k$ für große $k$ leicht berechnen.',
-      calc: '- Basis $B$ finden, in der $[A]_B = B^{-1} A B$ einfach ist (z. B. Diagonalmatrix)\n- $([A]_B)^k$ berechnen (bei Diagonalmatrix: Diagonaleinträge hoch $k$)\n- zurückrechnen: $A^k = B\\,([A]_B)^k\\,B^{-1}$',
+      calc: '1. Basis $B$ finden, in der $[A]_B = B^{-1} A B$ einfach ist (z. B. Diagonalmatrix)\n2. $([A]_B)^k$ berechnen (bei Diagonalmatrix: Diagonaleinträge hoch $k$)\n3. zurückrechnen: $A^k = B\\,([A]_B)^k\\,B^{-1}$',
     },
     {
       term: 'Grenzverteilung',
       def: 'Für große $k$ konvergiert $A^k x$ gegen eine feste Verteilung – im Beispiel $(\\tfrac{1}{5}, \\tfrac{2}{5}, \\tfrac{2}{5})^{\\mathrm{T}}$.\n- alle Spalten von $\\lim A^k$ sind gleich\n- daher landet jede Startverteilung (z. B. $(\\tfrac13, \\tfrac13, \\tfrac13)^{\\mathrm{T}}$) bei derselben Verteilung',
-      calc: '- konvergiert $A^k x \\to x^*$, folgt aus $A^{k+1}x = A(A^k x)$: $Ax^* = x^*$\n- LGS $(I - A)\\,x^* = O$ lösen (Eigenvektor zum Eigenwert 1)\n- so skalieren, dass die Summe der Einträge 1 ist (Verteilung)\n\n**Beispiel:** $A = \\begin{pmatrix} 0{,}9 & 0{,}2 \\\\ 0{,}1 & 0{,}8 \\end{pmatrix}$: $(I - A)x = O$ ⇔ $0{,}1x_1 = 0{,}2x_2$ → $x_1 = 2x_2$ → $x^* = \\left(\\frac23, \\frac13\\right)^{\\mathrm{T}}$',
+      calc: '1. konvergiert $A^k x \\to x^*$, folgt aus $A^{k+1}x = A(A^k x)$: $Ax^* = x^*$\n2. LGS $(I - A)\\,x^* = O$ lösen (Eigenvektor zum Eigenwert 1)\n3. so skalieren, dass die Summe der Einträge 1 ist (Verteilung)\n\n**Beispiel:** $A = \\begin{pmatrix} 0{,}9 & 0{,}2 \\\\ 0{,}1 & 0{,}8 \\end{pmatrix}$: $(I - A)x = O$ ⇔ $0{,}1x_1 = 0{,}2x_2$ → $x_1 = 2x_2$ → $x^* = \\left(\\frac23, \\frac13\\right)^{\\mathrm{T}}$',
     },
     {
       term: 'Markov-Kette (Autovermietung)',
@@ -452,17 +452,17 @@ window.DECKS.push({
     {
       term: 'Diagonalisierbar ⇔ Basis aus Eigenvektoren',
       def: '**In Worten:** Eine lineare Abbildung ist genau dann diagonalisierbar, wenn es eine Basis aus Eigenvektoren gibt. Die Diagonaleinträge sind dann die Eigenwerte.\n\n**Formal:**\n- für invertierbares $B$ mit Spalten $b_1, \\dots, b_n$ gilt: $B^{-1}[f]B$ ist Diagonalmatrix $\\Leftrightarrow$ $f(b_i) = \\lambda_i b_i$ für geeignete $\\lambda_1, \\dots, \\lambda_n \\in \\mathbb{R}$\n- $f$ ist diagonalisierbar $\\Leftrightarrow$ es gibt eine Basis $b_1, \\dots, b_n$ mit $f(b_i) = \\lambda_i b_i$\n- für Matrizen: $A$ diagonalisierbar $\\Leftrightarrow$ es gibt eine Basis mit $Ab_i = \\lambda_i b_i$\n- die Diagonaleinträge von $B^{-1}AB$ sind dann $\\lambda_1, \\dots, \\lambda_n$',
-      calc: '- Eigenwerte $\\lambda_i$ von $A$ bestimmen\n- zu jedem $\\lambda_i$ Eigenvektoren bestimmen\n- gibt es $n$ linear unabhängige Eigenvektoren $b_1, \\dots, b_n$: als Spalten in $B$ schreiben\n- dann ist $B^{-1}AB = \\mathrm{diag}(\\lambda_1, \\dots, \\lambda_n)$',
+      calc: '1. Eigenwerte $\\lambda_i$ von $A$ bestimmen\n2. zu jedem $\\lambda_i$ Eigenvektoren bestimmen\n3. gibt es $n$ linear unabhängige Eigenvektoren $b_1, \\dots, b_n$: als Spalten in $B$ schreiben\n4. dann ist $$B^{-1}AB = \\mathrm{diag}(\\lambda_1, \\dots, \\lambda_n)$$',
     },
     {
       term: 'Eigenwert, Eigenvektor',
       def: '- $\\lambda \\in \\mathbb{R}$ ist Eigenwert von $A \\in \\mathbb{R}^{n \\times n}$, falls es $v \\in \\mathbb{R}^n \\setminus \\{O\\}$ gibt mit $$Av = \\lambda v$$\n- $v$ heißt dann Eigenvektor von $A$ zum Eigenwert $\\lambda$\n- der Nullvektor ist nie Eigenvektor',
-      calc: '- prüfen, ob $v$ Eigenvektor ist: $Av$ ausrechnen\n- ist $Av$ ein Vielfaches $\\lambda v$ von $v$ (und $v \\neq O$), ist $v$ Eigenvektor zum Eigenwert $\\lambda$\n- Beispiel: $\\begin{pmatrix} 2 & 1 \\\\ 1 & 2 \\end{pmatrix}\\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix} = \\begin{pmatrix} 3 \\\\ 3 \\end{pmatrix} = 3\\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix}$ → Eigenwert $3$',
+      calc: '1. prüfen, ob $v$ Eigenvektor ist: $Av$ ausrechnen\n2. ist $Av$ ein Vielfaches $\\lambda v$ von $v$ (und $v \\neq O$), ist $v$ Eigenvektor zum Eigenwert $\\lambda$\n3. Beispiel: $$\\begin{pmatrix} 2 & 1 \\\\ 1 & 2 \\end{pmatrix}\\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix} = \\begin{pmatrix} 3 \\\\ 3 \\end{pmatrix} = 3\\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix}$$ → Eigenwert $3$',
     },
     {
       term: 'Eigenwert über LGS',
       def: '**In Worten:** $\\lambda$ ist genau dann ein Eigenwert, wenn das homogene LGS mit der Matrix $\\lambda I - A$ eine Lösung $\\neq O$ hat. Diese Lösungen sind genau die Eigenvektoren.\n\n**Formal:** $$\\begin{aligned} &\\lambda \\text{ Eigenwert von } A \\\\ \\Leftrightarrow\\ &\\exists x \\neq O: (\\lambda I - A)x = O \\end{aligned}$$\n- die Lösungen $x \\neq O$ sind genau die Eigenvektoren zu $\\lambda$',
-      calc: '- $\\lambda I - A$ aufstellen\n- LGS $(\\lambda I - A)x = O$ mit Gauß lösen\n- freie Variablen als Parameter → alle Lösungen $\\neq O$ sind Eigenvektoren',
+      calc: '1. $\\lambda I - A$ aufstellen\n2. LGS $(\\lambda I - A)x = O$ mit Gauß lösen\n3. freie Variablen als Parameter → alle Lösungen $\\neq O$ sind Eigenvektoren',
     },
     {
       term: 'Kriterien für Eigenwerte',
@@ -471,18 +471,18 @@ window.DECKS.push({
     {
       term: 'Eigenraum',
       def: 'Für einen Eigenwert $\\lambda$ von $A$ heißt $$E_\\lambda(A) := \\ker(\\lambda I - A)$$ der Eigenraum von $\\lambda$ bezüglich $A$.\n- enthält alle Eigenvektoren zu $\\lambda$ und zusätzlich $O$\n- ist ein Unterraum',
-      calc: '- $\\lambda I - A$ aufstellen\n- Kern bestimmen: $(\\lambda I - A)x = O$ lösen\n- Lösungsmenge als Spann von Basisvektoren schreiben → $E_\\lambda(A)$',
+      calc: '1. $\\lambda I - A$ aufstellen\n2. Kern bestimmen: $(\\lambda I - A)x = O$ lösen\n3. Lösungsmenge als Spann von Basisvektoren schreiben → $E_\\lambda(A)$',
     },
     {
       term: 'Invertierbarkeit (2×2-Matrix)',
       def: '**In Worten:** Eine $2 \\times 2$-Matrix ist genau dann invertierbar, wenn „Hauptdiagonale mal minus Nebendiagonale mal“ nicht 0 ist.\n\n**Formal:** $$\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} \\text{ invertierbar} \\;\\Leftrightarrow\\; ad - bc \\neq 0$$\n- damit: $\\lambda$ ist Eigenwert $\\Leftrightarrow$ $\\lambda I - A$ nicht invertierbar $\\Leftrightarrow$ $\\det(\\lambda I - A) = 0$',
-      calc: '- $\\lambda I - A = \\begin{pmatrix} \\lambda - a & -b \\\\ -c & \\lambda - d \\end{pmatrix}$\n- Bedingung: $(\\lambda - a)(\\lambda - d) - bc = 0$\n- quadratische Gleichung in $\\lambda$ lösen → Eigenwerte\n- Beispiel $\\begin{pmatrix} 2 & 1 \\\\ 1 & 2 \\end{pmatrix}$: $(\\lambda - 2)^2 - 1 = 0$ → $\\lambda = 1$ oder $\\lambda = 3$',
+      calc: '1. $\\lambda I - A = \\begin{pmatrix} \\lambda - a & -b \\\\ -c & \\lambda - d \\end{pmatrix}$\n2. Bedingung: $$(\\lambda - a)(\\lambda - d) - bc = 0$$\n3. quadratische Gleichung in $\\lambda$ lösen → Eigenwerte\n4. Beispiel $\\begin{pmatrix} 2 & 1 \\\\ 1 & 2 \\end{pmatrix}$: $(\\lambda - 2)^2 - 1 = 0$ → $\\lambda = 1$ oder $\\lambda = 3$',
     },
 
     { chapter: '18 Determinanten' },
     {
       term: 'Permutation',
-      def: '- Permutation von $\\{1, \\dots, n\\}$: bijektive Abbildung $\\sigma : \\{1, \\dots, n\\} \\to \\{1, \\dots, n\\}$\n- $S_n$: Menge aller Permutationen von $\\{1, \\dots, n\\}$\n- Verkettungen von Permutationen sind wieder Permutationen\n- die Umkehrabbildung einer Permutation ist ebenfalls eine Permutation',
+      def: '- Permutation von $\\{1, \\dots, n\\}$: bijektive Abbildung $$\\sigma : \\{1, \\dots, n\\} \\to \\{1, \\dots, n\\}$$\n- $S_n$: Menge aller Permutationen von $\\{1, \\dots, n\\}$\n- Verkettungen von Permutationen sind wieder Permutationen\n- die Umkehrabbildung einer Permutation ist ebenfalls eine Permutation',
     },
     {
       term: 'Transposition',
@@ -491,7 +491,7 @@ window.DECKS.push({
     {
       term: 'Fehlstand, Signatur',
       def: '- Fehlstand von $\\sigma \\in S_n$: Paar $(i, j)$ mit $i < j$ und $\\sigma(i) > \\sigma(j)$\n- $k$ = Anzahl der Fehlstände: $$\\operatorname{sgn}(\\sigma) = (-1)^k$$\n- Identität: keine Fehlstände, also $\\operatorname{sgn} = 1$',
-      calc: '- alle Paare $(i, j)$ mit $i < j$ durchgehen\n- zählen, wie oft $\\sigma(i) > \\sigma(j)$ gilt → $k$\n- $\\operatorname{sgn}(\\sigma) = (-1)^k$\n- Beispiel $\\sigma = (3, 1, 2)$ (d. h. $\\sigma(1)=3$, $\\sigma(2)=1$, $\\sigma(3)=2$): Fehlstände $(1,2)$, $(1,3)$ → $k = 2$, $\\operatorname{sgn} = 1$',
+      calc: '1. alle Paare $(i, j)$ mit $i < j$ durchgehen\n2. zählen, wie oft $\\sigma(i) > \\sigma(j)$ gilt → $k$\n3. $\\operatorname{sgn}(\\sigma) = (-1)^k$\n4. Beispiel $\\sigma = (3, 1, 2)$ (d. h. $\\sigma(1)=3$, $\\sigma(2)=1$, $\\sigma(3)=2$): Fehlstände $(1,2)$, $(1,3)$ → $k = 2$, $\\operatorname{sgn} = 1$',
     },
     {
       term: 'Produktformel der Signatur',
@@ -508,17 +508,17 @@ window.DECKS.push({
     {
       term: 'Determinante (2×2)',
       def: '$$\\det\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} = ad - bc$$',
-      calc: '- Hauptdiagonale multiplizieren: $ad$\n- Nebendiagonale multiplizieren: $bc$\n- abziehen: $ad - bc$\n- Beispiel: $\\det\\begin{pmatrix} 3 & 2 \\\\ 1 & 4 \\end{pmatrix} = 12 - 2 = 10$',
+      calc: '1. Hauptdiagonale multiplizieren: $ad$\n2. Nebendiagonale multiplizieren: $bc$\n3. abziehen: $ad - bc$\n4. Beispiel: $$\\det\\begin{pmatrix} 3 & 2 \\\\ 1 & 4 \\end{pmatrix} = 12 - 2 = 10$$',
     },
     {
       term: 'Determinante (3×3)',
       def: 'Für $A = \\begin{pmatrix} a & b & c \\\\ d & e & f \\\\ g & h & i \\end{pmatrix}$: $$\\begin{aligned} \\det(A) = {} & aei + bfg + cdh \\\\ & - ceg - afh - bdi \\end{aligned}$$',
-      calc: '- drei „Abwärts-Diagonalen“ (zyklisch) addieren: $aei + bfg + cdh$\n- drei „Aufwärts-Diagonalen“ abziehen: $ceg + afh + bdi$\n- Beispiel: $\\det\\begin{pmatrix} 1 & 2 & 0 \\\\ 0 & 1 & 3 \\\\ 1 & 0 & 1 \\end{pmatrix} = 1 + 6 + 0 - 0 - 0 - 0 = 7$',
+      calc: '1. drei „Abwärts-Diagonalen“ (zyklisch) addieren: $aei + bfg + cdh$\n2. drei „Aufwärts-Diagonalen“ abziehen: $ceg + afh + bdi$\n3. Beispiel: $$\\det\\begin{pmatrix} 1 & 2 & 0 \\\\ 0 & 1 & 3 \\\\ 1 & 0 & 1 \\end{pmatrix} = 1 + 6 + 0 - 0 - 0 - 0 = 7$$',
     },
     {
       term: 'Determinante einer Dreiecksmatrix',
       def: '**In Worten:** Die Determinante einer (oberen oder unteren) Dreiecksmatrix ist das Produkt ihrer Diagonaleinträge.\n\n**Formal:** $$\\begin{aligned} &A \\text{ Dreiecksmatrix} \\\\ \\Rightarrow\\ &\\det(A) = a_{1,1} \\cdot a_{2,2} \\cdots a_{n,n} \\end{aligned}$$\n- insbesondere $\\det(I) = 1$',
-      calc: '- Diagonaleinträge multiplizieren\n- Beispiel: $\\det\\begin{pmatrix} 2 & 5 & 1 \\\\ 0 & 3 & 7 \\\\ 0 & 0 & 4 \\end{pmatrix} = 2 \\cdot 3 \\cdot 4 = 24$',
+      calc: '1. Diagonaleinträge multiplizieren\n2. Beispiel: $$\\det\\begin{pmatrix} 2 & 5 & 1 \\\\ 0 & 3 & 7 \\\\ 0 & 0 & 4 \\end{pmatrix} = 2 \\cdot 3 \\cdot 4 = 24$$',
     },
     {
       term: 'Nullzeile und Transponierte',
@@ -527,7 +527,7 @@ window.DECKS.push({
     {
       term: 'Multilinearität',
       def: '**In Worten:** Die Determinante ist in jeder einzelnen Zeile linear: Eine Summe in einer Zeile teilt die Determinante in eine Summe auf, ein Faktor einer Zeile lässt sich herausziehen.\n\n**Formal:** $A_z$: Matrix $A$, deren $k$-te Zeile durch $z$ ersetzt ist.\n- $\\det(A_{x+y}) = \\det(A_x) + \\det(A_y)$\n- $\\det(A_{\\lambda x}) = \\lambda \\det(A_x)$\n- Folgerung: $\\det(\\lambda A) = \\lambda^n \\det(A)$',
-      calc: '- $\\det(\\lambda A)$: Faktor $\\lambda$ aus jeder der $n$ Zeilen herausziehen\n- Beispiel: $A \\in \\mathbb{R}^{3 \\times 3}$, $\\det(A) = 2$ → $\\det(2A) = 2^3 \\cdot 2 = 16$',
+      calc: '1. $\\det(\\lambda A)$: Faktor $\\lambda$ aus jeder der $n$ Zeilen herausziehen\n2. Beispiel: $A \\in \\mathbb{R}^{3 \\times 3}$, $\\det(A) = 2$ → $\\det(2A) = 2^3 \\cdot 2 = 16$',
     },
     {
       term: 'Zeilen vertauschen',
@@ -536,17 +536,17 @@ window.DECKS.push({
     {
       term: 'Determinante mit Zeilenumformungen',
       def: '**In Worten:** Zeilenumformungen ändern die Determinante auf vorhersagbare Weise – so lässt sie sich über die Zeilenstufenform berechnen.\n\n**Formal:** Entsteht $B$ aus $A$ durch\n- Multiplikation einer Zeile mit $\\lambda$: $\\det(B) = \\lambda \\det(A)$\n- Vertauschen zweier Zeilen: $\\det(B) = -\\det(A)$\n- Addition eines Vielfachen einer Zeile zu einer anderen: $\\det(B) = \\det(A)$\n\nGilt genauso für Spaltenoperationen.',
-      calc: '- mit Zeilenumformungen auf Dreiecksform bringen\n- dabei mitzählen: jede Vertauschung → Faktor $-1$, jede Skalierung mit $\\lambda$ → durch $\\lambda$ teilen\n- Determinante der Dreiecksmatrix = Produkt der Diagonale, dann korrigieren\n- Beispiel: $\\begin{pmatrix} 0 & 2 \\\\ 3 & 1 \\end{pmatrix}$ → vertauschen → $\\begin{pmatrix} 3 & 1 \\\\ 0 & 2 \\end{pmatrix}$, $\\det = -(3 \\cdot 2) = -6$',
+      calc: '1. mit Zeilenumformungen auf Dreiecksform bringen\n2. dabei mitzählen: jede Vertauschung → Faktor $-1$, jede Skalierung mit $\\lambda$ → durch $\\lambda$ teilen\n3. Determinante der Dreiecksmatrix = Produkt der Diagonale, dann korrigieren\n4. Beispiel: $\\begin{pmatrix} 0 & 2 \\\\ 3 & 1 \\end{pmatrix}$ → vertauschen → $\\begin{pmatrix} 3 & 1 \\\\ 0 & 2 \\end{pmatrix}$, $\\det = -(3 \\cdot 2) = -6$',
     },
     {
       term: 'Multiplikationssatz',
       def: '**In Worten:** Die Determinante eines Produkts ist das Produkt der Determinanten.\n\n**Formal:** $$\\det(AB) = \\det(A)\\det(B)$$ für alle $A, B \\in \\mathbb{R}^{n \\times n}$',
-      calc: '- Determinanten einzeln berechnen und multiplizieren\n- Beispiel: $\\det(A) = 2$, $\\det(B) = -3$ → $\\det(AB) = -6$, $\\det(A^2) = 4$',
+      calc: '1. Determinanten einzeln berechnen und multiplizieren\n2. Beispiel: $\\det(A) = 2$, $\\det(B) = -3$ → $\\det(AB) = -6$, $\\det(A^2) = 4$',
     },
     {
       term: 'Determinante und Inverse',
       def: '**In Worten:** Eine Matrix ist genau dann invertierbar, wenn ihre Determinante nicht 0 ist. Die Determinante der Inversen ist dann der Kehrwert.\n\n**Formal:**\n- $A$ invertierbar $\\Leftrightarrow$ $\\det(A) \\neq 0$\n- dann $\\det(A^{-1}) = \\dfrac{1}{\\det(A)}$\n- Eigenwerte: $\\lambda$ ist Eigenwert $\\Leftrightarrow$ $\\det(\\lambda I - A) = 0$',
-      calc: '- $\\det(A)$ berechnen\n- $\\det(A) = 0$ → nicht invertierbar, sonst invertierbar\n- Beispiel: $\\det(A) = 4$ → $\\det(A^{-1}) = \\tfrac14$',
+      calc: '1. $\\det(A)$ berechnen\n2. $\\det(A) = 0$ → nicht invertierbar, sonst invertierbar\n3. Beispiel: $\\det(A) = 4$ → $\\det(A^{-1}) = \\tfrac14$',
     },
     {
       term: 'Hauptsatz invertierbarer Matrizen',

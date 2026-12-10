@@ -88,7 +88,7 @@ window.DECKS.push({
       term: 'Oktale Darstellung',
       def: 'Je 3 Bit werden zu einer Ziffer 0–7 zusammengefasst. Präfix `0` (führende Null).',
       ex: '001 110 000  =  0160',
-      calc: '- **binär → oktal:** von rechts in 3er-Gruppen teilen, jede Gruppe durch 0–7 ersetzen\n- **oktal → binär:** jede Ziffer durch ihre 3 Bits ersetzen\n\n**Beispiel:** $110\\,101\\,011_2 = 653_8$ = `0653` $= 6 \\cdot 64 + 5 \\cdot 8 + 3 = 427$',
+      calc: '- **binär → oktal:** von rechts in 3er-Gruppen teilen, jede Gruppe durch 0–7 ersetzen\n- **oktal → binär:** jede Ziffer durch ihre 3 Bits ersetzen\n\n**Beispiel:** $110\\,101\\,011_2 = 653_8$ = `0653` $$= 6 \\cdot 64 + 5 \\cdot 8 + 3 = 427$$',
     },
     {
       term: 'ASCII',
@@ -107,7 +107,7 @@ window.DECKS.push({
       term: 'UTF-8',
       def: 'Codierung von Unicode mit variabler Wortbreite (1–4 Byte): häufige Zeichen kurz, seltene lang. `0x00`–`0x7F` entspricht ASCII.',
       ex: '0xxxxxxx                     (ASCII)\n110xxxxx 10xxxxxx\n1110xxxx 10xxxxxx 10xxxxxx\n11110xxx 10xxxxxx 10xxxxxx 10xxxxxx',
-      calc: '- Codepunkt binär schreiben, passende Länge wählen:\n- bis U+007F: `0xxxxxxx`\n- bis U+07FF: `110xxxxx 10xxxxxx`\n- bis U+FFFF: `1110xxxx 10xxxxxx 10xxxxxx`\n- darüber: `11110xxx` + 3 × `10xxxxxx`\n- Bits von rechts in die `x` einfüllen\n\n**Beispiel:** ä = U+00E4 = $000\\,1110\\,0100_2$ → `11000011 10100100` = `0xC3 0xA4`',
+      calc: '1. Codepunkt binär schreiben, passende Länge wählen:\n2. bis U+007F: `0xxxxxxx`\n3. bis U+07FF: `110xxxxx 10xxxxxx`\n4. bis U+FFFF: `1110xxxx 10xxxxxx 10xxxxxx`\n5. darüber: `11110xxx` + 3 × `10xxxxxx`\n6. Bits von rechts in die `x` einfüllen\n\n**Beispiel:** ä = U+00E4 = $000\\,1110\\,0100_2$ → `11000011 10100100` = `0xC3 0xA4`',
     },
     {
       term: 'UTF-32',
@@ -116,7 +116,7 @@ window.DECKS.push({
     {
       term: 'Basis eines Zahlensystems',
       def: 'Anzahl $b$ der verfügbaren Ziffernsymbole. Mit $n$ Ziffern lassen sich $b^n$ Werte darstellen; die Stelle $i$ hat die Wertigkeit $b^i$.',
-      calc: 'Dezimalzahl in Basis $b$ umrechnen:\n- Zahl durch $b$ teilen, Rest notieren\n- Quotient weiter teilen, bis 0 übrig bleibt\n- Reste von unten nach oben lesen\n\nZurück: $\\sum a_i\\, b^i$ ausrechnen.',
+      calc: 'Dezimalzahl in Basis $b$ umrechnen:\n1. Zahl durch $b$ teilen, Rest notieren\n2. Quotient weiter teilen, bis 0 übrig bleibt\n3. Reste von unten nach oben lesen\n\nZurück: $\\sum a_i\\, b^i$ ausrechnen.',
       ex: '1024 = 1·10³ + 0·10² + 2·10¹ + 4·10⁰',
     },
     {
@@ -128,7 +128,7 @@ window.DECKS.push({
       def: '$$v = \\left(\\sum_{i=0}^{n-1} a_i \\cdot b^i\\right) \\cdot b^r$$ $n$: Stellenzahl, $b$: Basis, $a_i$: Ziffern, $r$: Position des Kommas.',
       more: '- $r = 0$: Normalfall, ganze Zahlen $0 \\ldots b^n - 1$\n- $r > 0$: Ziffern um $r$ Stellen nach links geschoben, rechts Nullen → größere Zahlen, geringere Genauigkeit (z. B. `xxxxxxxx000`)\n- $r < 0$: Komma um $|r|$ Stellen nach links → höhere Genauigkeit, kleinerer Wertebereich (z. B. `xxxxx,xxx`)',
       moreLabel: 'Radix-Punkt r',
-      calc: '- Ziffern ohne Komma als ganze Zahl lesen: $\\sum a_i b^i$\n- mit $b^r$ multiplizieren ($r$ = Kommaposition, negativ bei Nachkommastellen)\n\n**Beispiel:** $1011{,}01_2$: ganzzahlig $101101_2 = 45$, $r = -2$ → $45 \\cdot 2^{-2} = 11{,}25$',
+      calc: '1. Ziffern ohne Komma als ganze Zahl lesen: $\\sum a_i b^i$\n2. mit $b^r$ multiplizieren ($r$ = Kommaposition, negativ bei Nachkommastellen)\n\n**Beispiel:** $1011{,}01_2$: ganzzahlig $101101_2 = 45$, $r = -2$ → $45 \\cdot 2^{-2} = 11{,}25$',
     },
     {
       term: 'Wertebereich vorzeichenlos',
@@ -137,7 +137,7 @@ window.DECKS.push({
     {
       term: 'Überlauf (vorzeichenlos)',
       def: 'Liegt vor, wenn das Carry-Out-Bit (Stelle MSB + 1) gesetzt ist.',
-      calc: '- Zahlen binär addieren\n- entsteht ein Übertrag aus dem MSB (Carry-Out = 1) → Überlauf, Ergebnis falsch\n\n**Beispiel** (4 Bit): $1100 + 0110 = 1\\,0010$ → Carry-Out 1 → Überlauf ($12 + 6 = 18 > 15$)',
+      calc: '1. Zahlen binär addieren\n2. entsteht ein Übertrag aus dem MSB (Carry-Out = 1) → Überlauf, Ergebnis falsch\n\n**Beispiel** (4 Bit): $1100 + 0110 = 1\\,0010$ → Carry-Out 1 → Überlauf ($12 + 6 = 18 > 15$)',
     },
     {
       term: 'Vorzeichen und Betrag',
@@ -146,25 +146,25 @@ window.DECKS.push({
     },
     {
       term: 'Einer-Komplement',
-      def: 'Negation durch Invertieren aller Bits.\n- Addition funktioniert wie im Dezimalsystem\n- Problem: doppelte Null\n- Wertebereich $-(2^{n-1}-1) \\ldots 2^{n-1}-1$',
+      def: 'Negation durch Invertieren aller Bits.\n- Addition funktioniert wie im Dezimalsystem\n- Problem: doppelte Null\n- Wertebereich $$-(2^{n-1}-1) \\ldots 2^{n-1}-1$$',
       ex: '+5 = 0000 0101\n−5 = 1111 1010',
       calc: '- **negieren:** Betrag mit $n$ Bit schreiben, alle Bits invertieren\n- **lesen:** MSB 0 → normal lesen; MSB 1 → invertieren, Betrag ablesen, Vorzeichen minus\n\n**Beispiel** (8 Bit): $5 = 0000\\,0101$ → $-5 = 1111\\,1010$; $\\;1111\\,1111 = -0$',
     },
     {
       term: 'Zweier-Komplement',
       def: 'Einer-Komplement bilden und 1 addieren.\n- keine doppelte Null\n- Wertebereich $-2^{n-1} \\ldots 2^{n-1}-1$ (asymmetrisch)\n- Standard für vorzeichenbehaftete Festkommazahlen',
-      calc: 'Negative Zahl codieren:\n- Betrag binär mit $n$ Bit schreiben\n- alle Bits invertieren\n- 1 addieren\n\nZurück: ist das MSB 1, genauso invertieren + 1 → Betrag, Vorzeichen minus.',
+      calc: 'Negative Zahl codieren:\n1. Betrag binär mit $n$ Bit schreiben\n2. alle Bits invertieren\n3. 1 addieren\n\nZurück: ist das MSB 1, genauso invertieren + 1 → Betrag, Vorzeichen minus.',
       ex: '+53 = 0011 0101\n1er = 1100 1010\n−53 = 1100 1011',
     },
     {
       term: 'Überlauf im Zweier-Komplement',
       def: 'Tritt auf, wenn zwei positive Zahlen addiert ein negatives Ergebnis liefern oder zwei negative Zahlen ein positives.',
-      calc: '- binär addieren, Carry-Out des MSB ignorieren\n- Überlauf, wenn beide Summanden dasselbe Vorzeichen haben und das Ergebnis ein anderes\n- gleichwertig: Übertrag **in** das MSB ≠ Übertrag **aus** dem MSB\n\n**Beispiel** (8 Bit): $100 + 50$: $0110\\,0100 + 0011\\,0010 = 1001\\,0110$ → MSB 1 bei zwei positiven Summanden → Überlauf ($150 > 127$)',
+      calc: '1. binär addieren, Carry-Out des MSB ignorieren\n2. Überlauf, wenn beide Summanden dasselbe Vorzeichen haben und das Ergebnis ein anderes\n3. gleichwertig: Übertrag **in** das MSB ≠ Übertrag **aus** dem MSB\n\n**Beispiel** (8 Bit): $100 + 50$: $$0110\\,0100 + 0011\\,0010 = 1001\\,0110$$ → MSB 1 bei zwei positiven Summanden → Überlauf ($150 > 127$)',
     },
     {
       term: 'Subtraktion im Zweier-Komplement',
       def: '$x - y = x + (-y)$: den Subtrahenden ins Zweier-Komplement wandeln und addieren.',
-      calc: '- Subtrahend ins Zweier-Komplement wandeln (invertieren + 1)\n- binär addieren, Übertrag über das MSB hinaus verwerfen\n- Überlauf prüfen: pos + pos = neg oder neg + neg = pos',
+      calc: '1. Subtrahend ins Zweier-Komplement wandeln (invertieren + 1)\n2. binär addieren, Übertrag über das MSB hinaus verwerfen\n3. Überlauf prüfen: pos + pos = neg oder neg + neg = pos',
       ex: '  37 = 0010 0101\n−53 = 1100 1011\n  ───────────────\n−16 = 1111 0000',
     },
     {
@@ -174,8 +174,8 @@ window.DECKS.push({
     {
       term: 'IEEE 754 Format',
       def: 'Vorzeichen $s$, Exponent $e$, Bruchteil $f$:\n- **32 Bit:** 1 + 8 + 23 Bit, $K = 127$\n- **64 Bit:** 1 + 11 + 52 Bit, $K = 1023$',
-      calc: 'Bitmuster decodieren:\n- in $s$, $e$, $f$ aufteilen\n- Sonderfälle prüfen ($e$ alle 0 / alle 1)\n- $E = e - K$ berechnen\n- $v = (-1)^s \\cdot 1{,}f \\cdot 2^E$ ausrechnen',
-      more: '- **normalisiert** ($0 < e < e_{max}$): $v = (-1)^s \\cdot 1{,}f \\cdot 2^{e-K}$\n- **denormalisiert** ($e = 0$, $f > 0$): $v = (-1)^s \\cdot 0{,}f \\cdot 2^{1-K}$\n- **Null:** $e = 0$, $f = 0$\n- **$\\pm\\infty$:** $e$ alle Bits 1, $f = 0$\n- **NaN:** $e$ alle Bits 1, $f > 0$',
+      calc: 'Bitmuster decodieren:\n1. in $s$, $e$, $f$ aufteilen\n2. Sonderfälle prüfen ($e$ alle 0 / alle 1)\n3. $E = e - K$ berechnen\n4. $v = (-1)^s \\cdot 1{,}f \\cdot 2^E$ ausrechnen',
+      more: '- **normalisiert** ($0 < e < e_{max}$): $$v = (-1)^s \\cdot 1{,}f \\cdot 2^{e-K}$$\n- **denormalisiert** ($e = 0$, $f > 0$): $v = (-1)^s \\cdot 0{,}f \\cdot 2^{1-K}$\n- **Null:** $e = 0$, $f = 0$\n- **$\\pm\\infty$:** $e$ alle Bits 1, $f = 0$\n- **NaN:** $e$ alle Bits 1, $f > 0$',
       moreLabel: 'Werte',
     },
     {
@@ -184,14 +184,14 @@ window.DECKS.push({
     },
     {
       term: 'Normalisierte Gleitkommazahl',
-      def: 'Exponent weder alle Bits 0 noch alle Bits 1. Vor dem Bruchteil steht implizit eine „1,“: $v = (-1)^s \\cdot 1{,}f \\cdot 2^{e-K}$.',
-      calc: 'Zahl als IEEE 754 codieren:\n- Vorzeichen $s$ festlegen\n- Betrag binär schreiben\n- auf die Form $1{,}f \\cdot 2^E$ normalisieren\n- $e = E + K$ binär schreiben (8 bzw. 11 Bit)\n- $f$ = Nachkommastellen, rechts mit Nullen auffüllen',
+      def: 'Exponent weder alle Bits 0 noch alle Bits 1. Vor dem Bruchteil steht implizit eine „1,“: $$v = (-1)^s \\cdot 1{,}f \\cdot 2^{e-K}$$',
+      calc: 'Zahl als IEEE 754 codieren:\n1. Vorzeichen $s$ festlegen\n2. Betrag binär schreiben\n3. auf die Form $1{,}f \\cdot 2^E$ normalisieren\n4. $e = E + K$ binär schreiben (8 bzw. 11 Bit)\n5. $f$ = Nachkommastellen, rechts mit Nullen auffüllen',
       ex: '13,5 = 1101,1 = 1,1011 · 2³\ne = 127 + 3 = 130\n0 10000010 10110000…0',
     },
     {
       term: 'Denormalisierte Gleitkommazahl',
       def: 'Exponent $e = 0$ und $f > 0$; vor dem Bruchteil steht „0,“. Damit lassen sich um 0 herum betragsmäßig viel kleinere Zahlen darstellen.',
-      calc: '- erkennen: Exponent $e = 0$, $f \\neq 0$\n- Wert: $v = (-1)^s \\cdot 0{,}f \\cdot 2^{1-K}$ (32 Bit: $2^{-126}$)\n\n**Beispiel** (32 Bit): kleinste positive Zahl, $f = 0\\ldots01$: $v = 2^{-23} \\cdot 2^{-126} = 2^{-149}$',
+      calc: '1. erkennen: Exponent $e = 0$, $f \\neq 0$\n2. Wert: $v = (-1)^s \\cdot 0{,}f \\cdot 2^{1-K}$ (32 Bit: $2^{-126}$)\n\n**Beispiel** (32 Bit): kleinste positive Zahl, $f = 0\\ldots01$: $v = 2^{-23} \\cdot 2^{-126} = 2^{-149}$',
     },
     {
       term: 'NaN',
@@ -227,7 +227,7 @@ window.DECKS.push({
     {
       term: 'Kritischer Pfad',
       def: 'Längster Signalpfad durch eine Schaltung; bestimmt, wann am Ausgang sicher das korrekte Ergebnis anliegt.',
-      calc: '- alle Wege vom Eingang zum Ausgang betrachten\n- auf jedem Weg die Gatter zählen\n- längster Weg × $\\tau$ = Laufzeit',
+      calc: '1. alle Wege vom Eingang zum Ausgang betrachten\n2. auf jedem Weg die Gatter zählen\n3. längster Weg × $\\tau$ = Laufzeit',
     },
     {
       term: 'Multiplexer',
@@ -276,14 +276,14 @@ window.DECKS.push({
     {
       term: 'Ripple-Carry-Addierer',
       def: '$n$ Volladdierer in Reihe: Der Übertrag läuft („rippelt“) von der niedrigsten zur höchsten Stelle. Funktioniert vorzeichenlos und im Zweier-Komplement.',
-      calc: 'Laufzeit bestimmen ($n$ Bit):\n- erster Volladdierer: $x/y \\to c$: $3\\tau$\n- mittlere $n - 2$ Volladdierer: $c \\to c$: je $2\\tau$\n- letzter Volladdierer: $c \\to s$: $1\\tau$\n- bei Subtraktion: $+3\\tau$ für Inverter + Multiplexer',
+      calc: 'Laufzeit bestimmen ($n$ Bit):\n1. erster Volladdierer: $x/y \\to c$: $3\\tau$\n2. mittlere $n - 2$ Volladdierer: $c \\to c$: je $2\\tau$\n3. letzter Volladdierer: $c \\to s$: $1\\tau$\n4. bei Subtraktion: $+3\\tau$ für Inverter + Multiplexer',
       more: '**Subtrahieren:** $x - y = x + (-y)$ → $y$ über Inverter + Multiplexer invertieren und Carry-In auf 1 setzen (Zweier-Komplement).\n\n**Laufzeit Subtraktion:** Inverter + Multiplexer $3\\tau$, erster VA $3\\tau$, $n-2$ VA je $2\\tau$, letzter VA $\\tau$ → für $n = 64$: $131\\tau$.',
       moreLabel: 'Methode',
     },
     {
       term: 'Carry-Look-Ahead',
       def: 'Die Überträge werden mit Zusatzlogik im Voraus aus Generate- und Propagate-Signalen berechnet, statt durchzurippeln → schneller. $$c_i = g_i \\vee (p_i \\wedge g_{i-1}) \\vee (p_i \\wedge p_{i-1} \\wedge g_{i-2}) \\vee \\ldots$$',
-      calc: '- $g_i = x_i \\wedge y_i$ und $p_i = x_i \\oplus y_i$ für alle Stellen\n- $c_0 = g_0$ (bei $c_{-1} = 0$), $\\;c_1 = g_1 \\vee p_1 g_0$, $\\;c_2 = g_2 \\vee p_2 g_1 \\vee p_2 p_1 g_0$, …\n- Summe $s_i = p_i \\oplus c_{i-1}$\n\n**Beispiel:** $x = 1011$, $y = 0110$:\n- $g = 0010$, $p = 1101$\n- $c_0 = 0$, $c_1 = 1$, $c_2 = p_2 g_1 = 1$, $c_3 = p_3 p_2 g_1 = 1$\n- $s = 0001$ mit Carry-Out 1 → $10001_2 = 17 = 11 + 6$',
+      calc: '1. $g_i = x_i \\wedge y_i$ und $p_i = x_i \\oplus y_i$ für alle Stellen\n2. Überträge (mit $c_{-1} = 0$): $$\\begin{aligned}c_0 &= g_0\\\\ c_1 &= g_1 \\vee p_1 g_0\\\\ c_2 &= g_2 \\vee p_2 g_1 \\vee p_2 p_1 g_0\\\\ &\\;\\;\\vdots\\end{aligned}$$\n3. Summe $s_i = p_i \\oplus c_{i-1}$\n\n**Beispiel:** $x = 1011$, $y = 0110$:\n- $g = 0010$, $p = 1101$\n- $c_0 = 0$, $c_1 = 1$, $c_2 = p_2 g_1 = 1$, $c_3 = p_3 p_2 g_1 = 1$\n- $s = 0001$ mit Carry-Out 1 → $10001_2 = 17 = 11 + 6$',
     },
     {
       term: 'Generate / Propagate',
@@ -296,26 +296,26 @@ window.DECKS.push({
     {
       term: 'Kaskadierte Carry-Look-Ahead-Schaltung',
       def: '- große CLA-Schaltungen aus mehreren kleinen (z. B. 4 Bit) zusammengesetzt\n- eine CLA-Einheit verknüpft deren Gruppen-Generate/-Propagate\n- begrenzt die Gatteranzahl',
-      more: 'CLA-Einheit (zweistufig):\n- $C_0 = CC_0$\n- $C_1 = G_0 \\vee (P_0 \\wedge CC_0)$\n- $PP_0 = P_3 \\wedge P_2 \\wedge P_1 \\wedge P_0$\n- $GG_0 = G_3 \\vee (P_3 \\wedge G_2) \\vee (P_3 \\wedge P_2 \\wedge G_1) \\vee (P_3 \\wedge P_2 \\wedge P_1 \\wedge G_0)$\n\n$G$ und $P$ dürfen nicht vom Carry-In abhängen, sonst entsteht wieder der Ripple-Effekt.',
+      more: 'CLA-Einheit (zweistufig):\n- $C_0 = CC_0$\n- $C_1 = G_0 \\vee (P_0 \\wedge CC_0)$\n- $PP_0 = P_3 \\wedge P_2 \\wedge P_1 \\wedge P_0$\n- $$\\begin{aligned}GG_0 = {}&G_3 \\vee (P_3 \\wedge G_2)\\\\ &\\vee (P_3 \\wedge P_2 \\wedge G_1)\\\\ &\\vee (P_3 \\wedge P_2 \\wedge P_1 \\wedge G_0)\\end{aligned}$$\n\n$G$ und $P$ dürfen nicht vom Carry-In abhängen, sonst entsteht wieder der Ripple-Effekt.',
       moreLabel: 'Formeln',
     },
     {
       term: 'Gleitkomma-Addition',
       def: 'Größeren Exponenten übernehmen, Mantisse der kleineren Zahl (mit „1,“) um die Exponentendifferenz nach rechts schieben, Mantissen addieren, ggf. renormalisieren.',
       ex: '  1,1101 · 2¹   (3,625)\n→ 0,011101 · 2³\n+ 1,1011 · 2³   (13,5)\n= 10,001001 · 2³\n= 1,0001001 · 2⁴ (17,125)',
-      calc: '- beide Zahlen als $1{,}f \\cdot 2^E$ schreiben\n- kleineren Exponenten an den größeren angleichen: Mantisse um die Differenz nach rechts schieben\n- Mantissen addieren\n- renormalisieren (auf $1{,}\\ldots$ bringen, Exponent anpassen)\n\n**Beispiel:**\n- $1{,}1_2 \\cdot 2^1 + 1{,}0_2 \\cdot 2^{-1}$: zweite → $0{,}01_2 \\cdot 2^1$; Summe $1{,}11_2 \\cdot 2^1 = 3{,}5$\n- $1{,}1_2 \\cdot 2^0 + 1{,}1_2 \\cdot 2^0 = 11{,}0_2 \\cdot 2^0 = 1{,}1_2 \\cdot 2^1 = 3$',
+      calc: '1. beide Zahlen als $1{,}f \\cdot 2^E$ schreiben\n2. kleineren Exponenten an den größeren angleichen: Mantisse um die Differenz nach rechts schieben\n3. Mantissen addieren\n4. renormalisieren (auf $1{,}\\ldots$ bringen, Exponent anpassen)\n\n**Beispiel:**\n- $1{,}1_2 \\cdot 2^1 + 1{,}0_2 \\cdot 2^{-1}$: zweite → $0{,}01_2 \\cdot 2^1$; Summe $1{,}11_2 \\cdot 2^1 = 3{,}5$\n- $$\\begin{aligned}1{,}1_2 \\cdot 2^0 + 1{,}1_2 \\cdot 2^0 &= 11{,}0_2 \\cdot 2^0\\\\ &= 1{,}1_2 \\cdot 2^1\\\\ &= 3\\end{aligned}$$',
     },
     {
       term: 'Kombinatorischer Multiplizierer',
       def: 'Berechnet das $2n$ Bit breite Produkt als Summe von $n$ Teilprodukten: $x_i \\cdot y_j$ per UND-Gatter, Addition mit Halb- und Volladdierern. Aufwand wächst mit ca. $n^2$.',
-      calc: '- für jedes Bit $y_j = 1$ den Multiplikanden $x$ um $j$ Stellen nach links geschoben aufschreiben\n- alle Teilprodukte addieren\n\n**Beispiel:** $101 \\cdot 011$ ($5 \\cdot 3$): Teilprodukte $101$ ($y_0$), $1010$ ($y_1$), $0$ ($y_2$) → $1111_2 = 15$',
+      calc: '1. für jedes Bit $y_j = 1$ den Multiplikanden $x$ um $j$ Stellen nach links geschoben aufschreiben\n2. alle Teilprodukte addieren\n\n**Beispiel:** $101 \\cdot 011$ ($5 \\cdot 3$): Teilprodukte $101$ ($y_0$), $1010$ ($y_1$), $0$ ($y_2$) → $1111_2 = 15$',
     },
     {
       term: 'Sequentieller Multiplizierer',
       def: 'Multipliziert in $n$ Runden mit einem Addierer: Multiplikand im Register MR, Multiplikator in den unteren Bits des Produktregisters PR. Wenig Hardware, dafür mehrere Takte.',
       more: '- Start: MR = Multiplikand, PR unten = Multiplikator, Rest 0\n- $n$-mal:\n- wenn $PR_0 = 1$: MR zu den oberen Bits von PR addieren (Überlauf ins oberste Bit)\n- PR um eine Stelle nach rechts schieben, links 0 nachschieben\n- nach $n$ Runden steht das Produkt in PR',
       moreLabel: 'Ablauf',
-      calc: 'Pro Runde:\n- $PR_0 = 1$ → MR zur oberen Hälfte von PR addieren\n- PR um eine Stelle nach rechts schieben\n\n**Beispiel** ($n = 3$): MR $= 101$ (5), PR $= 000\\,011$ (3):\n- Runde 1: $PR_0 = 1$ → $101\\,011$ → schieben $010\\,101$\n- Runde 2: $PR_0 = 1$ → $111\\,101$ → schieben $011\\,110$\n- Runde 3: $PR_0 = 0$ → schieben $001\\,111 = 15$',
+      calc: 'Pro Runde:\n1. $PR_0 = 1$ → MR zur oberen Hälfte von PR addieren\n2. PR um eine Stelle nach rechts schieben\n\n**Beispiel** ($n = 3$): MR $= 101$ (5), PR $= 000\\,011$ (3):\n- Runde 1: $PR_0 = 1$ → $101\\,011$ → schieben $010\\,101$\n- Runde 2: $PR_0 = 1$ → $111\\,101$ → schieben $011\\,110$\n- Runde 3: $PR_0 = 0$ → schieben $001\\,111 = 15$',
     },
     {
       term: 'Zustandsautomat (Steuerung)',
@@ -328,12 +328,12 @@ window.DECKS.push({
     {
       term: 'Vorzeichenbehaftete Multiplikation',
       def: 'Negative Zahlen zuerst negieren, vorzeichenlos multiplizieren, Vorzeichen separat per XOR bestimmen und Ergebnis ggf. negieren. Alternative: Baugh-Wooley-Multiplizierer.',
-      calc: '- Vorzeichen merken: $s = s_x \\oplus s_y$\n- negative Operanden ins Positive negieren (Zweier-Komplement)\n- vorzeichenlos multiplizieren\n- bei $s = 1$ Ergebnis negieren\n\n**Beispiel** (4 Bit): $(-3) \\cdot 5$: $1101 \\to 0011$; $0011 \\cdot 0101 = 0000\\,1111$; $s = 1$ → $1111\\,0001 = -15$',
+      calc: '1. Vorzeichen merken: $s = s_x \\oplus s_y$\n2. negative Operanden ins Positive negieren (Zweier-Komplement)\n3. vorzeichenlos multiplizieren\n4. bei $s = 1$ Ergebnis negieren\n\n**Beispiel** (4 Bit): $(-3) \\cdot 5$: $1101 \\to 0011$; $$0011 \\cdot 0101 = 0000\\,1111;$$ $s = 1$ → $1111\\,0001 = -15$',
     },
     {
       term: 'Gleitkomma-Multiplikation',
       def: 'Mantissen (mit „1,“) als Festkommazahlen multiplizieren, Exponenten addieren und einmal $K$ abziehen (sonst doppelt gezählt), dann renormalisieren.',
-      calc: '- Vorzeichen: $s = s_1 \\oplus s_2$\n- Mantissen (mit „1,“) multiplizieren\n- gespeicherte Exponenten addieren und einmal $K$ abziehen: $e = e_1 + e_2 - K$\n- renormalisieren\n\n**Beispiel:** $3 \\cdot 5$: $1{,}1_2 \\cdot 2^1$ und $1{,}01_2 \\cdot 2^2$:\n- Mantisse $1{,}1 \\cdot 1{,}01 = 1{,}111_2$\n- $e = 128 + 129 - 127 = 130$ → $E = 3$\n- $1{,}111_2 \\cdot 2^3 = 15$',
+      calc: '1. Vorzeichen: $s = s_1 \\oplus s_2$\n2. Mantissen (mit „1,“) multiplizieren\n3. gespeicherte Exponenten addieren und einmal $K$ abziehen: $e = e_1 + e_2 - K$\n4. renormalisieren\n\n**Beispiel:** $3 \\cdot 5$: $1{,}1_2 \\cdot 2^1$ und $1{,}01_2 \\cdot 2^2$:\n- Mantisse $1{,}1 \\cdot 1{,}01 = 1{,}111_2$\n- $e = 128 + 129 - 127 = 130$ → $E = 3$\n- $1{,}111_2 \\cdot 2^3 = 15$',
     },
     {
       term: 'Halbsubtrahierer',
@@ -352,7 +352,7 @@ window.DECKS.push({
       def: 'Start: Dividend in der rechten Hälfte des $2n$ Bit Restregisters R, Divisor in D. Dann $n$ Runden:\n- R nach links schieben\n- $R_{oben} - D$ prüfen\n- wenn positiv: $R_0 = 1$ und Differenz übernehmen',
       more: 'Am Ende:\n- **Quotient** in der rechten Hälfte $R_{n-1 \\ldots 0}$\n- **Rest** in der linken Hälfte $R_{2n-1 \\ldots n}$',
       moreLabel: 'Ergebnis',
-      calc: 'Pro Runde:\n- R nach links schieben\n- $R_{oben} - D \\ge 0$? → Differenz übernehmen, $R_0 = 1$; sonst $R_0 = 0$\n\n**Beispiel** $7 : 2$ ($n = 3$): R $= 000\\,111$, D $= 010$:\n- Runde 1: $001\\,110$; $001 - 010 < 0$ → $001\\,110$\n- Runde 2: $011\\,100$; $011 - 010 = 001$ → $001\\,101$\n- Runde 3: $011\\,010$; $011 - 010 = 001$ → $001\\,011$\n- Quotient $011 = 3$, Rest $001 = 1$',
+      calc: 'Pro Runde:\n1. R nach links schieben\n2. $R_{oben} - D \\ge 0$? → Differenz übernehmen, $R_0 = 1$; sonst $R_0 = 0$\n\n**Beispiel** $7 : 2$ ($n = 3$): R $= 000\\,111$, D $= 010$:\n- Runde 1: $001\\,110$; $001 - 010 < 0$ → $001\\,110$\n- Runde 2: $011\\,100$; $011 - 010 = 001$ → $001\\,101$\n- Runde 3: $011\\,010$; $011 - 010 = 001$ → $001\\,011$\n- Quotient $011 = 3$, Rest $001 = 1$',
     },
 
     {
@@ -453,7 +453,7 @@ window.DECKS.push({
     {
       term: 'Befehlswort',
       def: 'Im Befehlsspeicher (ROM) abgelegtes Datenwort, das alle Steuersignale (M1–M4, D, Konstante K) für einen Befehl enthält.',
-      calc: 'Universalrechner-Befehl codieren:\n- Format K(10) D(3) M4(3) M3(3) M2(3) M1(2)\n- D = Zielregister, M3/M4 = Quellregister\n- M2 = Operation (ADD 001, SUB 010, MUL 011, DIV 100, SQRT 101, SET 000)\n- M1 = 11 für Ergebnis, 00–10 für Eingang a–c\n- nicht verwendete Felder: x',
+      calc: 'Universalrechner-Befehl codieren:\n1. Format K(10) D(3) M4(3) M3(3) M2(3) M1(2)\n2. D = Zielregister, M3/M4 = Quellregister\n3. M2 = Operation (ADD 001, SUB 010, MUL 011, DIV 100, SQRT 101, SET 000)\n4. M1 = 11 für Ergebnis, 00–10 für Eingang a–c\n5. nicht verwendete Felder: x',
       ex: 'K(10) D(3) M4(3) M3(3) M2(3) M1(2)\nxxxxxxxxxx 000 001 000 001 11\n= ADD R0,R0,R1',
     },
     {
@@ -464,12 +464,12 @@ window.DECKS.push({
       term: 'Vorzeichenerweiterung',
       def: 'Das MSB einer kurzen Zahl wird auf die oberen Bits kopiert. So bleibt der Wert einer Zahl im Zweier-Komplement beim Erweitern der Wortbreite gleich.',
       ex: '8 Bit:  1100 0000         (−64)\n64 Bit: 0xFFFFFFFFFFFFFFC0 (−64)',
-      calc: '- MSB der kurzen Zahl ablesen\n- alle neuen oberen Bits mit diesem MSB füllen\n\n**Beispiel** 4 → 8 Bit: $1011$ ($-5$) → $1111\\,1011$ ($-5$); $\\;0101$ ($5$) → $0000\\,0101$',
+      calc: '1. MSB der kurzen Zahl ablesen\n2. alle neuen oberen Bits mit diesem MSB füllen\n\n**Beispiel** 4 → 8 Bit: $1011$ ($-5$) → $1111\\,1011$ ($-5$); $\\;0101$ ($5$) → $0000\\,0101$',
     },
     {
       term: 'Maximale Taktfrequenz',
       def: 'Kritisch ist die Zeit zwischen steigender und fallender Flanke: langsamste Operation + Setup-Zeit. Beispiel: $90\\,\\text{ns} + 10\\,\\text{ns} = 100\\,\\text{ns}$ → Periode $200\\,\\text{ns}$ → $5\\,\\text{MHz}$.',
-      calc: '- langsamste Operation + Setup-Zeit = kritische Halbperiode\n- Periode = 2 × kritische Halbperiode (Übernahme bei fallender Flanke)\n- $f_{\\max} = 1 / \\text{Periode}$',
+      calc: '1. langsamste Operation + Setup-Zeit = kritische Halbperiode\n2. Periode = 2 × kritische Halbperiode (Übernahme bei fallender Flanke)\n3. $f_{\\max} = 1 / \\text{Periode}$',
     },
     {
       term: 'Assembler',
@@ -573,7 +573,7 @@ window.DECKS.push({
     {
       term: 'Alignment',
       def: 'Datenworte liegen nur an Adressen, die ein Vielfaches ihrer Größe in Byte sind:\n- Wyde: durch 2 teilbar\n- Tetra: durch 4 teilbar\n- Octa: durch 8 teilbar\n\nSo genügt ein einziger Speicherzugriff.',
-      calc: 'Gültige Adresse prüfen:\n- Adresse durch die Wortgröße in Byte teilen (2, 4, 8)\n- Rest 0 → ausgerichtet\n- MMIX: unterste Bits löschen (`& -2`, `& -4`, `& -8`) → tatsächlich verwendete Adresse',
+      calc: 'Gültige Adresse prüfen:\n1. Adresse durch die Wortgröße in Byte teilen (2, 4, 8)\n2. Rest 0 → ausgerichtet\n3. MMIX: unterste Bits löschen (`& -2`, `& -4`, `& -8`) → tatsächlich verwendete Adresse',
       more: 'MMIX erzwingt das Alignment, indem die niederwertigsten Adressbits gelöscht werden:\n- $M_2[x]$ → Adresse `x & (-2)`\n- $M_4[x]$ → Adresse `x & (-4)`\n- $M_8[x]$ → Adresse `x & (-8)`\n\nOhne Alignment (z. B. Octa an durch 4 teilbarer Adresse) wären zwei Speicherzugriffe nötig.',
       moreLabel: 'Methode',
     },
@@ -660,7 +660,7 @@ window.DECKS.push({
     {
       term: 'MMIX-Befehlswort',
       def: '32 Bit, vier Bytes: Opcode (Bits 31–24), X (23–16, meist Ziel), Y (15–8) und Z (7–0, Quellen).',
-      calc: 'Befehl codieren:\n- Opcode aus der Tabelle ablesen (Immediate-Variante: +1)\n- X, Y, Z = Registernummern bzw. Direktoperanden, je 1 Byte\n- zusammensetzen: `OP X Y Z` als 32 Bit Hexzahl',
+      calc: 'Befehl codieren:\n1. Opcode aus der Tabelle ablesen (Immediate-Variante: +1)\n2. X, Y, Z = Registernummern bzw. Direktoperanden, je 1 Byte\n3. zusammensetzen: `OP X Y Z` als 32 Bit Hexzahl',
       ex: 'OP | X  | Y  | Z\nSUB $5,$6,7  →  0x25 05 06 07',
     },
     {
@@ -675,7 +675,7 @@ window.DECKS.push({
     {
       term: 'Ausführungszeit (ν, μ)',
       def: '- $\\nu$ = 1 Takt\n- $\\mu$ = Takte für einen Speicherzugriff\n\nDie meisten MMIX-Befehle brauchen $1\\nu$; am langsamsten ist DIV ($60\\nu$).',
-      calc: '- für jeden Befehl die Zeit aus der Tabelle ablesen\n- Speicherbefehle (LDO, STO, …): $\\mu + \\nu$\n- Schleifen: Befehle im Rumpf × Anzahl Durchläufe\n- alle Zeiten addieren\n\n**Beispiel:** LDO, ADD, STO: $(\\mu + \\nu) + \\nu + (\\mu + \\nu) = 2\\mu + 3\\nu$',
+      calc: '1. für jeden Befehl die Zeit aus der Tabelle ablesen\n2. Speicherbefehle (LDO, STO, …): $\\mu + \\nu$\n3. Schleifen: Befehle im Rumpf × Anzahl Durchläufe\n4. alle Zeiten addieren\n\n**Beispiel:** LDO, ADD, STO: $$(\\mu + \\nu) + \\nu + (\\mu + \\nu) = 2\\mu + 3\\nu$$',
     },
     {
       term: 'ADD / ADDU',
@@ -700,7 +700,7 @@ window.DECKS.push({
     {
       term: 'SET- und INC-Befehle',
       def: 'Schreiben 16 Bit Direktoperanden in einen der vier Abschnitte H (63–48), MH, ML, L (15–0):\n- **SET:** setzt den Abschnitt, löscht den Rest\n- **INC:** addiert auf den Abschnitt',
-      calc: '64 Bit Konstante laden:\n- Konstante in 4 Wydes zerlegen: H, MH, ML, L\n- `SETL` mit dem unteren Wyde\n- `INCML`, `INCMH`, `INCH` mit den übrigen',
+      calc: '64 Bit Konstante laden:\n1. Konstante in 4 Wydes zerlegen: H, MH, ML, L\n2. `SETL` mit dem unteren Wyde\n3. `INCML`, `INCMH`, `INCH` mit den übrigen',
       ex: 'SETL  $1,#BBBB\nINCML $1,#AAAA\nINCMH $1,#5678\nINCH  $1,#1234\n// $1 = #12345678AAAABBBB',
     },
     {
@@ -717,7 +717,7 @@ window.DECKS.push({
       term: 'Schiebebefehle',
       def: '- **SL / SLU:** nach links, rechts mit 0 auffüllen (SL mit Überlauf)\n- **SR:** nach rechts, mit dem Vorzeichenbit auffüllen\n- **SRU:** nach rechts, mit 0 auffüllen',
       ex: 'SRU s,fpn,63   // Vorzeichen\nSLU e,fpn,1\nSRU e,e,53     // Exponent',
-      calc: '- Linksschieben um $k$: $\\cdot 2^k$\n- SRU um $k$: $\\lfloor x / 2^k \\rfloor$ (vorzeichenlos)\n- SR um $k$: Division durch $2^k$ mit Abrunden, Vorzeichen bleibt\n\n**Beispiel** (8 Bit):\n- $0001\\,0110$ (22) SL 2 → $0101\\,1000$ (88)\n- $1111\\,0000$ ($-16$) SR 2 → $1111\\,1100$ ($-4$)\n- $1111\\,0000$ (240) SRU 2 → $0011\\,1100$ (60)',
+      calc: '1. Linksschieben um $k$: $\\cdot 2^k$\n2. SRU um $k$: $\\lfloor x / 2^k \\rfloor$ (vorzeichenlos)\n3. SR um $k$: Division durch $2^k$ mit Abrunden, Vorzeichen bleibt\n\n**Beispiel** (8 Bit):\n- $0001\\,0110$ (22) SL 2 → $0101\\,1000$ (88)\n- $1111\\,0000$ ($-16$) SR 2 → $1111\\,1100$ ($-4$)\n- $1111\\,0000$ (240) SRU 2 → $0011\\,1100$ (60)',
     },
     {
       term: 'Bitweise logische Befehle',
@@ -744,7 +744,7 @@ window.DECKS.push({
       term: 'Basisadresse + Offset',
       def: 'Das Befehlswort hat keinen Platz für 64 Bit Adressen: Y adressiert ein Register mit der Basisadresse (meist per GREG angelegt), Z bzw. `$Z` liefert den Offset.',
       ex: '     GREG @         // $254 = Basis\nA    OCTA 5\n     LDO  $1,A      // = LDO $1,$254,0',
-      calc: '- Basisadresse aus dem Register `$Y` lesen\n- Offset (Direktoperand Z oder Register `$Z`) addieren\n\n**Beispiel:** `$1` = `#2000000000000000`, `LDO $0,$1,16` → Adresse `#2000000000000010`',
+      calc: '1. Basisadresse aus dem Register `$Y` lesen\n2. Offset (Direktoperand Z oder Register `$Z`) addieren\n\n**Beispiel:** `$1` = `#2000000000000000`, `LDO $0,$1,16` → Adresse `#2000000000000010`',
     },
     {
       term: 'Speicherbefehle (STB, STW, STT, STO)',
@@ -760,24 +760,24 @@ window.DECKS.push({
       term: 'GETA',
       def: 'Lädt eine Adresse relativ zum Befehlszähler: `$X ← @ + 4·s(YZ)`.',
       ex: 'GETA $0,Main',
-      calc: 'Befehlswort berechnen:\n- Abstand in Befehlen: $\\frac{\\text{Ziel} - @}{4}$\n- als 16 Bit Zweier-Komplement in YZ schreiben\n- Opcode `F4` (vorwärts) bzw. `F5` (rückwärts)\n\n**Beispiel:** `GETA $1,Ziel` bei @ = `#100`, Ziel = `#10C`: YZ = 3 → `F4 01 00 03`',
+      calc: 'Befehlswort berechnen:\n1. Abstand in Befehlen: $\\frac{\\text{Ziel} - @}{4}$\n2. als 16 Bit Zweier-Komplement in YZ schreiben\n3. Opcode `F4` (vorwärts) bzw. `F5` (rückwärts)\n\n**Beispiel:** `GETA $1,Ziel` bei @ = `#100`, Ziel = `#10C`: YZ = 3 → `F4 01 00 03`',
     },
     {
       term: 'JMP',
-      def: 'Unbedingte Verzweigung, relativ: $@ \\leftarrow @ + 4 \\cdot s(XYZ)$. XYZ = Anzahl Befehle vor/zurück (24 Bit, Zweier-Komplement).',
-      calc: 'Befehlswort berechnen:\n- Anzahl Befehle zwischen JMP und Ziel zählen (Ziel − JMP) / 4\n- als 24 Bit Zweierkomplement schreiben (rückwärts negativ)\n- Opcode `F0` (vorwärts) bzw. `F1` (rückwärts) davor',
+      def: 'Unbedingte Verzweigung, relativ: $$@ \\leftarrow @ + 4 \\cdot s(XYZ)$$ XYZ = Anzahl Befehle vor/zurück (24 Bit, Zweier-Komplement).',
+      calc: 'Befehlswort berechnen:\n1. Anzahl Befehle zwischen JMP und Ziel zählen (Ziel − JMP) / 4\n2. als 24 Bit Zweierkomplement schreiben (rückwärts negativ)\n3. Opcode `F0` (vorwärts) bzw. `F1` (rückwärts) davor',
       ex: 'JMP Start   // 3 zurück → 0xF1FFFFFD',
     },
     {
       term: 'Bedingte Verzweigung',
       def: 'Springt nach $@ + 4 \\cdot s(YZ)$, wenn die Bedingung für `$X` erfüllt ist, sonst weiter bei $@ + 4$: BZ (= 0), BNZ, BN (< 0), BNN, BP (> 0), BNP, BEV (gerade), BOD (ungerade).',
-      calc: 'Sprungziel/Offset bestimmen:\n- Offset = (Zieladresse − @) / 4 Befehle\n- als 16 Bit Zweierkomplement in YZ\n- Bedingung prüfen: erfüllt → @ + 4·Offset, sonst @ + 4',
+      calc: 'Sprungziel/Offset bestimmen:\n1. Offset = (Zieladresse − @) / 4 Befehle\n2. als 16 Bit Zweierkomplement in YZ\n3. Bedingung prüfen: erfüllt → @ + 4·Offset, sonst @ + 4',
       ex: '// if (a == 0) a = 1;\n      BNZ a,End\n      SET a,1\nEnd   …',
     },
     {
       term: 'Probable Branch (PBZ, PBNZ, …)',
       def: 'Gleiche Funktion wie BZ usw., andere Ausführungszeit:\n- **P-Variante:** 1 Takt bei Sprung, 3 ohne → für wahrscheinliche Sprünge (Schleifen)\n- **normale Variante:** 1 Takt ohne Sprung, 3 mit',
-      calc: 'Takte einer Schleife berechnen:\n- zählen, wie oft gesprungen bzw. nicht gesprungen wird\n- normale Variante: Sprung 3, kein Sprung 1 Takt\n- P-Variante: Sprung 1, kein Sprung 3 Takte\n- Takte aufsummieren und vergleichen',
+      calc: 'Takte einer Schleife berechnen:\n1. zählen, wie oft gesprungen bzw. nicht gesprungen wird\n2. normale Variante: Sprung 3, kein Sprung 1 Takt\n3. P-Variante: Sprung 1, kein Sprung 3 Takte\n4. Takte aufsummieren und vergleichen',
       ex: '      SET  $1,100\nLoop  SUB  $1,$1,1\n      PBNZ $1,Loop',
     },
     {
@@ -873,17 +873,17 @@ window.DECKS.push({
     {
       term: 'Durchsatz einer Pipeline',
       def: 'Bei $n$ Stufen bis zu $n$-mal so viele Befehle pro Zeit.\n- Voraussetzung: alle Stufen dauern möglichst gleich lang (die langsamste bestimmt den Takt)',
-      calc: '- $k$ Stufen, $n$ Befehle, ein Takt pro Stufe\n- ohne Pipelining: $n \\cdot k$ Takte\n- mit Pipelining: $k + (n - 1)$ Takte (füllen, dann ein Befehl pro Takt)\n- Beschleunigung $\\frac{nk}{k + n - 1} \\to k$ für große $n$\n\n**Beispiel:** $k = 5$, $n = 100$: $500$ statt $104$ Takte → Faktor $\\approx 4{,}8$',
+      calc: '1. $k$ Stufen, $n$ Befehle, ein Takt pro Stufe\n2. ohne Pipelining: $n \\cdot k$ Takte\n3. mit Pipelining: $k + (n - 1)$ Takte (füllen, dann ein Befehl pro Takt)\n4. Beschleunigung $\\frac{nk}{k + n - 1} \\to k$ für große $n$\n\n**Beispiel:** $k = 5$, $n = 100$: $500$ statt $104$ Takte → Faktor $\\approx 4{,}8$',
     },
     {
       term: 'Pipeline-Füll-Diagramm',
       def: 'Zeigt für jeden Takt, welcher Befehl in welcher Stufe ist.\n- bei 5 Stufen ist die Pipeline ab Takt 5 gefüllt\n- danach wird pro Takt ein Befehl fertig',
-      calc: 'Zeichnen:\n- Spalten = Takte, Zeilen = Befehle\n- Befehl $i$ startet in Takt $i$ mit BH\n- je Takt eine Stufe weiter: BH, BD, AF, SP, ES\n- Stalls als zusätzliche Wiederholung einer Stufe eintragen',
+      calc: 'Zeichnen:\n1. Spalten = Takte, Zeilen = Befehle\n2. Befehl $i$ startet in Takt $i$ mit BH\n3. je Takt eine Stufe weiter: BH, BD, AF, SP, ES\n4. Stalls als zusätzliche Wiederholung einer Stufe eintragen',
     },
     {
       term: 'Datenkonflikt',
       def: 'Ein Befehl braucht ein Ergebnis, das ein vorheriger Befehl noch nicht in den Registerblock geschrieben hat.',
-      calc: 'Konflikte finden:\n- für jeden Befehl das Zielregister notieren\n- folgende Befehle prüfen, ob sie es als Quelle lesen\n- liegen weniger als 3 Befehle dazwischen (ES noch nicht fertig) → Datenkonflikt, ohne Forwarding 3 NOPs nötig',
+      calc: 'Konflikte finden:\n1. für jeden Befehl das Zielregister notieren\n2. folgende Befehle prüfen, ob sie es als Quelle lesen\n3. liegen weniger als 3 Befehle dazwischen (ES noch nicht fertig) → Datenkonflikt, ohne Forwarding 3 NOPs nötig',
       ex: 'ADD $1,$2,$3\nMUL $3,$2,$1   // $1 noch alt!',
     },
     {
@@ -975,7 +975,7 @@ window.DECKS.push({
     {
       term: 'Mittlere Speicherzugriffszeit',
       def: '$$t = h \\cdot t_{\\text{hit}} + (1 - h) \\cdot t_{\\text{miss}}$$ Beispiel: $h = 0{,}9$, $1\\,\\text{ns}$ / $50\\,\\text{ns}$ → $5{,}9\\,\\text{ns}$.',
-      calc: '- $t = h \\cdot t_{\\text{hit}} + (1 - h) \\cdot t_{\\text{miss}}$ einsetzen\n- gesucht $h$: nach $h$ umstellen, $h = \\frac{t_{\\text{miss}} - t}{t_{\\text{miss}} - t_{\\text{hit}}}$',
+      calc: '1. $t = h \\cdot t_{\\text{hit}} + (1 - h) \\cdot t_{\\text{miss}}$ einsetzen\n2. gesucht $h$: nach $h$ umstellen, $h = \\frac{t_{\\text{miss}} - t}{t_{\\text{miss}} - t_{\\text{hit}}}$',
     },
     {
       term: 'Verdrängung',
@@ -984,7 +984,7 @@ window.DECKS.push({
     {
       term: 'LRU',
       def: 'Least Recently Used: Der am längsten nicht verwendete Rahmen wird verdrängt. Aufwendig zu implementieren.',
-      calc: '- Zugriffe der Reihe nach durchgehen, für jeden Rahmen den letzten Zugriff merken\n- Hit: nur Zeitpunkt aktualisieren\n- Miss bei vollem Cache: Rahmen mit dem ältesten letzten Zugriff verdrängen\n\n**Beispiel** (3 Rahmen), Zugriffe A B C A D B:\n- A, B, C: Miss; A: Hit\n- D: Miss, verdrängt B (am längsten unbenutzt)\n- B: Miss, verdrängt C → 5 Misses, 1 Hit',
+      calc: '1. Zugriffe der Reihe nach durchgehen, für jeden Rahmen den letzten Zugriff merken\n2. Hit: nur Zeitpunkt aktualisieren\n3. Miss bei vollem Cache: Rahmen mit dem ältesten letzten Zugriff verdrängen\n\n**Beispiel** (3 Rahmen), Zugriffe A B C A D B:\n- A, B, C: Miss; A: Hit\n- D: Miss, verdrängt B (am längsten unbenutzt)\n- B: Miss, verdrängt C → 5 Misses, 1 Hit',
     },
     {
       term: 'LFU',
@@ -993,7 +993,7 @@ window.DECKS.push({
     {
       term: 'FIFO (Cache)',
       def: 'First In First Out: Rahmen werden in der Reihenfolge verdrängt, in der sie in den Cache geschrieben wurden.',
-      calc: '- Rahmen in Ladereihenfolge in einer Warteschlange führen\n- Hit ändert die Reihenfolge **nicht**\n- Miss bei vollem Cache: den zuerst geladenen Rahmen verdrängen\n\n**Beispiel** (3 Rahmen), Zugriffe A B C A D B:\n- A, B, C: Miss; A: Hit\n- D: Miss, verdrängt A (zuerst geladen)\n- B: Hit → 4 Misses, 2 Hits (LRU hier: 5 Misses)',
+      calc: '1. Rahmen in Ladereihenfolge in einer Warteschlange führen\n2. Hit ändert die Reihenfolge **nicht**\n3. Miss bei vollem Cache: den zuerst geladenen Rahmen verdrängen\n\n**Beispiel** (3 Rahmen), Zugriffe A B C A D B:\n- A, B, C: Miss; A: Hit\n- D: Miss, verdrängt A (zuerst geladen)\n- B: Hit → 4 Misses, 2 Hits (LRU hier: 5 Misses)',
     },
     {
       term: 'Random (Verdrängung)',
@@ -1022,7 +1022,7 @@ window.DECKS.push({
     {
       term: 'Direkt-abgebildeter Cache',
       def: 'Jede Speicheradresse hat genau einen festen Cache-Rahmen; Adresse = Schlüssel $k$ | Rahmen-Nr. $f$ | Byte-Auswahl $b$.\n- **Vorteil:** sehr schnell\n- **Nachteil:** gleiche Rahmen-Nummern verdrängen sich ständig',
-      calc: 'Adresse aufteilen:\n- $b = \\text{ld}(\\text{Rahmengröße in Byte})$\n- $f = \\text{ld}(\\text{Anzahl Rahmen})$\n- $k = 64 - f - b$\n- Rahmen-Nr. = Bits $b \\ldots b + f - 1$ der Adresse\n- Vergleicher: $k$',
+      calc: 'Adresse aufteilen:\n1. $b = \\text{ld}(\\text{Rahmengröße in Byte})$\n2. $f = \\text{ld}(\\text{Anzahl Rahmen})$\n3. $k = 64 - f - b$\n4. Rahmen-Nr. = Bits $b \\ldots b + f - 1$ der Adresse\n5. Vergleicher: $k$',
       ex: 'Adresse: [ k Bit | f Bit | b Bit ]\nRahmengröße = 2^b Byte\nAnzahl Rahmen = 2^f',
     },
     {
@@ -1040,13 +1040,13 @@ window.DECKS.push({
     {
       term: 'Voll-assoziativer Cache',
       def: 'Ein Speicherblock darf in jedem Cache-Rahmen liegen; Adresse = Schlüssel | Byte-Auswahl.\n- **Vorteil:** wenig Verdrängung\n- **Nachteil:** Schlüssel mit allen Tags vergleichen → langsam, viele Vergleicher',
-      calc: '- $b = \\text{ld}(\\text{Rahmengröße})$, $k = 64 - b$\n- Anzahl Rahmen = Cachegröße / Rahmengröße\n- Vergleicher: Anzahl Rahmen $\\cdot\\, k$',
+      calc: '1. $b = \\text{ld}(\\text{Rahmengröße})$, $k = 64 - b$\n2. Anzahl Rahmen = Cachegröße / Rahmengröße\n3. Vergleicher: Anzahl Rahmen $\\cdot\\, k$',
       ex: '32 kB, 256 Byte Rahmen:\n128 Rahmen · 56 Bit = 7168 Vergleicher',
     },
     {
       term: 'Set-assoziativer Cache',
       def: 'Kompromiss; Adresse = Schlüssel $k$ | Set-Nr. $s$ | Byte-Auswahl $b$.\n- jedes Set hat $a$ Rahmen (Assoziativität)\n- nur $a$ Tags werden verglichen ($a \\cdot k$ Vergleicher)',
-      calc: '- $b = \\text{ld}(\\text{Rahmengröße})$\n- Anzahl Sets $= \\frac{\\text{Cachegröße}}{\\text{Rahmengröße} \\cdot a}$, $s = \\text{ld}(\\text{Sets})$\n- $k = 64 - s - b$\n- Vergleicher: $a \\cdot k$',
+      calc: '1. $b = \\text{ld}(\\text{Rahmengröße})$\n2. Anzahl Sets $= \\frac{\\text{Cachegröße}}{\\text{Rahmengröße} \\cdot a}$, $s = \\text{ld}(\\text{Sets})$\n3. $k = 64 - s - b$\n4. Vergleicher: $a \\cdot k$',
       ex: '8-fach, 1 MB, 32 Byte Rahmen:\nb = 5, Sets = 2^12 → s = 12\nk = 64 − 12 − 5 = 47',
     },
     {

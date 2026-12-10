@@ -68,7 +68,7 @@ window.DECKS = [
         term: 'Little Endian',
         ask: 'Bedeutung',
         def: 'Byte-Reihenfolge, bei der das niederwertigste Byte an der niedrigsten Adresse steht: `0xFD7BBFA9` liegt als `A9 BF 7B FD` im Speicher.',
-        calc: 'Speicherbild eines Werts bestimmen:\n- Wert in Hex schreiben und in Bytes zerlegen\n- Bytes in umgekehrter Reihenfolge ablegen – niederwertigstes Byte an die niedrigste Adresse',
+        calc: 'Speicherbild eines Werts bestimmen:\n1. Wert in Hex schreiben und in Bytes zerlegen\n2. Bytes in umgekehrter Reihenfolge ablegen – niederwertigstes Byte an die niedrigste Adresse',
       },
       {
         term: 'Bare Metal',
@@ -470,7 +470,7 @@ window.DECKS = [
         term: 'Rückgabewert von main',
         ask: 'Bedeutung',
         def: 'Meldet Erfolg oder Misserfolg (Konstanten aus stdlib.h):\n- $= 0$ → Erfolg (`EXIT_SUCCESS`)\n- $\\neq 0$ → Fehler (`EXIT_FAILURE`)',
-        calc: 'Erfolg eines Programms prüfen:\n- Programm in der Shell ausführen\n- direkt danach `echo $?`\n- 0 → Erfolg, sonst Fehlercode',
+        calc: 'Erfolg eines Programms prüfen:\n1. Programm in der Shell ausführen\n2. direkt danach `echo $?`\n3. 0 → Erfolg, sonst Fehlercode',
         ex: "return EXIT_FAILURE;",
         more: '- Idee: Ein Programm kann nur auf eine Art erfolgreich sein, aber auf viele Arten scheitern → alle Zahlen ≠ 0 bleiben für Fehlerarten frei.\n- `return` in main ist seit C99 optional; fehlt es, gibt main automatisch 0 zurück.\n- In der Shell auslesen mit `echo $?`.',
         moreLabel: 'Details',
@@ -565,14 +565,14 @@ window.DECKS = [
         term: 'ASCII',
         ask: 'Bedeutung',
         def: 'Zeichentabelle, die Zeichen Zahlen zuordnet, z. B. \'A\' = 65 = 0x41, \'d\' = 100.',
-        calc: '- Zeichen in der ASCII-Tabelle suchen\n- Zeile (oberes Nibble) und Spalte (unteres Nibble) ergeben den Hexwert\n- in C einfach `printf("%d", \'A\');`',
+        calc: '1. Zeichen in der ASCII-Tabelle suchen\n2. Zeile (oberes Nibble) und Spalte (unteres Nibble) ergeben den Hexwert\n3. in C einfach `printf("%d", \'A\');`',
         ex: "printf(\"%d\", 'A');  // 65",
       },
       {
         term: 'Default Argument Promotion',
         ask: 'Bedeutung',
         def: 'Argumente mit kleiner Wortbreite (z. B. char, short) werden bei printf auf int erweitert (integer promotion), Gleitkommazahlen auf double.',
-        calc: 'Ausgabe von printf vorhersagen:\n- ist der Typ kleiner als int → auf int erweitern\n- signed: mit dem MSB auffüllen, unsigned: mit 0 auffüllen\n- erweiterten Wert mit dem Platzhalter (z. B. `%x`) ausgeben',
+        calc: 'Ausgabe von printf vorhersagen:\n1. ist der Typ kleiner als int → auf int erweitern\n2. signed: mit dem MSB auffüllen, unsigned: mit 0 auffüllen\n3. erweiterten Wert mit dem Platzhalter (z. B. `%x`) ausgeben',
         ex: "char b = 0xff;\nprintf(\"%x\", b);  // ffffffff",
         more: 'Beispiel `char b = 0xff;` (char ist vorzeichenbehaftet, MSB gesetzt → −1):\n- Erweiterung mit 24 Einsen → `11111111 … 11111111`\n- `%x` gibt `ffffffff` aus, `%u` gibt 4294967295 aus\n\nMit `unsigned char b = 0xff;` (= 255) wird mit 24 Nullen erweitert → `%x` gibt `ff` aus.\n\nAbhilfe: Längenangabe, z. B. `%hhx` → nur die untersten 8 Bit.',
         moreLabel: 'Beispiel',
@@ -596,7 +596,7 @@ window.DECKS = [
         term: 'sizeof',
         ask: 'Bedeutung',
         def: 'Operator (keine Funktion!), der die Größe eines Ausdrucks oder Typs in Byte liefert.\n- wird vom Compiler ausgewertet\n- Ausgabe mit `%zu`',
-        calc: '- `sizeof(Typ)` oder `sizeof Ausdruck` schreiben\n- mit `%zu` ausgeben\n- Wert hängt von der Plattform ab (z. B. int meist 4)',
+        calc: '1. `sizeof(Typ)` oder `sizeof Ausdruck` schreiben\n2. mit `%zu` ausgeben\n3. Wert hängt von der Plattform ab (z. B. int meist 4)',
         ex: "printf(\"%zu\", sizeof(int));  // 4",
       },
       {
@@ -609,7 +609,7 @@ window.DECKS = [
         term: 'Breite (printf)',
         ask: 'Bedeutung',
         def: 'Mindestanzahl an Stellen der Ausgabe. Ist sie größer als nötig, wird rechtsbündig mit Leerzeichen aufgefüllt, z. B. `[%5d]` → `[   12]`.',
-        calc: '- Länge der Ausgabe ohne Breite bestimmen\n- ist sie kleiner als die Breite → links mit Leerzeichen auffüllen\n- sonst unverändert ausgeben',
+        calc: '1. Länge der Ausgabe ohne Breite bestimmen\n2. ist sie kleiner als die Breite → links mit Leerzeichen auffüllen\n3. sonst unverändert ausgeben',
       },
       {
         term: 'Genauigkeit (printf)',
@@ -1443,7 +1443,7 @@ window.DECKS = [
         ask: 'Reihenfolge',
         def: 'Von stark nach schwach bindend:\n- `()` `[]` `->` `.`, dann unär `!` `~` `++` `--` `-` `*` `&` Cast\n- `*` `/` `%`, dann `+` `-`, dann `<<` `>>`\n- `<` `<=` `>` `>=`, dann `==` `!=`\n- `&`, `^`, `|`, dann `&&`, dann `||`\n- `?:`, dann `=` `+=` …, zuletzt `,`',
         ex: 'int a = 7 - 6 / 3;      // 5\nint b = (7 - 6) / 3;    // 0\nint c = 1 + 2 == 3;     // 1',
-        calc: 'Ausdruck auswerten:\n- Klammern zuerst\n- dann nach Rangfolge: Punkt (`*` `/` `%`) vor Strich (`+` `-`)\n- gleich starke Operatoren von links nach rechts (Zuweisung von rechts)\n- bei `/` und `%` mit Ganzzahlen: Nachkommastellen abschneiden\n\n`7 - 6 / 3` → `6 / 3 = 2` → `7 - 2 = 5`',
+        calc: 'Ausdruck auswerten:\n1. Klammern zuerst\n2. dann nach Rangfolge: Punkt (`*` `/` `%`) vor Strich (`+` `-`)\n3. gleich starke Operatoren von links nach rechts (Zuweisung von rechts)\n4. bei `/` und `%` mit Ganzzahlen: Nachkommastellen abschneiden\n\n`7 - 6 / 3` → `6 / 3 = 2` → `7 - 2 = 5`',
       },
       {
         term: 'Kurzform für a = a + 3',
@@ -1546,7 +1546,7 @@ window.DECKS = [
         ask: 'Unterschied',
         def: '- **Bitoperatoren** (`&`, `|`, `^`, `~`) verknüpfen jedes Bit einzeln\n- **logische Operatoren** (`&&`, `||`, `!`) nehmen ganze Werte als wahr/falsch und liefern 0 oder 1',
         ex: '6 & 1    // 0\n6 && 1   // 1',
-        calc: 'Bitoperation berechnen:\n- beide Operanden binär untereinander schreiben\n- Stelle für Stelle verknüpfen (`&`: beide 1, `|`: mind. eine 1, `^`: verschieden)\n- Ergebnis in Hex/Dezimal zurückwandeln\n\n`0x0C & 0x0A`: `1100 & 1010 = 1000` → `0x08`',
+        calc: 'Bitoperation berechnen:\n1. beide Operanden binär untereinander schreiben\n2. Stelle für Stelle verknüpfen (`&`: beide 1, `|`: mind. eine 1, `^`: verschieden)\n3. Ergebnis in Hex/Dezimal zurückwandeln\n\n`0x0C & 0x0A`: `1100 & 1010 = 1000` → `0x08`',
       },
       {
         term: 'Bit n setzen (die anderen bleiben)',
@@ -1620,7 +1620,7 @@ window.DECKS = [
         ask: 'Funktionsweise',
         def: '`for (Init; Bedingung; Schritt)`:\n- Init einmal zu Beginn\n- Bedingung vor jedem Durchlauf\n- Schritt nach jedem Durchlauf',
         ex: 'for (int i = 0; i < 5; i++) {\n    printf("%d ", i);   // 0 1 2 3 4\n}',
-        calc: 'Anzahl der Durchläufe bestimmen:\n- Startwert, Endbedingung und Schrittweite ablesen\n- `for (i = a; i < b; i += s)`: $\\lceil (b - a) / s \\rceil$ Durchläufe (0, wenn $a \\ge b$)\n- bei `<=` statt `<`: $\\lfloor (b - a) / s \\rfloor + 1$\n- im Zweifel die ersten und letzten Werte von `i` ausschreiben\n\n`for (i = 0; i < 10; i += 3)` → 0, 3, 6, 9 → 4 Durchläufe',
+        calc: 'Anzahl der Durchläufe bestimmen:\n1. Startwert, Endbedingung und Schrittweite ablesen\n2. `for (i = a; i < b; i += s)`: $\\lceil (b - a) / s \\rceil$ Durchläufe (0, wenn $a \\ge b$)\n3. bei `<=` statt `<`: $\\lfloor (b - a) / s \\rfloor + 1$\n4. im Zweifel die ersten und letzten Werte von `i` ausschreiben\n\n`for (i = 0; i < 10; i += 3)` → 0, 3, 6, 9 → 4 Durchläufe',
       },
       {
         term: 'Schleife (oder switch) sofort verlassen',
@@ -1664,7 +1664,7 @@ window.DECKS = [
         ask: 'Bedeutung',
         def: 'Feste Anzahl von Elementen gleichen Typs hintereinander im Speicher.\n- Index von 0 bis $n - 1$\n- keine Prüfung der Grenzen: `a[n]` ist ein Fehler, den der Compiler nicht meldet',
         ex: 'int a[5];                    // Indizes 0 ... 4\nint b[] = {3, 1, 4, 1, 5};   // Größe 5 aus der Initialisierung\nint c[5] = {0};              // alle Elemente 0\na[0] = 7;\nint n = sizeof b / sizeof b[0];   // 5',
-        calc: 'Anzahl der Elemente bestimmen:\n- `sizeof a` liefert die Gesamtgröße in Byte\n- durch die Größe eines Elements `sizeof a[0]` teilen\n- funktioniert nur, wo `a` als Array definiert ist (nicht bei einem Zeiger-Parameter)',
+        calc: 'Anzahl der Elemente bestimmen:\n1. `sizeof a` liefert die Gesamtgröße in Byte\n2. durch die Größe eines Elements `sizeof a[0]` teilen\n3. funktioniert nur, wo `a` als Array definiert ist (nicht bei einem Zeiger-Parameter)',
       },
       {
         term: 'Zeichenketten in C',
@@ -2086,7 +2086,7 @@ window.DECKS = [
         ask: 'Bedeutung',
         def: 'Kleinste bedeutungstragende Einheit des Quelltexts, z. B. Schlüsselwort, Identifier, Zahl, Operator, `;`. Der Lexer zerlegt den Quelltext in Token.',
         ex: 'int a = 7-6/3;\n// int | a | = | 7 | - | 6 | / | 3 | ;',
-        calc: 'Quelltext in Token zerlegen:\n- von links nach rechts lesen\n- Schlüsselwörter und Identifier: zusammenhängende Buchstaben/Ziffern/`_`\n- Zahlen: zusammenhängende Ziffern\n- Operatoren und Satzzeichen (`=`, `-`, `;`, `(`) einzeln\n- Leerzeichen und Kommentare trennen nur, sind selbst kein Token',
+        calc: 'Quelltext in Token zerlegen:\n1. von links nach rechts lesen\n2. Schlüsselwörter und Identifier: zusammenhängende Buchstaben/Ziffern/`_`\n3. Zahlen: zusammenhängende Ziffern\n4. Operatoren und Satzzeichen (`=`, `-`, `;`, `(`) einzeln\n5. Leerzeichen und Kommentare trennen nur, sind selbst kein Token',
       },
       {
         term: 'Schlüsselwort vs. Identifier',

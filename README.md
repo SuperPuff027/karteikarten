@@ -44,10 +44,10 @@ Lernstand und eigene Karten werden nur im eigenen Browser gespeichert (localStor
 ## Enthaltene Lernsets
 
 - **Programmierpraktikum** (TUM Elektrotechnik, 1. Semester) – das Wichtigste fürs Programmieren mit kurzen Codebeispielen, in 3 Kapitel-Unterordnern plus Unterordner C-Syntax nach dem C-Syntax-Überblick (Grundgerüst, Datentypen, printf/scanf, Operatoren, Kontrollstrukturen, Funktionen, Arrays/Strings, Zeiger, struct, Heap, Präprozessor, Header, Shell, typische Fehler); jede Karte fragt nur eine Sache ab (z. B. vorne „Gleitkommazahl doppelter Genauigkeit“, hinten `double`); unter dem Begriff steht, was gefragt ist (z. B. „(→ Datentyp)“, „(→ Formatspezifizierer)“, „(→ Befehl)“), Datentyp-Karten zeigen hinten auch den printf-Platzhalter und ein Beispiel
-- **Schaltungstheorie** (TUM Elektrotechnik, 1. Semester) – in 11 Kapitel-Unterordnern, einzeln oder alle zusammen lernbar; Berechnungs-Karten mit durchgerechneten Zahlenbeispielen und 42 selbst gezeichneten Schaltbild-Karten (erzeugt mit `tools/schaltbilder.py`)
+- **Schaltungstheorie** (TUM Elektrotechnik, 1. Semester) – in 11 Kapitel-Unterordnern, einzeln oder alle zusammen lernbar; Berechnungs-Karten mit durchgerechneten Zahlenbeispielen und 45 selbst gezeichneten Schaltbild-Karten (erzeugt mit `tools/schaltbilder.py`)
 - **Computertechnik** (TUM Elektrotechnik, 1. Semester) – Zahlendarstellung, arithmetische Schaltungen, Universalrechner, Befehlssätze, MMIX, Pipelining, Cache; in 8 Kapitel-Unterordnern, mit kurzen MMIX-Codebeispielen und 25 selbst gezeichneten Schaltbild-Karten (erzeugt mit `tools/ct_schaltbilder.py`)
 - **Lineare Algebra 1** (TUM Elektrotechnik, 1. Semester) – Vektoren, LGS, Gauß, Matrizen, Inverse, Unterräume, Rangsatz, lineare Abbildungen, Basiswechsel, Markov-Ketten, Eigenwerte, Determinanten; in Kapitel-Unterordnern, mit 4 selbst gezeichneten Skizzen (`tools/la_schaltbilder.py`)
-- **Analysis1** (TUM Elektrotechnik, 1. Semester) – Kapitel 1–4: Mengen, Induktion, Zahlbereiche, Ungleichungen, Supremum, Binomialformel, Trigonometrie, komplexe Zahlen, Folgen, Grenzwerte, Reihen, Funktionsgrenzwerte, Stetigkeit, Folgen und Reihen in ℂ, komplexe Exponentialfunktion, Potenzreihen; in Abschnitts-Unterordnern, mit Berechnungs-Karten und 4 Skizzen (`tools/an_schaltbilder.py`)
+- **Analysis1** (TUM Elektrotechnik, 1. Semester) – Kapitel 1–4: Mengen, Induktion, Zahlbereiche, Ungleichungen, Supremum, Binomialformel, Trigonometrie, komplexe Zahlen, Folgen, Grenzwerte, Reihen, Funktionsgrenzwerte, Stetigkeit, Folgen und Reihen in ℂ, komplexe Exponentialfunktion, Potenzreihen; in Abschnitts-Unterordnern, mit Berechnungs-Karten und 4 Skizzen (`tools/an_schaltbilder.py`) – dazu der Unterordner **Sätze** mit allen 28 nummerierten Sätzen des Skripts (Kapitel 1–4), nach Kapiteln gegliedert
 - **Digitaltechnik** (TUM Elektrotechnik, 1. Semester) – Boolesche Algebra, Boolesche Funktionen und Normalformen, MOSFET, CMOS-Inverter und Verlustleistung, CMOS-Gatterentwurf, Logikminimierung (Karnaugh, Quine-McCluskey, Resolventenmethode), Multiplexer und Addierer, Flip-Flops, Timing, Pipelining, FSM, Speicher; gewichtet nach Zentral- und Tutorübung, in 11 Kapitel-Unterordnern, mit Berechnungs-Karten (selbst gewählte Zahlenbeispiele) und 9 Schaltbild-Karten (`tools/dt_schaltbilder.py`)
 
 ## Zusammenfassungen
@@ -82,14 +82,18 @@ Lernsets stehen in [`decks.js`](decks.js). Jeder Eintrag ist ein Ordner:
 }
 ```
 
+Kapitel mit `{ chapter: '…', folder: 'Sätze' }` landen in einem eigenen Unterordner des Lernsets (Beispiel: Analysis1 → Sätze → Kapitel); Karten mit `kind: 'satz'` heißen auf der Karte „Satz“ / „Aussage“.
+
 Weitere Möglichkeiten (siehe [`decks/schaltungstheorie.js`](decks/schaltungstheorie.js)):
 
 - `{ chapter: '1 Grundlagen' }` zwischen den Karten teilt das Lernset in Kapitel-Unterordner
 - Karten mit `img: 'schaltbilder/datei.png'` sind Schaltbild-Karten (eine Seite Begriff, andere Seite Bild + `def` als Bildunterschrift)
 - weitere Lernset-Dateien in `index.html` und `sw.js` eintragen
 
-Formatierung in Texten: Leerzeile = neuer Absatz, `- ` = Liste, `**fett**`, `` `code` ``,
+Formatierung in Texten: Leerzeile = neuer Absatz, `- ` = Liste, `1. ` = nummerierte Liste (z. B. Rechenschritte), `(I) ` bzw. `(a) ` am Zeilenanfang = Fallunterscheidung (jede Nummer in eigener Zeile), `**fett**`, `` `code` ``,
 Formeln im LaTeX-Stil mit `$…$` (im Text) oder `$$…$$` (abgesetzt). In JavaScript-Strings Backslashes verdoppeln, z. B. `'$\\frac{a}{b}$'`.
+
+Formeln brechen nie um: Eine zu breite Formel wird automatisch verkleinert. Lange Formeln deshalb lieber abgesetzt (`$$…$$`) schreiben und Gleichungsketten mit `\begin{aligned} a &= b \\ &= c \end{aligned}` auf mehrere Zeilen verteilen.
 
 ## Lokal starten
 
