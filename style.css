@@ -211,12 +211,12 @@ button.row:active { background: var(--press); }
   aspect-ratio: 1.6 / 1;
   position: relative; cursor: pointer; user-select: none;
 }
-.card .inner {
+.card > .inner {
   position: absolute; inset: 0;
   transform-style: preserve-3d;
   transition: transform .55s cubic-bezier(.2, .7, .2, 1);
 }
-.card.flipped .inner { transform: rotateY(180deg); }
+.card.flipped > .inner { transform: rotateY(180deg); }
 .face {
   position: absolute; inset: 0;
   backface-visibility: hidden; -webkit-backface-visibility: hidden;

@@ -943,5 +943,155 @@ window.DECKS.push({
       def: '$\\sum a_n (z - z_0)^n$: Konvergenzradius $R$ wie bei Zentrum 0 berechnen.\n- absolut konvergent in $$B_R(z_0) = \\{z \\in \\mathbb{C} \\mid |z - z_0| < R\\}$$\n- divergent für $|z - z_0| > R$\n- Rand $|z - z_0| = R$ einzeln prüfen',
       calc: '1. $a_n$ ablesen (Faktor vor $(z - z_0)^n$)\n2. $R$ wie üblich berechnen\n3. Kreisscheibe um $z_0$ mit Radius $R$ angeben\n\n$\\sum \\frac{(z - 1)^n}{2^n}$: $a_n = 2^{-n}$, $R = \\lim \\frac{2^{-n}}{2^{-n-1}} = 2$ → konvergent für $|z - 1| < 2$',
     },
+
+    // ---------- Ordner „Sätze“: alle nummerierten Sätze des Skripts, nach Kapiteln ----------
+
+    { chapter: "Kapitel 1 · Grundlagen", folder: 'Sätze' },
+    {
+      term: "Satz 1.1 (Additionstheorem)",
+      kind: 'satz',
+      def: "Für alle $x, y \\in \\mathbb{R}$ gilt\n$$\\cos(x + y) = \\cos x \\cos y - \\sin x \\sin y$$\n$$\\sin(x + y) = \\sin x \\cos y + \\cos x \\sin y$$",
+    },
+
+    { chapter: "Kapitel 2 · Folgen und Reihen", folder: 'Sätze' },
+    {
+      term: "Satz 2.1 (Eindeutigkeit des Grenzwerts)",
+      kind: 'satz',
+      def: "Sei $(a_n)$ eine konvergente Folge. Dann ist der Grenzwert eindeutig bestimmt.",
+    },
+    {
+      term: "Satz 2.2 (Konvergent ⇒ beschränkt)",
+      kind: 'satz',
+      def: "Sei $(a_n)$ eine Folge, die gegen eine Zahl $a \\in \\mathbb{R}$ konvergiert. Dann ist die Folge $(a_n)$ beschränkt.",
+    },
+    {
+      term: "Satz 2.3 (Grenzwertsätze für Folgen)",
+      kind: 'satz',
+      def: "Seien $(a_n)$, $(b_n)$ konvergent mit $\\lim\\limits_{n\\to\\infty} a_n = a$ und $\\lim\\limits_{n\\to\\infty} b_n = b$, wobei $a, b \\in \\mathbb{R}$. Dann gilt:\n(a) $\\lim\\limits_{n\\to\\infty} (a_n + b_n) = a + b$\n(b) $\\lim\\limits_{n\\to\\infty} (a_n b_n) = ab$\n(c) falls $b \\neq 0$: $b_n \\neq 0$ für alle $n > N$ und $\\lim\\limits_{n\\to\\infty} \\frac{a_n}{b_n} = \\frac{a}{b}$\n(d) falls $a_n \\ge 0$: $\\lim\\limits_{n\\to\\infty} \\sqrt{a_n} = \\sqrt{a}$\n(e) $\\lim\\limits_{n\\to\\infty} |a_n| = |a|$",
+    },
+    {
+      term: "Satz 2.4 (Ungleichungen im Grenzwert)",
+      kind: 'satz',
+      def: "Seien $(a_n)$, $(b_n)$ konvergent mit $\\lim\\limits_{n\\to\\infty} a_n = a$ und $\\lim\\limits_{n\\to\\infty} b_n = b$, wobei $a, b \\in \\mathbb{R}$, und es gelte $a_n \\le b_n$ für alle $n \\ge N$ mit einem $N \\in \\mathbb{N}$. Dann gilt:\n$$a \\le b$$",
+    },
+    {
+      term: "Satz 2.5 (Sandwich-Theorem)",
+      kind: 'satz',
+      def: "Seien $(a_n)$ und $(b_n)$ konvergent mit demselben Grenzwert:\n$$\\lim_{n\\to\\infty} a_n = \\lim_{n\\to\\infty} b_n = b$$\nErfüllt $(c_n)$ die Ungleichung\n$$a_n \\le c_n \\le b_n \\quad \\text{für alle } n > N,$$\nso ist auch $(c_n)$ konvergent und $\\lim\\limits_{n\\to\\infty} c_n = b$.",
+    },
+    {
+      term: "Satz 2.6 (Monotoniekriterium)",
+      kind: 'satz',
+      def: "Sei $(a_n)$ eine beschränkte Folge, die entweder monoton steigend oder monoton fallend ist. Dann ist diese Folge konvergent.",
+    },
+    {
+      term: "Satz 2.7 (Cauchy-Konvergenzkriterium)",
+      kind: 'satz',
+      def: "Eine Folge $(a_n)$ ist genau dann konvergent, wenn es zu jedem $\\varepsilon > 0$ einen Index $N_\\varepsilon$ gibt mit\n$$|a_m - a_n| < \\varepsilon \\quad \\text{für alle } m, n > N_\\varepsilon.$$",
+    },
+    {
+      term: "Satz 2.8 (Konvergenz und Teilfolgen)",
+      kind: 'satz',
+      def: "Eine Folge $(a_n)$ konvergiert genau dann gegen $a \\in \\mathbb{R}$, wenn alle Teilfolgen $(a_{n_k})$ gegen $a$ konvergieren.",
+    },
+    {
+      term: "Satz 2.9 (Bolzano-Weierstraß)",
+      kind: 'satz',
+      def: "Jede beschränkte Folge hat (mindestens) eine konvergente Teilfolge.",
+    },
+    {
+      term: "Satz 2.10 (Linearität konvergenter Reihen)",
+      kind: 'satz',
+      def: "Seien $\\sum_{n=1}^{\\infty} a_n = a$ und $\\sum_{n=1}^{\\infty} b_n = b$ konvergent mit $a, b \\in \\mathbb{R}$. Dann gilt\n$$\\sum_{n=1}^{\\infty} (a_n \\pm b_n) = a \\pm b$$\n$$\\sum_{n=1}^{\\infty} c\\,a_n = c \\sum_{n=1}^{\\infty} a_n \\quad \\text{für alle } c \\in \\mathbb{R}$$",
+    },
+    {
+      term: "Satz 2.11 (Cauchy-Kriterium für Reihen)",
+      kind: 'satz',
+      def: "Eine Reihe $\\sum_{n=1}^{\\infty} a_n$ ist genau dann konvergent, wenn es zu jedem $\\varepsilon > 0$ einen Index $N_\\varepsilon$ gibt mit\n$$\\left| \\sum_{k=m+1}^{n} a_k \\right| < \\varepsilon \\quad \\text{für alle } n > m > N_\\varepsilon.$$",
+    },
+    {
+      term: "Satz 2.12 (Notwendige Bedingung)",
+      kind: 'satz',
+      def: "Sei $\\sum_{n=1}^{\\infty} a_n$ eine konvergente Reihe. Dann ist $(a_n)$ eine Nullfolge.\n- nur notwendig: $\\frac{1}{n} \\to 0$, aber $\\sum \\frac{1}{n}$ divergiert",
+    },
+    {
+      term: "Satz 2.13 (Absolute Konvergenz ⇒ Konvergenz)",
+      kind: 'satz',
+      def: "Jede absolut konvergente Reihe ist konvergent.",
+    },
+    {
+      term: "Satz 2.14 (Leibniz-Kriterium)",
+      kind: 'satz',
+      def: "Sei $(a_n)$ eine monoton fallende Nullfolge (mit $a_n \\ge 0$). Dann konvergiert die alternierende Reihe\n$$\\sum_{n=1}^{\\infty} (-1)^n a_n.$$",
+    },
+    {
+      term: "Satz 2.15 (Beschränkte Partialsummen)",
+      kind: 'satz',
+      def: "Ist die Folge der Partialsummen von $\\sum_{n=1}^{\\infty} |a_n|$ beschränkt, dann ist die Reihe $\\sum_{n=1}^{\\infty} a_n$ absolut konvergent.",
+    },
+    {
+      term: "Satz 2.16 (Majoranten-/Minorantenkriterium)",
+      kind: 'satz',
+      def: "Es gelte $|a_n| \\le b_n$ für alle $n \\ge N$ mit einem $N \\in \\mathbb{N}$. Dann:\n(a) $\\sum_{n=1}^{\\infty} b_n$ konvergent $\\Rightarrow$ $\\sum_{n=1}^{\\infty} a_n$ absolut konvergent\n(b) $\\sum_{n=1}^{\\infty} |a_n|$ divergent $\\Rightarrow$ $\\sum_{n=1}^{\\infty} b_n$ divergent",
+    },
+    {
+      term: "Satz 2.17 (Quotientenkriterium)",
+      kind: 'satz',
+      def: "Für die Folge $(a_n)$ betrachtet man die Quotienten $\\frac{a_{n+1}}{a_n}$.\n(a) Gilt mit einem $N \\in \\mathbb{N}$ und $0 < q < 1$\n$$\\left| \\frac{a_{n+1}}{a_n} \\right| \\le q < 1 \\quad \\text{für alle } n > N,$$\nso ist $\\sum_{n=1}^{\\infty} a_n$ absolut konvergent.\n(b) Gilt\n$$\\left| \\frac{a_{n+1}}{a_n} \\right| \\ge 1 \\quad \\text{für alle } n > N,$$\nso ist $\\sum_{n=1}^{\\infty} a_n$ divergent.",
+    },
+    {
+      term: "Satz 2.18 (Wurzelkriterium)",
+      kind: 'satz',
+      def: "Sei $\\sum_{n=1}^{\\infty} a_n$ gegeben und es existiere\n$$\\mu = \\lim_{n\\to\\infty} \\sqrt[n]{|a_n|}.$$\n- $\\mu < 1$: die Reihe konvergiert absolut\n- $\\mu > 1$: die Reihe divergiert",
+    },
+
+    { chapter: "Kapitel 3 · Grenzwerte, Stetigkeit", folder: 'Sätze' },
+    {
+      term: "Satz 3.1 (Grenzwertsätze für Funktionen)",
+      kind: 'satz',
+      def: "Aus $\\lim\\limits_{x\\to a} f(x) = c$ und $\\lim\\limits_{x\\to a} g(x) = d$ mit $c, d \\in \\mathbb{R}$ folgt:\n(a) $\\lim\\limits_{x\\to a} \\big(f(x) + g(x)\\big) = c + d$\n(b) $\\lim\\limits_{x\\to a} \\big(f(x)\\, g(x)\\big) = c\\, d$\n(c) $\\lim\\limits_{x\\to a} \\frac{f(x)}{g(x)} = \\frac{c}{d}$, falls $d \\neq 0$",
+    },
+    {
+      term: "Satz 3.2 (Sandwich-Kriterium)",
+      kind: 'satz',
+      def: "Seien $f, g, h\\colon I \\to \\mathbb{R}$ und für ein $\\delta > 0$ gelte\n$$g(x) \\le f(x) \\le h(x) \\quad \\text{für alle } x \\in (a - \\delta, a + \\delta),\\ x \\neq a.$$\nAus $\\lim\\limits_{x\\to a} g(x) = \\lim\\limits_{x\\to a} h(x) = c$ folgt dann\n$$\\lim_{x\\to a} f(x) = c.$$",
+    },
+    {
+      term: "Satz 3.3 (Rechenregeln stetiger Funktionen)",
+      kind: 'satz',
+      def: "Seien $f, g\\colon I \\to \\mathbb{R}$ stetig in $x_0 \\in I$ und $\\alpha \\in \\mathbb{R}$. Dann sind $f + g$, $\\alpha f$ und $f g$ stetig in $x_0$.\n\nIst zusätzlich $g(x_0) \\neq 0$, so ist auch $\\frac{f}{g}$ stetig in $x_0$.",
+    },
+    {
+      term: "Satz 3.4 (Komposition stetiger Funktionen)",
+      kind: 'satz',
+      def: "Sei $f\\colon I \\to \\mathbb{R}$ stetig in $x_0 \\in I$ mit $f(x_0) \\in J$, und sei $h\\colon J \\to \\mathbb{R}$ stetig in $y_0 = f(x_0)$. Dann ist\n$$(h \\circ f)(x) = h\\big(f(x)\\big)$$\nstetig in $x_0$.",
+    },
+    {
+      term: "Satz 3.5 (Stetige Funktionen auf [a, b])",
+      kind: 'satz',
+      def: "Sei $I = [a, b]$ beschränkt und abgeschlossen und $f\\colon I \\to \\mathbb{R}$ stetig. Dann gilt:\n(a) $f$ ist beschränkt: es gibt $C$ mit $|f(x)| \\le C$ für alle $x \\in I$\n(b) $f$ nimmt Maximum und Minimum an: $$m = \\min_{x \\in I} f(x) = f(x_{\\min})$$ $$M = \\max_{x \\in I} f(x) = f(x_{\\max})$$\n(c) **Zwischenwertsatz:** zu jedem $c$ mit $m \\le c \\le M$ gibt es ein $\\xi \\in I$ mit $c = f(\\xi)$",
+    },
+    {
+      term: "Satz 3.6 (Nullstellensatz)",
+      kind: 'satz',
+      def: "Sei $f\\colon [a, b] \\to \\mathbb{R}$ stetig. Haben $f(a)$ und $f(b)$ entgegengesetzte Vorzeichen, d. h.\n$$f(a)\\, f(b) < 0,$$\nso gibt es mindestens eine Nullstelle $x_0 \\in (a, b)$ von $f$.",
+    },
+    {
+      term: "Satz 3.7 (Fixpunktsatz)",
+      kind: 'satz',
+      def: "Sei $f\\colon [a, b] \\to [a, b]$ eine stetige Selbstabbildung des Intervalls $[a, b]$. Dann gibt es einen Fixpunkt $\\bar{x} \\in [a, b]$ mit\n$$f(\\bar{x}) = \\bar{x}.$$",
+    },
+
+    { chapter: "Kapitel 4 · Reihen in ℂ, Potenzreihen", folder: 'Sätze' },
+    {
+      term: "Satz 4.1 (Konvergenzradius)",
+      kind: 'satz',
+      def: "Für eine Potenzreihe $\\sum_{n=0}^{\\infty} a_n z^n$ gibt es $R \\ge 0$ oder $R = +\\infty$, so dass gilt:\n(a) $R = 0$: die Reihe konvergiert nur für $z = 0$\n(b) $R > 0$ reell: absolut konvergent für $|z| < R$, divergent für $|z| > R$\n(c) $R = +\\infty$: absolut konvergent für alle $z \\in \\mathbb{C}$",
+    },
+    {
+      term: "Satz 4.2 (Formel für den Konvergenzradius)",
+      kind: 'satz',
+      def: "Für eine Potenzreihe $\\sum_{n=0}^{\\infty} a_n z^n$ gilt\n$$R = \\frac{1}{\\limsup\\limits_{n\\to\\infty} \\sqrt[n]{|a_n|}}$$\n- $\\limsup\\limits_{n\\to\\infty} \\sqrt[n]{|a_n|} = 0$ $\\Rightarrow$ $R = +\\infty$\n- $\\limsup\\limits_{n\\to\\infty} \\sqrt[n]{|a_n|} = +\\infty$ $\\Rightarrow$ $R = 0$",
+    },
   ],
 });

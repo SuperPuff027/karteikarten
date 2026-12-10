@@ -58,7 +58,7 @@
       if (all || prefs.images) out.push({ term: c.term, img: c.img, text: c.def || '', label: 'Schaltbild' });
       return out;
     }
-    if (c.def) out.push({ term: c.term, text: c.def, ex: c.ex, label: null, ask: c.ask });
+    if (c.def) out.push({ term: c.term, text: c.def, ex: c.ex, label: null, ask: c.ask, kind: c.kind });
     if (c.more && (all || prefs.extended)) out.push({ term: c.term, text: c.more, label: c.moreLabel || 'Methode' });
     // Rechenweg-Karte: Vorderseite „Begriff: Berechnung“, Rückseite die Schritte
     if (c.calc) out.push({ term: c.term, text: c.calc, ex: c.calcEx, label: 'Berechnung' });
@@ -91,7 +91,7 @@
     const id = d.id || 'deck-' + i, color = d.color || COLORS[i % COLORS.length];
     const cards = [], chapters = [], seen = {};
     for (const orig of d.cards || []) {
-      if (orig.chapter) { chapters.push({ name: orig.chapter, group: orig.group || '', cards: [] }); continue; }
+      if (orig.chapter) { chapters.push({ name: orig.chapter, group: orig.group || '', folder: orig.folder || '', cards: [] }); continue; }
       // Schlüssel für eigene Änderungen: Lernset + ursprünglicher Begriff (+ Nummer bei gleichen Begriffen)
       const base = id + '|' + orig.term + '|' + (orig.img ? 'img' : '');
       const editKey = base + '|' + (seen[base] = (seen[base] || 0) + 1);
@@ -99,22 +99,33 @@
       cards.push(c);
       if (chapters.length) chapters[chapters.length - 1].cards.push(c);
     }
-    return {
-      id, name: d.name, color, cards, builtin: true, description: d.description || '',
-      chapters: chapters.map((ch, k) => ({
-        id: id + '::' + k, name: ch.name, group: ch.group, color, cards: ch.cards, builtin: true,
-        parentId: id, statId: id, isChapter: true,
-      })),
-    };
+    const chs = chapters.map((ch, k) => ({
+      id: id + '::' + k, name: ch.name, group: ch.group, folder: ch.folder, color, cards: ch.cards, builtin: true,
+      parentId: id, statId: id, isChapter: true,
+    }));
+    // Kapitel mit { folder: '…' } liegen in einem eigenen Unterordner (z. B. „Sätze“), der wieder Kapitel enthält
+    const subfolders = [];
+    for (const ch of chs) {
+      if (!ch.folder) continue;
+      let sf = subfolders.find(s => s.name === ch.folder);
+      if (!sf) subfolders.push(sf = {
+        id: id + '::f:' + ch.folder, name: ch.folder, color, cards: [], builtin: true,
+        parentId: id, statId: id, isChapter: true, isSub: true, chapters: [],
+      });
+      ch.parentId = sf.id;
+      sf.chapters.push(ch);
+      sf.cards = sf.cards.concat(ch.cards);
+    }
+    return { id, name: d.name, color, cards, builtin: true, description: d.description || '', chapters: chs, subfolders };
   }
   function folders() {
     const builtin = (window.DECKS || []).map(parseDeck);
-    return builtin.concat(userFolders.map(f => Object.assign({ cards: [], builtin: false, chapters: [] }, f)));
+    return builtin.concat(userFolders.map(f => Object.assign({ cards: [], builtin: false, chapters: [], subfolders: [] }, f)));
   }
   function folderById(id) {
     for (const f of folders()) {
       if (f.id === id) return f;
-      const ch = f.chapters.find(c => c.id === id);
+      const ch = f.chapters.find(c => c.id === id) || (f.subfolders || []).find(s => s.id === id);
       if (ch) return ch;
     }
     return null;
@@ -128,11 +139,14 @@
     const cs = cardsOf(f);
     const terms = cs.filter(c => !c.img && c.def).length, more = cs.filter(c => c.more).length, imgs = cs.filter(c => c.img).length;
     const calcs = cs.filter(c => c.calc).length;
-    const parts = [terms + (terms === 1 ? ' Begriff' : ' Begriffe')];
+    const satz = (f.isSub ? f.name : f.folder) === 'Sätze';
+    const parts = [terms + (satz ? (terms === 1 ? ' Satz' : ' Sätze') : (terms === 1 ? ' Begriff' : ' Begriffe'))];
     if (more) parts.push(more + ' Vertiefung' + (more === 1 ? '' : 'en'));
     if (calcs) parts.push(calcs + ' Berechnung' + (calcs === 1 ? '' : 'en'));
     if (imgs) parts.push(imgs + ' Schaltbild' + (imgs === 1 ? '' : 'er'));
-    if (f.chapters && f.chapters.length) parts.push(f.chapters.length + ' Kapitel');
+    const own = (f.chapters || []).filter(ch => f.isSub || !ch.folder).length;
+    if (own) parts.push(own + ' Kapitel');
+    if (f.subfolders && f.subfolders.length) parts.push(f.subfolders.map(s => s.chapters.length ? s.name : '').filter(Boolean).join(', '));
     return parts.join(' · ');
   }
 
@@ -478,6 +492,8 @@
     const cs = cardsOf(f);
     const total = studyItems(f).length;
     const hasChapters = f.chapters && f.chapters.length;
+    const subs = f.subfolders || [];
+    const listChapters = hasChapters ? f.chapters.filter(ch => f.isSub || !ch.folder) : [];
     const hasImages = cs.some(c => c.img);
     const parent = f.parentId ? folderById(f.parentId) : null;
     const chapterRow = ch => `<button class="row" data-action="open" data-id="${esc(ch.id)}">
@@ -489,7 +505,7 @@
         <div class="left"><button class="icon-btn" data-action="up" aria-label="Zurück">${icon.back}</button>
         <h1>${esc(f.name)}</h1></div>${themeBtn()}
       </div>
-      ${parent ? `<p class="muted" style="margin:-14px 4px 0">Kapitel aus ${esc(parent.name)}</p>` : ''}
+      ${parent ? `<p class="muted" style="margin:-14px 4px 0">${f.isSub ? 'Ordner in' : 'Kapitel aus'} ${esc(parent.name)}</p>` : ''}
       ${f.description ? `<p class="muted" style="margin:-14px 4px 0">${esc(f.description)}</p>` : ''}
 
       <div class="search-box">
@@ -530,7 +546,9 @@
       <div style="margin-top:22px"><button class="btn primary block" data-action="study" ${total ? '' : 'disabled'}>${hasChapters ? 'Alle Kapitel zusammen lernen' : 'Lernen'}</button></div>
       ${(n => n ? `<div style="margin-top:10px"><button class="btn block" data-action="study-weak">${weakLabel(n)}</button></div>` : '')(total ? weakItems(f).length : 0)}
 
-      ${hasChapters ? chapterGroups(f.chapters).map(g => `<div class="section-label">${esc(g.name)}</div>
+      ${subs.length ? `<div class="section-label">Ordner</div>
+      <div class="list">${subs.map(chapterRow).join('')}</div>` : ''}
+      ${hasChapters ? chapterGroups(listChapters).map(g => `<div class="section-label">${esc(g.name)}</div>
       <div class="list">${g.chapters.map(chapterRow).join('')}</div>`).join('') : `
       <div class="section-label">Karten</div>
       <div class="list">${cs.length ? cs.map((c, i) => cardRow(f, c, `data-action="view-card" data-idx="${i}"`)).join('') : '<div class="empty">Dieser Ordner ist noch leer.</div>'}</div>`}
@@ -780,7 +798,9 @@
     } else {
       inner = `<div class="text ${lengthClass(item.text)}">${rich(item.text)}${ex}</div>`;
     }
-    const corner = showTerm ? (item.label ? 'Begriff · ' + esc(item.label) : 'Begriff') : (item.label ? esc(item.label) : 'Definition');
+    // Sätze heißen „Satz“ / „Aussage“ statt „Begriff“ / „Definition“
+    const [front, back] = item.kind === 'satz' ? ['Satz', 'Aussage'] : ['Begriff', 'Definition'];
+    const corner = showTerm ? (item.label ? front + ' · ' + esc(item.label) : front) : (item.label ? esc(item.label) : back);
     return `<div class="face ${side}" style="background:var(--c-${color})">
       <span class="corner">${corner}</span>
       <div class="content">${inner}</div>

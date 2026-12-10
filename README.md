@@ -47,7 +47,7 @@ Lernstand und eigene Karten werden nur im eigenen Browser gespeichert (localStor
 - **Schaltungstheorie** (TUM Elektrotechnik, 1. Semester) – in 11 Kapitel-Unterordnern, einzeln oder alle zusammen lernbar; Berechnungs-Karten mit durchgerechneten Zahlenbeispielen und 45 selbst gezeichneten Schaltbild-Karten (erzeugt mit `tools/schaltbilder.py`)
 - **Computertechnik** (TUM Elektrotechnik, 1. Semester) – Zahlendarstellung, arithmetische Schaltungen, Universalrechner, Befehlssätze, MMIX, Pipelining, Cache; in 8 Kapitel-Unterordnern, mit kurzen MMIX-Codebeispielen und 25 selbst gezeichneten Schaltbild-Karten (erzeugt mit `tools/ct_schaltbilder.py`)
 - **Lineare Algebra 1** (TUM Elektrotechnik, 1. Semester) – Vektoren, LGS, Gauß, Matrizen, Inverse, Unterräume, Rangsatz, lineare Abbildungen, Basiswechsel, Markov-Ketten, Eigenwerte, Determinanten; in Kapitel-Unterordnern, mit 4 selbst gezeichneten Skizzen (`tools/la_schaltbilder.py`)
-- **Analysis1** (TUM Elektrotechnik, 1. Semester) – Kapitel 1–4: Mengen, Induktion, Zahlbereiche, Ungleichungen, Supremum, Binomialformel, Trigonometrie, komplexe Zahlen, Folgen, Grenzwerte, Reihen, Funktionsgrenzwerte, Stetigkeit, Folgen und Reihen in ℂ, komplexe Exponentialfunktion, Potenzreihen; in Abschnitts-Unterordnern, mit Berechnungs-Karten und 4 Skizzen (`tools/an_schaltbilder.py`)
+- **Analysis1** (TUM Elektrotechnik, 1. Semester) – Kapitel 1–4: Mengen, Induktion, Zahlbereiche, Ungleichungen, Supremum, Binomialformel, Trigonometrie, komplexe Zahlen, Folgen, Grenzwerte, Reihen, Funktionsgrenzwerte, Stetigkeit, Folgen und Reihen in ℂ, komplexe Exponentialfunktion, Potenzreihen; in Abschnitts-Unterordnern, mit Berechnungs-Karten und 4 Skizzen (`tools/an_schaltbilder.py`) – dazu der Unterordner **Sätze** mit allen 28 nummerierten Sätzen des Skripts (Kapitel 1–4), nach Kapiteln gegliedert
 
 ## Zusammenfassungen
 
@@ -80,6 +80,8 @@ Lernsets stehen in [`decks.js`](decks.js). Jeder Eintrag ist ein Ordner:
   ],
 }
 ```
+
+Kapitel mit `{ chapter: '…', folder: 'Sätze' }` landen in einem eigenen Unterordner des Lernsets (Beispiel: Analysis1 → Sätze → Kapitel); Karten mit `kind: 'satz'` heißen auf der Karte „Satz“ / „Aussage“.
 
 Weitere Möglichkeiten (siehe [`decks/schaltungstheorie.js`](decks/schaltungstheorie.js)):
 
