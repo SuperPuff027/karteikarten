@@ -177,6 +177,55 @@ def _(s):
     s.text(300, 120, 'Zugriffstransistor', size=13, anchor='start')
 
 
+# ---------------- Standardgatter (Schaltzeichen nach DIN/IEC, Kästchen) ----------------
+GATES = {
+    # name: (Symbol im Kästchen, negierter Ausgang, Anzahl Eingänge, Ausgangsspalte, Gleichung)
+    'and':  ('&', False, 2, '0001', r'$y=a\cdot b$'),
+    'or':   (r'$\geq 1$', False, 2, '0111', r'$y=a+b$'),
+    'not':  (r'$1$', True, 1, '10', r'$y=\overline{a}$'),
+    'nand': ('&', True, 2, '1110', r'$y=\overline{a\cdot b}$'),
+    'nor':  (r'$\geq 1$', True, 2, '1000', r'$y=\overline{a+b}$'),
+    'xor':  (r'$=1$', False, 2, '0110', r'$y=a\oplus b$'),
+    'xnor': (r'$=1$', True, 2, '1001', r'$y=\overline{a\oplus b}$'),
+}
+
+
+def gate_box(s, sym, neg, n):
+    x0, x1, y0, y1 = 70, 150, 40, 160
+    s.rect(x0, y0, x1 - x0, y1 - y0)
+    s.tex((x0 + x1) / 2, 72, sym, size=22)
+    ys = [100] if n == 1 else [75, 125]
+    for yy, lab in zip(ys, 'ab'):
+        wire(s, (25, yy), (x0, yy)); s.text(14, yy, lab, size=18)
+    ox = x1
+    if neg:
+        s.circle(x1 + 6, 100, 6, sw=1.5); ox = x1 + 12
+    wire(s, (ox, 100), (215, 100)); s.text(228, 100, 'y', size=18)
+
+
+def gate_fig(key):
+    sym, neg, n, col, eq = GATES[key]
+
+    def draw(s):
+        gate_box(s, sym, neg, n)
+        cols = ['a', 'y'] if n == 1 else ['a', 'b', 'y']
+        rows = [[format(i, f'0{n}b')[k] for k in range(n)] + [col[i]] for i in range(2 ** n)]
+        x0 = 300
+        for j, c in enumerate(cols):
+            s.text(x0 + j * 40, 40, c, size=17)
+        s.line((x0 - 20, 56), (x0 + (len(cols) - 0.5) * 40, 56), sw=1.0)
+        s.line((x0 + (n - 0.5) * 40, 28), (x0 + (n - 0.5) * 40, 56 + 28 * len(rows)), sw=1.0)
+        for i, r in enumerate(rows):
+            for j, v in enumerate(r):
+                s.text(x0 + j * 40, 76 + i * 28, v, size=17)
+        s.tex(140, 200, eq, size=20)
+    fig('gatter-' + key, 440, 230)(draw)
+
+
+for _k in GATES:
+    gate_fig(_k)
+
+
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     only = sys.argv[1:]
