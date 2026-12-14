@@ -58,7 +58,7 @@
       if (all || prefs.images) out.push({ term: c.term, img: c.img, text: c.def || '', label: 'Schaltbild' });
       return out;
     }
-    if (c.def) out.push({ term: c.term, text: c.def, ex: c.ex, label: null, ask: c.ask, kind: c.kind });
+    if (c.def) out.push({ term: c.term, text: c.def, ex: c.ex, label: null, ask: c.ask, kind: c.kind, topic: c.topic });
     if (c.more && (all || prefs.extended)) out.push({ term: c.term, text: c.more, label: c.moreLabel || 'Methode' });
     // Rechenweg-Karte: Vorderseite „Begriff: Berechnung“, Rückseite die Schritte
     if (c.calc) out.push({ term: c.term, text: c.calc, ex: c.calcEx, label: 'Berechnung' });
@@ -564,7 +564,7 @@
   function cardRow(f, c, attrs, where) {
     return `<div class="row card-preview" ${attrs} role="button" tabindex="0">
           <span class="dot" style="background:${dotFor(stats[statKey(sid(f), c.term, c.img ? 'Schaltbild' : null)])}"></span>
-          <span class="grow">${where ? `<div class="where">${esc(where)}</div>` : ''}<div class="title">${fmt(c.term)}${c.img ? '<span class="tag">Schaltbild</span>' : ''}${c.more ? `<span class="tag">+ ${esc(c.moreLabel || 'Methode')}</span>` : ''}${c.calc ? '<span class="tag">+ Berechnung</span>' : ''}${c.own ? '<span class="tag">eigene</span>' : ''}${c.edited ? '<span class="tag">bearbeitet</span>' : ''}</div>
+          <span class="grow">${where ? `<div class="where">${esc(where)}</div>` : c.topic ? `<div class="where">${esc(c.topic)}</div>` : ''}<div class="title">${fmt(c.term)}${c.img ? '<span class="tag">Schaltbild</span>' : ''}${c.more ? `<span class="tag">+ ${esc(c.moreLabel || 'Methode')}</span>` : ''}${c.calc ? '<span class="tag">+ Berechnung</span>' : ''}${c.own ? '<span class="tag">eigene</span>' : ''}${c.edited ? '<span class="tag">bearbeitet</span>' : ''}</div>
           ${c.use ? `<div class="use">→ ${fmt(c.use)}</div>` : ''}
           <div class="sub">${fmt(String(c.def || c.calc || '').replace(/\n+- /g, ' · ').replace(/\n+/g, ' ').replace(/^- /, ''))}</div></span>
           ${c.own && where === undefined ? `<button class="del" data-action="del-card" data-i="${c.ownIndex}" aria-label="Karte löschen">×</button>` : `<span class="chev">${icon.chev}</span>`}
@@ -791,7 +791,9 @@
     if (showTerm) {
       // „ask“: was auf der Rückseite gefragt ist (z. B. Datentyp) – nur, wenn es nicht schon im Begriff steht
       const ask = !item.label && item.ask && !norm(item.term).includes(norm(item.ask)) ? `<span class="ask">(→ ${esc(item.ask)})</span>` : '';
-      inner = `<div class="term">${fmt(item.term)}${item.label ? `<span style="font-weight:400;opacity:.55">: ${esc(item.label)}</span>` : ''}${ask}</div>`;
+      // „topic“: kleine graue Überschrift (Themengruppe, z. B. „Vereinfachung“)
+      const topic = !item.label && item.topic ? `<span class="topic">${esc(item.topic)}</span>` : '';
+      inner = `<div class="term">${topic}${fmt(item.term)}${item.label ? `<span style="font-weight:400;opacity:.55">: ${esc(item.label)}</span>` : ''}${ask}</div>`;
       if (ex) inner = `<div class="text">${inner}${ex}</div>`;
     } else if (item.img) {
       inner = `<div class="figure"><img src="${esc(item.img)}" alt="${esc(item.term)}">${item.text ? `<div class="cap">${rich(item.text)}</div>` : ''}</div>`;
