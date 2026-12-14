@@ -185,8 +185,8 @@ GATES = {
     'not':  (r'$1$', True, 1, '10', r'$y=\overline{a}$'),
     'nand': ('&', True, 2, '1110', r'$y=\overline{a\cdot b}$'),
     'nor':  (r'$\geq 1$', True, 2, '1000', r'$y=\overline{a+b}$'),
-    'xor':  (r'$=1$', False, 2, '0110', r'$y=a\oplus b$'),
-    'xnor': (r'$=1$', True, 2, '1001', r'$y=\overline{a\oplus b}$'),
+    'xor':  (r'$=1$', False, 2, '0110', r'$y=a\oplus b=a\overline{b}+\overline{a}b$'),
+    'xnor': (r'$=1$', True, 2, '1001', r'$y=\overline{a\oplus b}=ab+\overline{a}\,\overline{b}$'),
 }
 
 
@@ -218,7 +218,7 @@ def gate_fig(key):
         for i, r in enumerate(rows):
             for j, v in enumerate(r):
                 s.text(x0 + j * 40, 76 + i * 28, v, size=17)
-        s.tex(140, 200, eq, size=20)
+        s.tex(220 if len(eq) > 30 else 140, 200, eq, size=20)
     fig('gatter-' + key, 440, 230)(draw)
 
 

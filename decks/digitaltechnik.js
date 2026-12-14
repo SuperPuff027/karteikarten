@@ -243,14 +243,14 @@ window.DECKS.push({
       term: 'XOR-Gatter (Antivalenz, EXOR)',
       ask: 'Schaltzeichen und Funktion',
       img: 'schaltbilder/dt-gatter-xor.svg',
-      def: '- $y = a \\oplus b = a\\bar b + \\bar a b$\n- Ausgang 1, wenn die Eingänge **verschieden** sind (allgemein: ungerade Anzahl Einsen)\n- Schaltzeichen: Kästchen mit „=1“',
+      def: '- $y = a \\oplus b = a\\bar b + \\bar a b$\n- Ausgang 1, wenn die Eingänge **verschieden** sind (allgemein: ungerade Anzahl Einsen)\n- aus der Tabelle: 1-Zeilen $10$ → $a\\bar b$ und $01$ → $\\bar a b$\n- Schaltzeichen: Kästchen mit „=1“',
     },
     {
       topic: 'Standardgatter',
       term: 'XNOR-Gatter (Äquivalenz)',
       ask: 'Schaltzeichen und Funktion',
       img: 'schaltbilder/dt-gatter-xnor.svg',
-      def: '- $y = \\overline{a \\oplus b} = ab + \\bar a \\bar b$\n- Ausgang 1, wenn die Eingänge **gleich** sind\n- Schaltzeichen: „=1“-Kästchen mit Negationskreis am Ausgang',
+      def: '- $y = \\overline{a \\oplus b} = ab + \\bar a \\bar b$\n- Ausgang 1, wenn die Eingänge **gleich** sind\n- aus der Tabelle: 1-Zeilen $11$ → $ab$ und $00$ → $\\bar a \\bar b$\n- Schaltzeichen: „=1“-Kästchen mit Negationskreis am Ausgang',
     },
     {
       topic: 'Gatter',
