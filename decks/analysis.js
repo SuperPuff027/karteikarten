@@ -1,4 +1,4 @@
-/* Lernset Analysis 1 (Skript Kapitel 1 Grundlagen, 2 Folgen und Reihen, 3 Funktionengrenzwerte und Stetigkeit, 4 Folgen und Reihen in C, Potenzreihen).
+/* Lernset Analysis 1 (Skript Kapitel 1 Grundlagen, 2 Folgen und Reihen, 3 Funktionengrenzwerte und Stetigkeit, 4 Folgen und Reihen in C, Potenzreihen, 5 Differentialrechnung in R).
  * Format wie in decks.js: def (Stichpunkte pro Ding), more, calc (Rechenweg), img.
  */
 window.DECKS = window.DECKS || [];
@@ -6,7 +6,7 @@ window.DECKS.push({
   id: 'analysis-1',
   name: 'Analysis1',
   color: 'rose',
-  description: 'Kapitel 1–4: Mengen, Induktion, Zahlbereiche, Ungleichungen, Supremum, Summen, Binomialformel, Trigonometrie, komplexe Zahlen, Folgen, Grenzwerte, Reihen, Funktionsgrenzwerte, Stetigkeit, Folgen und Reihen in ℂ, komplexe Exponentialfunktion, Potenzreihen.',
+  description: 'Kapitel 1–5: Mengen, Induktion, Zahlbereiche, Ungleichungen, Supremum, Summen, Binomialformel, Trigonometrie, komplexe Zahlen, Folgen, Grenzwerte, Reihen, Funktionsgrenzwerte, Stetigkeit, Folgen und Reihen in ℂ, komplexe Exponentialfunktion, Potenzreihen, Ableitung, Extremstellen, Mittelwertsatz, Monotonie, Krümmung, Umkehrfunktionen, Logarithmus, L’Hospital.',
   cards: [
     { chapter: '1.1 Mengen' },
     {
@@ -944,6 +944,170 @@ window.DECKS.push({
       calc: '1. $a_n$ ablesen (Faktor vor $(z - z_0)^n$)\n2. $R$ wie üblich berechnen\n3. Kreisscheibe um $z_0$ mit Radius $R$ angeben\n\n$\\sum \\frac{(z - 1)^n}{2^n}$: $a_n = 2^{-n}$, $R = \\lim \\frac{2^{-n}}{2^{-n-1}} = 2$ → konvergent für $|z - 1| < 2$',
     },
 
+    { chapter: "5.1 Ableitung, Rechenregeln" },
+    {
+      term: "Differenzierbarkeit und Ableitung",
+      use: "Ableitung nach der Definition berechnen",
+      def: "**In Worten:** Die Ableitung ist die Steigung der Tangente: der Grenzwert der Sekantensteigungen, wenn der zweite Punkt gegen $x_0$ rückt.\n\n**Formal:** $f\\colon D \\subset \\mathbb{R} \\to \\mathbb{R}$ heißt in $x_0 \\in D$ differenzierbar, falls\n$$f'(x_0) = \\lim_{h \\to 0} \\frac{f(x_0 + h) - f(x_0)}{h}$$\nexistiert.\n- $f$ differenzierbar auf $D$: in jedem $x \\in D$ differenzierbar\n- $\\frac{f(x_0 + h) - f(x_0)}{h}$ = Differenzenquotient (Sekantensteigung)",
+      calc: "1. Differenzenquotient $\\frac{f(x + h) - f(x)}{h}$ aufstellen\n2. Zähler ausmultiplizieren bzw. vereinfachen, bis sich $h$ kürzen lässt\n3. Grenzwert $h \\to 0$ bilden\n\n- $f(x) = ax + b$: $\\frac{a(x + h) + b - (ax + b)}{h} = a$ → $f'(x) = a$\n- $g(x) = x^2$: $\\frac{(x + h)^2 - x^2}{h} = 2x + h$ → $g'(x) = 2x$\n- konstante Funktion: $f(x) = c$ → $f'(x) = 0$",
+    },
+    {
+      term: "Differenzierbar ⇒ stetig",
+      def: "**In Worten:** Jede differenzierbare Funktion ist stetig; umgekehrt gibt es stetige Funktionen, die nicht differenzierbar sind (Satz 5.1).\n\n**Formal:** $f$ differenzierbar in $x_0$ $\\Rightarrow$ $f$ stetig in $x_0$, denn\n$$\\begin{aligned} &\\lim_{h \\to 0} \\big(f(x_0 + h) - f(x_0)\\big) \\\\ &= \\lim_{h \\to 0} h \\cdot \\frac{f(x_0 + h) - f(x_0)}{h} \\\\ &= 0 \\cdot f'(x_0) = 0 \\end{aligned}$$\n- Gegenbeispiel zur Umkehrung: $f(x) = |x|$ ist in $0$ stetig, aber nicht differenzierbar",
+    },
+    {
+      term: "Nicht-Differenzierbarkeit nachweisen",
+      use: "Zeigen, dass f in x₀ nicht differenzierbar ist",
+      def: "$f$ ist in $x_0$ nicht differenzierbar, wenn der Grenzwert des Differenzenquotienten nicht existiert – z. B. weil die einseitigen Grenzwerte verschieden sind (Knick, keine Tangente).",
+      calc: "1. Differenzenquotient für $h > 0$ und für $h < 0$ getrennt aufstellen\n2. einseitige Grenzwerte $h \\to 0^+$ und $h \\to 0^-$ berechnen\n3. verschieden (oder einer existiert nicht) → nicht differenzierbar\n\n$f(x) = |x|$, $x_0 = 0$: für $h > 0$ ist $\\frac{|h|}{h} = 1$, für $h < 0$ ist $\\frac{|h|}{h} = -1$ → $\\lim_{h \\to 0^+} = 1 \\neq -1 = \\lim_{h \\to 0^-}$",
+    },
+    {
+      term: "Tangente und lineare Approximation",
+      use: "Tangentengleichung aufstellen",
+      def: "**In Worten:** Die Tangente in $x_0$ ist die Gerade durch $(x_0, f(x_0))$ mit Steigung $f'(x_0)$; sie approximiert $f$ nahe $x_0$ am besten.\n\n**Formal:**\n$$g(x) = f(x_0) + f'(x_0)(x - x_0)$$",
+      calc: "1. $f(x_0)$ berechnen\n2. $f'(x)$ bestimmen und $f'(x_0)$ einsetzen\n3. in $y = f(x_0) + f'(x_0)(x - x_0)$ einsetzen und vereinfachen\n\n$f(x) = x^2$ in $x_0 = 1$: $f(1) = 1$, $f'(1) = 2$ → $y = 1 + 2(x - 1) = 2x - 1$",
+    },
+    {
+      term: "Summen-, Produkt- und Quotientenregel",
+      def: "**In Worten:** Sind $f$ und $g$ in $x_0$ differenzierbar, dann auch Summe, Produkt und (für $g(x_0) \\neq 0$) Quotient (Satz 5.2).\n\n**Formal:**\n$$(f + g)' = f' + g'$$\n$$(fg)' = f'g + fg'$$\n$$\\left(\\frac{f}{g}\\right)' = \\frac{f'g - fg'}{g^2}$$\n- Faktorregel: $(cf)' = c f'$",
+    },
+    {
+      term: "Potenzregel",
+      def: "$$(x^n)' = n x^{n-1}$$\n- gilt für $n \\in \\mathbb{N}$ (Induktion mit der Produktregel)\n- negative Potenzen (Quotientenregel): $(x^{-n})' = -n x^{-n-1}$\n- rationale Potenzen $r \\in \\mathbb{Q}$: $(x^r)' = r x^{r-1}$ für $x > 0$\n- Wurzel: $$(\\sqrt{x})' = \\left(x^{\\frac{1}{2}}\\right)' = \\frac{1}{2\\sqrt{x}}$$",
+    },
+    {
+      term: "Ableitung von Potenzreihen",
+      def: "**In Worten:** Potenzreihen darf man gliedweise ableiten; der Konvergenzradius bleibt gleich (Satz 5.3).\n\n**Formal:** $f(x) = \\sum_{n=0}^{\\infty} a_n x^n$ mit Konvergenzradius $R > 0$ ist auf $(-R, R)$ differenzierbar mit\n$$f'(x) = \\sum_{n=1}^{\\infty} n a_n x^{n-1}$$\n- daraus: $(e^x)' = e^x$, $(\\sin x)' = \\cos x$, $(\\cos x)' = -\\sin x$",
+    },
+    {
+      term: "Ableitungen elementarer Funktionen",
+      def: "- $(e^x)' = e^x$\n- $(\\sin x)' = \\cos x$, $(\\cos x)' = -\\sin x$\n- $(\\tan x)' = \\frac{1}{\\cos^2 x}$\n- $(\\ln x)' = \\frac{1}{x}$ für $x > 0$\n- $(a^x)' = a^x \\ln a$ für $a > 0$\n- $(\\arcsin x)' = \\frac{1}{\\sqrt{1 - x^2}}$\n- $(\\arccos x)' = -\\frac{1}{\\sqrt{1 - x^2}}$\n- $(\\arctan x)' = \\frac{1}{1 + x^2}$",
+    },
+    {
+      term: "Kettenregel",
+      use: "Verkettete Funktionen ableiten",
+      def: "**In Worten:** Ableitung einer Verkettung = äußere Ableitung (an der inneren Funktion ausgewertet) mal innere Ableitung (Satz 5.4).\n\n**Formal:** $f$ differenzierbar in $x_0$, $g$ differenzierbar in $f(x_0)$:\n$$(g \\circ f)'(x_0) = g'\\big(f(x_0)\\big) \\cdot f'(x_0)$$",
+      calc: "1. äußere Funktion $g$ und innere Funktion $f$ bestimmen (bei mehrfacher Verkettung von außen nach innen zerlegen)\n2. äußere Ableitung bilden, innere Funktion unverändert einsetzen\n3. mit der Ableitung der inneren Funktion multiplizieren\n4. bei Produkten zusätzlich die Produktregel\n\n- $h(x) = \\cos(x^5 + 2x^2 + 1)$: $$h'(x) = -\\sin(x^5 + 2x^2 + 1)\\,(5x^4 + 4x)$$\n- $h(x) = \\sin(x^4 - x)^5$: $$h'(x) = 5\\sin(x^4 - x)^4 \\cos(x^4 - x)\\,(4x^3 - 1)$$\n- $h(x) = x^3 \\sin(x^2)$: $$h'(x) = 3x^2 \\sin(x^2) + 2x^4 \\cos(x^2)$$",
+    },
+    {
+      term: "Höhere Ableitungen und Cⁿ",
+      use: "Höhere Ableitungen berechnen",
+      def: "- **Ableitungsfunktion:** $f'\\colon x \\mapsto f'(x)$\n- **stetig differenzierbar:** $f'$ ist stetig\n- **zweite Ableitung:** $f'' = (f')'$, allgemein $n$-te Ableitung $f^{(n)}$\n- $C^n(I)$: Menge der $n$-mal stetig differenzierbaren Funktionen auf $I$ (Ableitungen bis zur Stufe $n$ stetig)",
+      calc: "1. nacheinander ableiten: $f'$, dann $f''$, …\n2. Muster erkennen (z. B. Periodizität bei $\\sin$, $\\cos$)\n\n- $f(x) = x^3 - 7x^2 + 2x - 3$: $f' = 3x^2 - 14x + 2$, $f'' = 6x - 14$, $f''' = 6$, $f^{(4)} = 0$\n- $f(x) = e^x$: $f^{(n)}(x) = e^x$\n- $f(x) = A\\sin(\\omega x) + B\\cos(\\omega x)$ erfüllt $f'' + \\omega^2 f = 0$",
+    },
+
+    { chapter: "5.2 Extremstellen, Mittelwertsatz" },
+    {
+      term: "Globale und lokale Extrema",
+      def: "- **globales Maximum** $x_0 \\in D$: $f(x_0) \\ge f(x)$ für alle $x \\in D$\n- **lokales Maximum** $x_0$: es gibt $\\varepsilon > 0$ mit $f(x_0) \\ge f(x)$ für alle $x \\in D \\cap (x_0 - \\varepsilon, x_0 + \\varepsilon)$\n- Minima entsprechend mit $\\le$; Maxima und Minima heißen Extrema\n- jedes globale Extremum ist lokal\n- mehrere globale Maxima haben denselben Funktionswert, lokale nicht unbedingt",
+    },
+    {
+      term: "Notwendige Bedingung für Extrema",
+      def: "**In Worten:** In einem lokalen Extremum im Innern hat der Graph eine waagerechte Tangente (Satz 5.5).\n\n**Formal:** $f$ differenzierbar auf $(a, b)$, $x_0 \\in (a, b)$ lokales Extremum $\\Rightarrow$\n$$f'(x_0) = 0$$\n- **stationärer Punkt:** Stelle mit $f'(x) = 0$\n- nur notwendig: $f(x) = x^3$ hat $f'(0) = 0$, aber kein Extremum in $0$",
+    },
+    {
+      term: "Extremwerte auf [a, b] bestimmen",
+      use: "Globales Maximum und Minimum finden",
+      def: "Kandidaten für Extremstellen von $f\\colon [a, b] \\to \\mathbb{R}$:\n- die Randpunkte $a$, $b$\n- Punkte, in denen $f$ nicht differenzierbar ist\n- die stationären Punkte in $(a, b)$",
+      calc: "1. $f'(x)$ berechnen\n2. $f'(x) = 0$ in $(a, b)$ lösen → stationäre Punkte\n3. Stellen ohne Ableitung und die Randpunkte dazunehmen\n4. $f$ an allen Kandidaten auswerten\n5. größter Wert = globales Maximum, kleinster = globales Minimum\n\n$f(x) = 2x^3 - 9x^2 + 12x$ auf $[0, 3]$: $f'(x) = 6x^2 - 18x + 12 = 0$ → $x = 1, 2$; $f(0) = 0$, $f(1) = 5$, $f(2) = 4$, $f(3) = 9$ → Max. in $3$, Min. in $0$",
+    },
+    {
+      term: "Satz von Rolle",
+      def: "**In Worten:** Hat eine glatte Funktion an beiden Rändern denselben Wert, gibt es dazwischen eine waagerechte Tangente (Satz 5.6).\n\n**Formal:** $f\\colon [a, b] \\to \\mathbb{R}$ stetig, auf $(a, b)$ differenzierbar, $f(a) = f(b)$ $\\Rightarrow$ es gibt $x_0 \\in (a, b)$ mit\n$$f'(x_0) = 0$$",
+    },
+    {
+      term: "Mittelwertsatz der Differentialrechnung",
+      def: "**In Worten:** Es gibt eine Stelle, an der die Tangente parallel zur Sekante durch die Randpunkte ist (Satz 5.7).\n\n**Formal:** $f\\colon [a, b] \\to \\mathbb{R}$ stetig, auf $(a, b)$ differenzierbar $\\Rightarrow$ es gibt $x_0 \\in (a, b)$ mit\n$$f'(x_0) = \\frac{f(b) - f(a)}{b - a}$$\n- Beweis: Satz von Rolle für $g(x) = f(x) - (x - a)\\frac{f(b) - f(a)}{b - a}$",
+    },
+    {
+      term: "Abschätzung mit dem Mittelwertsatz",
+      use: "Funktionsdifferenzen abschätzen",
+      def: "**In Worten:** Ist die Ableitung beschränkt, ändert sich die Funktion höchstens um Schranke mal Abstand (Sensitivität).\n\n**Formal:** $|f'(x)| \\le M$ für alle $x \\in (a, b)$ $\\Rightarrow$\n$$|f(b) - f(a)| \\le M\\,|b - a|$$\n- die Zwischenstelle $x_0$ muss nicht berechnet werden",
+      calc: "1. $f'$ berechnen\n2. Schranke $M$ mit $|f'(x)| \\le M$ auf dem Intervall finden\n3. $|f(b) - f(a)| \\le M|b - a|$ hinschreiben\n\n$f(x) = \\sin x$: $|f'(x)| = |\\cos x| \\le 1$ → $$|\\sin b - \\sin a| \\le |b - a|$$",
+    },
+
+    { chapter: "5.3 Monotonie, Krümmung" },
+    {
+      term: "Monotone Funktionen",
+      def: "Für alle $x_1, x_2 \\in D$ mit $x_1 < x_2$:\n- **monoton wachsend:** $f(x_1) \\le f(x_2)$\n- **streng monoton wachsend:** $f(x_1) < f(x_2)$\n- fallend bzw. streng fallend entsprechend mit $\\ge$ bzw. $>$",
+    },
+    {
+      term: "Monotonie und Ableitung",
+      use: "Monotoniebereiche bestimmen",
+      def: "**In Worten:** Das Vorzeichen der Ableitung bestimmt die Monotonie (Satz 5.8).\n\n**Formal:** $f$ stetig auf $[a, b]$, differenzierbar auf $(a, b)$:\n- $f$ monoton wachsend $\\iff$ $f'(x) \\ge 0$ für alle $x \\in (a, b)$\n- $f$ monoton fallend $\\iff$ $f'(x) \\le 0$ für alle $x \\in (a, b)$\n- $f' > 0$ $\\Rightarrow$ streng wachsend; $f' < 0$ $\\Rightarrow$ streng fallend\n- Umkehrung falsch: $x^3$ ist streng wachsend, aber $f'(0) = 0$",
+      calc: "1. $f'(x)$ berechnen und faktorisieren\n2. Nullstellen von $f'$ und Definitionslücken bestimmen\n3. Vorzeichen von $f'$ auf jedem Teilintervall bestimmen (Vorzeichentabelle)\n4. $f' > 0$: streng wachsend, $f' < 0$: streng fallend\n\n$f(x) = 2x^3 - 9x^2 + 12x$: $f'(x) = 6(x - 1)(x - 2)$ → wachsend auf $(-\\infty, 1]$ und $[2, \\infty)$, fallend auf $[1, 2]$",
+    },
+    {
+      term: "Extremumtest mit Vorzeichenwechsel",
+      use: "Stationäre Punkte klassifizieren",
+      def: "**In Worten:** Wechselt $f'$ in einem stationären Punkt das Vorzeichen, liegt ein Extremum vor (Satz 5.9).\n\n**Formal:** $f'(x_0) = 0$ und für ein $\\varepsilon > 0$:\n- $f' < 0$ links, $f' > 0$ rechts von $x_0$ → lokales Minimum\n- $f' > 0$ links, $f' < 0$ rechts → lokales Maximum\n- kein Vorzeichenwechsel → kein Extremum\n- gilt auch, wenn $f$ in $x_0$ nicht differenzierbar ist\n- Randpunkt $a$: $f' < 0$ auf $(a, a + \\varepsilon)$ → lokales Maximum, $f' > 0$ → lokales Minimum",
+      calc: "1. $f'$ berechnen, faktorisieren, Nullstellen bestimmen\n2. Vorzeichentabelle von $f'$\n3. Wechsel $- \\to +$: Minimum, $+ \\to -$: Maximum, keiner: kein Extremum\n4. Randpunkte über das Vorzeichen von $f'$ daneben einordnen\n\n$x^2\\sqrt{1 - x^2}$ auf $[-1, 1]$: $f'$ hat Vorzeichen $+, -, +, -$ → Min. in $0$, Max. in $\\pm\\sqrt{2/3}$, Ränder lokale Minima",
+    },
+    {
+      term: "Extremumtest mit zweiter Ableitung",
+      def: "**In Worten:** In einem stationären Punkt entscheidet das Vorzeichen der zweiten Ableitung (Satz 5.10).\n\n**Formal:** $f$ zweimal stetig differenzierbar, $f'(x_0) = 0$:\n- $f''(x_0) < 0$ → lokales Maximum\n- $f''(x_0) > 0$ → lokales Minimum\n- $f''(x_0) = 0$ → keine Aussage; Vorzeichenwechsel-Test verwenden",
+    },
+    {
+      term: "Konvex und konkav",
+      def: "**In Worten:** Konvex: Der Graph liegt unterhalb jeder Sekante (Linkskurve). Konkav: oberhalb jeder Sekante (Rechtskurve).\n\n**Formal:** $f\\colon [a, b] \\to \\mathbb{R}$ heißt konvex, falls für alle $c < d$ in $I$ und $t \\in (0, 1)$\n$$f\\big(tc + (1 - t)d\\big) \\le t f(c) + (1 - t) f(d)$$\n- mit $<$: strikt (streng) konvex\n- konkav bzw. streng konkav: $\\ge$ bzw. $>$",
+    },
+    {
+      term: "Konvexität und zweite Ableitung",
+      def: "**In Worten:** Das Vorzeichen der zweiten Ableitung bestimmt die Krümmung (Satz 5.11).\n\n**Formal:** $f$ zweimal stetig differenzierbar auf $(a, b)$:\n- $f$ konvex $\\iff$ $f''(x) \\ge 0$ für alle $x \\in (a, b)$\n- $f$ konkav $\\iff$ $f''(x) \\le 0$ für alle $x \\in (a, b)$\n- $f'' > 0$ $\\Rightarrow$ streng konvex, $f'' < 0$ $\\Rightarrow$ streng konkav\n- Umkehrung falsch: $x^4$ ist streng konvex, aber $f''(0) = 0$\n- Beispiele: $x^2$ und $e^x$ sind strikt konvex",
+    },
+    {
+      term: "Wendepunkt",
+      use: "Wendepunkte bestimmen",
+      def: "**In Worten:** An einem Wendepunkt wechselt der Graph seine Krümmungsrichtung.\n\n**Formal:** $x_0 \\in (a, b)$ heißt Wendepunkt, wenn es $\\varepsilon > 0$ gibt mit: $f$ konvex auf $(x_0 - \\varepsilon, x_0)$ und konkav auf $(x_0, x_0 + \\varepsilon)$ oder umgekehrt.\n- notwendig: $f''(x_0) = 0$\n- hinreichend: $f''(x_0) = 0$ und Vorzeichenwechsel von $f''$\n- hinreichend: $f''(x_0) = 0$ und $f'''(x_0) \\neq 0$",
+      calc: "1. $f''$ berechnen\n2. $f''(x) = 0$ lösen → Kandidaten\n3. Vorzeichenwechsel von $f''$ prüfen oder $f'''(x_0) \\neq 0$ nachrechnen\n\n$f(x) = x^3$: $f''(x) = 6x = 0$ → $x_0 = 0$; $f'''(0) = 6 \\neq 0$ → Wendepunkt",
+    },
+
+    { chapter: "5.3 Umkehrfunktionen, Logarithmus" },
+    {
+      term: "Injektiv, surjektiv, bijektiv",
+      def: "Für $f\\colon X \\to Y$ mit Bild $f(X) = \\{y \\in Y \\mid y = f(x),\\ x \\in X\\}$:\n- **surjektiv:** $f(X) = Y$ – jedes $y$ wird mindestens einmal angenommen\n- **injektiv:** $f(x_1) = f(x_2) \\Rightarrow x_1 = x_2$ – kein $y$ wird zweimal angenommen\n- **bijektiv:** injektiv und surjektiv",
+    },
+    {
+      term: "Umkehrfunktion",
+      use: "Umkehrfunktion berechnen",
+      def: "**In Worten:** Die Umkehrfunktion macht $f$ rückgängig; sie existiert nur für bijektive $f$.\n\n**Formal:** $f\\colon A \\to B$ bijektiv. $f^{-1}\\colon B \\to A$ ordnet $y$ das $x$ mit $f(x) = y$ zu:\n$$f^{-1}\\big(f(x)\\big) = x, \\qquad f\\big(f^{-1}(y)\\big) = y$$\n- $f^{-1}$ nicht mit $\\frac{1}{f}$ verwechseln\n- Existenz hängt vom Definitionsbereich ab: $x^2$ ist auf $[0, \\infty)$ umkehrbar ($\\sqrt{y}$), auf $[-1, 1]$ nicht",
+      calc: "1. Bijektivität prüfen (z. B. streng monoton)\n2. $y = f(x)$ nach $x$ auflösen\n3. $f^{-1}(y)$ ablesen, Definitions- und Wertebereich tauschen\n\n$f(x) = 2x + 3$: $y = 2x + 3 \\iff x = \\frac{1}{2}(y - 3)$ → $$f^{-1}(y) = \\frac{1}{2}(y - 3)$$",
+    },
+    {
+      term: "Existenz der Umkehrfunktion",
+      def: "**In Worten:** Streng monotone Funktionen sind umkehrbar; ist $f$ zusätzlich stetig, ist auch $f^{-1}$ stetig (Satz 5.12).\n\n**Formal:** $f\\colon [a, b] \\to \\mathbb{R}$ streng monoton wachsend $\\Rightarrow$ $f\\colon [a, b] \\to f([a, b])$ bijektiv, $f^{-1}$ streng monoton wachsend.\n- $f$ zusätzlich stetig: $f^{-1}$ stetig und $f([a, b]) = [f(a), f(b)]$\n- entsprechend für streng monoton fallende $f$",
+    },
+    {
+      term: "Ableitung der Umkehrfunktion",
+      use: "Ableitung von arcsin, ln & Co. herleiten",
+      def: "**In Worten:** Die Ableitung der Umkehrfunktion ist der Kehrwert der Ableitung von $f$ an der zugehörigen Stelle (Satz 5.13).\n\n**Formal:** $f$ stetig, streng monoton, differenzierbar in $x_0$ mit $f'(x_0) \\neq 0$, $y_0 = f(x_0)$:\n$$\\left(f^{-1}\\right)'(y_0) = \\frac{1}{f'(x_0)} = \\frac{1}{f'\\big(f^{-1}(y_0)\\big)}$$",
+      calc: "1. $y = f(x)$, $x = f^{-1}(y)$ schreiben\n2. $\\left(f^{-1}\\right)'(y) = \\frac{1}{f'(x)}$ ansetzen\n3. $f'(x)$ mit einer Identität durch $y$ ausdrücken\n\n$\\arcsin$: $x = \\arcsin y$, $f = \\sin$ → $$(\\arcsin y)' = \\frac{1}{\\cos x} = \\frac{1}{\\sqrt{1 - \\sin^2 x}} = \\frac{1}{\\sqrt{1 - y^2}}$$\n$\\ln$: $(\\ln y)' = \\frac{1}{\\exp(\\ln y)} = \\frac{1}{y}$",
+    },
+    {
+      term: "Natürlicher Logarithmus",
+      def: "**In Worten:** $\\ln$ ist die Umkehrfunktion der streng monoton wachsenden Exponentialfunktion.\n\n**Formal:** $\\ln\\colon (0, +\\infty) \\to \\mathbb{R}$ mit\n- $\\ln(e^x) = x$, $e^{\\ln y} = y$\n- $\\ln(ab) = \\ln a + \\ln b$\n- $\\ln\\left(\\frac{a}{b}\\right) = \\ln a - \\ln b$\n- $\\ln 1 = 0$\n- $(\\ln x)' = \\frac{1}{x}$",
+    },
+    {
+      term: "Allgemeine Potenz aˣ",
+      use: "Funktionen wie xˣ ableiten",
+      def: "**In Worten:** Mit dem Logarithmus lassen sich Potenzen mit beliebigem reellem Exponenten definieren.\n\n**Formal:** Für $a > 0$, $x \\in \\mathbb{R}$:\n$$a^x = e^{x \\ln a}$$\n- Ableitung (Kettenregel): $(a^x)' = a^x \\ln a$",
+      calc: "1. Potenz umschreiben: $f(x)^{g(x)} = e^{g(x) \\ln f(x)}$\n2. mit Ketten- und Produktregel ableiten\n3. $e^{g \\ln f}$ wieder als $f^g$ schreiben\n\n$$(x^x)' = \\left(e^{x \\ln x}\\right)' = e^{x \\ln x}\\left(\\ln x + x \\cdot \\frac{1}{x}\\right) = x^x(\\ln x + 1)$$",
+    },
+
+    { chapter: "5.4 Regel von L’Hospital" },
+    {
+      term: "Regel von L’Hospital",
+      use: "Grenzwerte vom Typ 0/0 und ∞/∞ berechnen",
+      def: "**In Worten:** Bei Grenzwerten der Form $\\frac{0}{0}$ oder $\\frac{\\infty}{\\infty}$ darf man Zähler und Nenner getrennt ableiten (Satz 5.14).\n\n**Formal:** $f, g$ differenzierbar auf $(a, b)$, $g'(x) \\neq 0$ nahe $b$, und $\\lim_{x \\to b} f = \\lim_{x \\to b} g = 0$ oder $= \\infty$. Existiert $\\lim_{x \\to b} \\frac{f'}{g'}$, so gilt\n$$\\lim_{x \\to b} \\frac{f(x)}{g(x)} = \\lim_{x \\to b} \\frac{f'(x)}{g'(x)}$$\n- $g'(x) \\neq 0$ in einer Umgebung jedes Mal prüfen",
+      calc: "1. Typ prüfen: $\\frac{0}{0}$ oder $\\frac{\\infty}{\\infty}$ (sonst nicht anwendbar)\n2. $f'$ und $g'$ getrennt berechnen (keine Quotientenregel!)\n3. $g' \\neq 0$ in einer Umgebung prüfen\n4. $\\lim \\frac{f'}{g'}$ berechnen; ist es wieder $\\frac{0}{0}$, Regel erneut anwenden\n\n$$\\lim_{x \\to 0} \\frac{e^x - 1}{x} = \\lim_{x \\to 0} \\frac{e^x}{1} = 1$$",
+    },
+    {
+      term: "L’Hospital bei 0 · ∞ und ∞ − ∞",
+      use: "Grenzwerte vom Typ 0·∞ und ∞−∞ berechnen",
+      def: "Unbestimmte Ausdrücke $0 \\cdot \\infty$ und $\\infty - \\infty$ werden erst in einen Quotienten $\\frac{0}{0}$ oder $\\frac{\\infty}{\\infty}$ umgeformt, dann gilt die Regel von L’Hospital.",
+      calc: "1. $0 \\cdot \\infty$: $f \\cdot g = \\frac{f}{1/g}$ schreiben\n2. $\\infty - \\infty$: auf einen Hauptnenner bringen\n3. L’Hospital anwenden, ggf. mehrfach\n\n- $$\\lim_{x \\to 0} x \\ln x = \\lim_{x \\to 0} \\frac{\\ln x}{1/x} = \\lim_{x \\to 0} \\frac{1/x}{-1/x^2} = \\lim_{x \\to 0} (-x) = 0$$\n- $\\frac{1}{\\sin x} - \\frac{1}{x} = \\frac{x - \\sin x}{x \\sin x}$: zweimal L’Hospital → $\\frac{\\sin x}{2\\cos x - x\\sin x} \\to 0$",
+    },
+
     // ---------- Ordner „Sätze“: alle nummerierten Sätze des Skripts, nach Kapiteln ----------
 
     { chapter: "Kapitel 1 · Grundlagen", folder: 'Sätze' },
@@ -1092,6 +1256,78 @@ window.DECKS.push({
       term: "Satz 4.2 (Formel für den Konvergenzradius)",
       kind: 'satz',
       def: "Für eine Potenzreihe $\\sum_{n=0}^{\\infty} a_n z^n$ gilt\n$$R = \\frac{1}{\\limsup\\limits_{n\\to\\infty} \\sqrt[n]{|a_n|}}$$\n- $\\limsup\\limits_{n\\to\\infty} \\sqrt[n]{|a_n|} = 0$ $\\Rightarrow$ $R = +\\infty$\n- $\\limsup\\limits_{n\\to\\infty} \\sqrt[n]{|a_n|} = +\\infty$ $\\Rightarrow$ $R = 0$",
+    },
+
+    { chapter: "Kapitel 5 · Differentialrechnung", folder: 'Sätze' },
+    {
+      term: "Satz 5.1 (Differenzierbar ⇒ stetig)",
+      kind: 'satz',
+      def: "Sei $f\\colon D \\subset \\mathbb{R} \\to \\mathbb{R}$ eine Funktion, die in $x_0 \\in D$ differenzierbar ist. Dann ist diese Funktion in $x_0$ notwendigerweise stetig.",
+    },
+    {
+      term: "Satz 5.2 (Ableitungsregeln)",
+      kind: 'satz',
+      def: "Seien $f, g\\colon D \\subset \\mathbb{R} \\to \\mathbb{R}$ in $x_0 \\in D$ differenzierbar. Dann gilt:\n(a) $(f + g)'(x_0) = f'(x_0) + g'(x_0)$\n(b) $(fg)'(x_0) = f'(x_0)\\,g(x_0) + f(x_0)\\,g'(x_0)$\n(c) falls $g(x_0) \\neq 0$: $$\\left(\\frac{f}{g}\\right)'(x_0) = \\frac{f'(x_0)\\,g(x_0) - f(x_0)\\,g'(x_0)}{g(x_0)^2}$$",
+    },
+    {
+      term: "Satz 5.3 (Ableitung von Potenzreihen)",
+      kind: 'satz',
+      def: "Sei $f(x) = \\sum_{n=0}^{\\infty} a_n x^n$ mit Konvergenzradius $R > 0$. Dann ist $f$ auf $(-R, R)$ differenzierbar und\n$$f'(x) = \\sum_{n=1}^{\\infty} n\\,a_n x^{n-1}$$\nmit demselben Konvergenzradius $R$.",
+    },
+    {
+      term: "Satz 5.4 (Kettenregel)",
+      kind: 'satz',
+      def: "Seien $I, J \\subset \\mathbb{R}$ Intervalle, $f\\colon I \\to \\mathbb{R}$ differenzierbar in $x_0 \\in I$ mit $f(x_0) \\in J$ und $g\\colon J \\to \\mathbb{R}$ differenzierbar in $y_0 = f(x_0)$. Dann ist $g \\circ f$ in $x_0$ differenzierbar und\n$$(g \\circ f)'(x_0) = g'\\big(f(x_0)\\big) \\cdot f'(x_0)$$",
+    },
+    {
+      term: "Satz 5.5 (Notwendige Bedingung für Extrema)",
+      kind: 'satz',
+      def: "Sei $f\\colon [a, b] \\to \\mathbb{R}$ differenzierbar auf $(a, b)$. Ist $x_0 \\in (a, b)$ ein lokales Minimum oder Maximum, so gilt\n$$f'(x_0) = 0$$",
+    },
+    {
+      term: "Satz 5.6 (Satz von Rolle)",
+      kind: 'satz',
+      def: "Sei $f\\colon [a, b] \\to \\mathbb{R}$ stetig, auf $(a, b)$ differenzierbar und $f(a) = f(b)$. Dann gibt es (wenigstens) ein $x_0 \\in (a, b)$ mit\n$$f'(x_0) = 0$$",
+    },
+    {
+      term: "Satz 5.7 (Mittelwertsatz der Differentialrechnung)",
+      kind: 'satz',
+      def: "Sei $f\\colon [a, b] \\to \\mathbb{R}$ stetig und auf $(a, b)$ differenzierbar. Dann gibt es (wenigstens) ein $x_0 \\in (a, b)$ mit\n$$f'(x_0) = \\frac{f(b) - f(a)}{b - a}$$",
+    },
+    {
+      term: "Satz 5.8 (Monotonie und Ableitung)",
+      kind: 'satz',
+      def: "Sei $f\\colon [a, b] \\to \\mathbb{R}$ stetig und auf $(a, b)$ differenzierbar. Dann gilt:\n- $f$ monoton wachsend $\\iff$ $f'(x) \\ge 0$ für alle $x \\in (a, b)$\n- $f$ monoton fallend $\\iff$ $f'(x) \\le 0$ für alle $x \\in (a, b)$",
+    },
+    {
+      term: "Satz 5.9 (Vorzeichenwechsel-Test)",
+      kind: 'satz',
+      def: "Sei $f\\colon [a, b] \\to \\mathbb{R}$ stetig, auf $(a, b)$ differenzierbar, $x_0 \\in (a, b)$ mit $f'(x_0) = 0$ und $\\varepsilon > 0$:\n(a) $f' < 0$ auf $(x_0 - \\varepsilon, x_0)$ und $f' > 0$ auf $(x_0, x_0 + \\varepsilon)$ → $x_0$ lokales Minimum\n(b) $f' > 0$ auf $(x_0 - \\varepsilon, x_0)$ und $f' < 0$ auf $(x_0, x_0 + \\varepsilon)$ → $x_0$ lokales Maximum\n(c) kein Vorzeichenwechsel von $f'$ → weder Minimum noch Maximum",
+    },
+    {
+      term: "Satz 5.10 (Test mit zweiter Ableitung)",
+      kind: 'satz',
+      def: "Sei $f\\colon [a, b] \\to \\mathbb{R}$ stetig und in $(a, b)$ zweimal stetig differenzierbar. Für einen stationären Punkt $x_0 \\in (a, b)$, also $f'(x_0) = 0$, gilt:\n(a) $f''(x_0) < 0$ → lokales Maximum\n(b) $f''(x_0) > 0$ → lokales Minimum",
+    },
+    {
+      term: "Satz 5.11 (Konvexität und zweite Ableitung)",
+      kind: 'satz',
+      def: "Sei $f\\colon [a, b] \\to \\mathbb{R}$ stetig und auf $(a, b)$ zweimal stetig differenzierbar. Dann gilt:\n- $f$ konvex $\\iff$ $f''(x) \\ge 0$ für alle $x \\in (a, b)$\n- $f$ konkav $\\iff$ $f''(x) \\le 0$ für alle $x \\in (a, b)$",
+    },
+    {
+      term: "Satz 5.12 (Existenz der Umkehrfunktion)",
+      kind: 'satz',
+      def: "Sei $f\\colon [a, b] \\to \\mathbb{R}$ streng monoton wachsend. Dann ist $f\\colon [a, b] \\to f([a, b])$ bijektiv und es gibt eine streng monoton wachsende Umkehrfunktion $f^{-1}\\colon f([a, b]) \\to [a, b]$.\n\nIst $f$ zusätzlich stetig, so ist auch $f^{-1}$ stetig und $f([a, b]) = [f(a), f(b)]$.",
+    },
+    {
+      term: "Satz 5.13 (Ableitung der Umkehrfunktion)",
+      kind: 'satz',
+      def: "Sei $f\\colon [a, b] \\to \\mathbb{R}$ stetig, streng monoton und in $x_0 \\in (a, b)$ differenzierbar mit $f'(x_0) \\neq 0$. Dann ist $f^{-1}$ in $y_0 = f(x_0)$ differenzierbar und\n$$\\left(f^{-1}\\right)'(y_0) = \\frac{1}{f'(x_0)} = \\frac{1}{f'\\big(f^{-1}(y_0)\\big)}$$",
+    },
+    {
+      term: "Satz 5.14 (Regel von L’Hospital)",
+      kind: 'satz',
+      def: "Seien $f, g\\colon (a, b) \\to \\mathbb{R}$ differenzierbar mit $g'(x) \\neq 0$ für alle $x \\in (a, b)$ und\n$$\\lim_{x \\to b} f(x) = \\lim_{x \\to b} g(x) = 0 \\quad \\text{oder} \\quad = \\infty$$\nExistiert $\\lim\\limits_{x \\to b} \\frac{f'(x)}{g'(x)}$, so gilt\n$$\\lim_{x \\to b} \\frac{f(x)}{g(x)} = \\lim_{x \\to b} \\frac{f'(x)}{g'(x)}$$",
     },
   ],
 });
