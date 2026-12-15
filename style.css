@@ -384,4 +384,5 @@ a.btn { text-decoration: none; color: inherit; background: var(--surface); }
   padding: 10px 14px; font-size: 14px; color: inherit;
 }
 .suggest:active { background: var(--press); }
+.card-preview .snip mark { background: color-mix(in srgb, var(--accent, #c9a227) 35%, transparent); color: inherit; border-radius: 3px; padding: 0 2px; }
 .card-preview .where { font-size: 11px; color: var(--muted); margin-bottom: 2px; }

@@ -561,12 +561,12 @@
   }
 
   // Zeile in der Kartenliste (auch für Suchtreffer)
-  function cardRow(f, c, attrs, where) {
+  function cardRow(f, c, attrs, where, snip) {
     return `<div class="row card-preview" ${attrs} role="button" tabindex="0">
           <span class="dot" style="background:${dotFor(stats[statKey(sid(f), c.term, c.img ? 'Schaltbild' : null)])}"></span>
           <span class="grow">${where ? `<div class="where">${esc(where)}</div>` : c.topic ? `<div class="where">${esc(c.topic)}</div>` : ''}<div class="title">${fmt(c.term)}${c.img ? '<span class="tag">Schaltbild</span>' : ''}${c.more ? `<span class="tag">+ ${esc(c.moreLabel || 'Methode')}</span>` : ''}${c.calc ? '<span class="tag">+ Berechnung</span>' : ''}${c.own ? '<span class="tag">eigene</span>' : ''}${c.edited ? '<span class="tag">bearbeitet</span>' : ''}</div>
           ${c.use ? `<div class="use">→ ${fmt(c.use)}</div>` : ''}
-          <div class="sub">${fmt(String(c.def || c.calc || '').replace(/\n+- /g, ' · ').replace(/\n+/g, ' ').replace(/^- /, ''))}</div></span>
+          ${snip ? `<div class="sub snip">${snip}</div>` : `<div class="sub">${fmt(String(c.def || c.calc || '').replace(/\n+- /g, ' · ').replace(/\n+/g, ' ').replace(/^- /, ''))}</div>`}</span>
           ${c.own && where === undefined ? `<button class="del" data-action="del-card" data-i="${c.ownIndex}" aria-label="Karte löschen">×</button>` : `<span class="chev">${icon.chev}</span>`}
         </div>`;
   }
@@ -595,7 +595,7 @@
       const w = (!c.own && where[c.editKey]) || { fid: f.id, idx: i, name: f.isChapter ? '' : (c.own && f.chapters.length ? 'eigene Karte' : '') };
       const term = norm(c.term);
       return {
-        c, w, term, termC: compact(term), use: compact(norm(c.use)),
+        c, w, term, termC: compact(term), use: compact(norm(c.use)), topic: compact(norm(c.topic)),
         body: compact(norm([c.def, c.calc, c.more, c.ex].filter(Boolean).join(' '))),
       };
     });
@@ -607,7 +607,7 @@
     if (e.termC.startsWith(qc)) return 1;
     if (e.term.split(' ').some(w => w.startsWith(words[0])) && has(e.termC)) return 2;
     if (has(e.termC)) return 3;
-    if (has(e.use)) return 4;
+    if (has(e.use) || has(e.topic)) return 4;
     if (has(e.body)) return 5;
     return -1;
   }
@@ -655,6 +655,15 @@
     const nWords = q.split(' ').length;
     let best = null;
     const seen = new Set();
+    const consider = (label) => {
+      const key = compact(norm(label));
+      if (key.length < 3 || seen.has(key)) return;
+      seen.add(key);
+      const d = editDist(qc, key);
+      if (d.pre > max) return;
+      const cand = { label, d: d.pre, full: d.full, diff: Math.abs(key.length - qc.length) };
+      if (!best || cand.d < best.d || (cand.d === best.d && (cand.full < best.full || (cand.full === best.full && cand.diff < best.diff)))) best = cand;
+    };
     for (const e of index) {
       // Wörter mit Position, damit der Vorschlag die Schreibweise des Titels behält (z. B. „Zweier-Komplement“)
       const t = plain(e.c.term).replace(/\s+/g, ' ').trim();
@@ -662,32 +671,55 @@
       for (let a = 0; a < words.length; a++) {
         for (let len = Math.max(1, nWords - 1); len <= Math.min(words.length - a, nWords + 1); len++) {
           const last = words[a + len - 1];
-          const label = t.slice(words[a].index, last.index + last[0].length);
-          const key = compact(norm(label));
-          if (key.length < 3 || seen.has(key)) continue;
-          seen.add(key);
-          const d = editDist(qc, key);
-          if (d.pre > max) continue;
-          const cand = { label, d: d.pre, full: d.full, diff: Math.abs(key.length - qc.length) };
-          if (!best || cand.d < best.d || (cand.d === best.d && (cand.full < best.full || (cand.full === best.full && cand.diff < best.diff)))) best = cand;
+          consider(t.slice(words[a].index, last.index + last[0].length));
         }
       }
     }
+    // Kein Titel ähnlich → einzelne Wörter aus dem Karteninhalt (z. B. „Wortleitng“ → „Wortleitung“)
+    if (!best && nWords === 1) {
+      for (const e of index) {
+        const txt = plain([e.c.def, e.c.calc, e.c.more].filter(Boolean).join(' '));
+        for (const m of txt.matchAll(/[A-Za-zÄÖÜäöüß][A-Za-zÄÖÜäöüß0-9-]{3,}/g)) consider(m[0].replace(/-+$/, ''));
+      }
+    }
     return best && best.d > 0 ? best.label : null;
+  }
+
+  // Ausschnitt aus dem Karteninhalt rund um das erste gefundene Suchwort, Fundstelle markiert
+  function snippet(c, q) {
+    const words = q.split(' ').filter(w => w.length >= 2);
+    if (!words.length) return '';
+    const qc = compact(q);
+    for (const src of [c.def, c.calc, c.more, c.ex]) {
+      if (!src) continue;
+      const toks = plain(String(src).replace(/[_^]\{([^{}]*)\}/g, '$1').replace(/[_^]/g, '')).replace(/\n+- /g, ' · ').replace(/\s+/g, ' ').replace(/^- /, '').trim().split(' ');
+      const nt = toks.map(t => compact(norm(t)));
+      let at = nt.findIndex(t => t && (t.includes(qc) || words.some(w => t.includes(w))));
+      if (at < 0) continue;
+      const a = Math.max(0, at - 5), b = Math.min(toks.length, at + 9);
+      const out = toks.slice(a, b).map((t, k) => {
+        const n = nt[a + k];
+        return n && (n.includes(qc) || words.some(w => n.includes(w))) ? `<mark>${esc(t)}</mark>` : esc(t);
+      }).join(' ');
+      return (a > 0 ? '… ' : '') + out + (b < toks.length ? ' …' : '');
+    }
+    return '';
   }
 
   function searchResults(f) {
     const q = norm(state.search);
     if (!q) return '';
     const index = searchIndex(f);
-    let hits = findCards(index, q), hint = '';
+    let hits = findCards(index, q), hint = '', sq = q;
     // Kein Titel passt → vermutlich vertippt: Vorschlag anbieten und dessen Treffer zuerst zeigen
-    if (!hits.some(h => h.s <= 4)) {
+    if (!hits.length) {
       const sug = suggest(index, q);
       if (sug) {
+        // Karten, die das Suchwort im Inhalt enthalten, bleiben vorne; Treffer des Vorschlags danach
         const sHits = findCards(index, norm(sug));
-        const known = new Set(sHits.map(h => h.e));
-        hits = sHits.concat(hits.filter(h => !known.has(h.e)));
+        const known = new Set(hits.map(h => h.e));
+        hits = hits.concat(sHits.filter(h => !known.has(h.e)));
+        sq = norm(sug);
         hint = `<button class="suggest" data-action="search-suggest" data-q="${esc(sug)}">Meintest du <strong>„${esc(sug)}“</strong>?</button>`;
       }
     }
@@ -695,8 +727,9 @@
     if (!hits.length) hits = looseHits(index, q);
     const shown = hits.slice(0, 60);
     return `${hint}<div class="section-label">${hits.length ? hits.length + (hits.length === 1 ? ' Treffer' : ' Treffer') : 'Suche'}</div>
-      <div class="list">${shown.length ? shown.map(({ e }) => cardRow(folderById(e.w.fid) || f, e.c,
-        `data-action="search-open" data-fid="${esc(e.w.fid)}" data-idx="${e.w.idx}"`, e.w.name)).join('')
+      <div class="list">${shown.length ? shown.map(({ e, s }) => cardRow(folderById(e.w.fid) || f, e.c,
+        `data-action="search-open" data-fid="${esc(e.w.fid)}" data-idx="${e.w.idx}"`, e.w.name,
+        s >= 5 && !(e.use.includes(compact(sq))) ? snippet(e.c, sq) || snippet(e.c, q) : '')).join('')
         : '<div class="empty">Keine Karte gefunden.</div>'}</div>`;
   }
   function updateSearch() {
