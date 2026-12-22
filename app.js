@@ -385,6 +385,9 @@
         ${link(ch.page, 'Kapitelanfang', 'lvl1')}
         ${ch.items.map(it => link(it.page, it.title, 'lvl' + it.lvl)).join('')}
       </details>`).join('');
+    // alle Seiten im Hintergrund für offline speichern (sonst nur die schon angesehenen)
+    if (navigator.serviceWorker && navigator.serviceWorker.controller && navigator.onLine)
+      navigator.serviceWorker.controller.postMessage({ type: 'cache', urls: Array.from({ length: z.pages }, (_, i) => pageSrc(z, i + 1)) });
     const pages = Array.from({ length: z.pages }, (_, i) => i + 1).map(n =>
       `<img class="sum-page" id="seite-${n}" data-page="${n}" src="${pageSrc(z, n)}" width="${z.width}" height="${z.height}" alt="Seite ${n}" loading="${n <= 2 ? 'eager' : 'lazy'}" decoding="async">`).join('');
     return `<div class="menu">

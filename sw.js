@@ -2,19 +2,58 @@
  * Strategie „Netzwerk zuerst“: Online kommen immer die neuesten Karten,
  * offline wird die zuletzt geladene Version aus dem Cache verwendet.
  */
-const CACHE = 'karteikarten-v55';
+const CACHE = 'karteikarten-v56';
 const CDN = 'cdnjs.cloudflare.com';
 const SHELL = [
   './', 'index.html', 'style.css', 'app.js', 'decks.js', 'decks/schaltungstheorie.js', 'decks/computertechnik.js', 'decks/lineare-algebra.js', 'decks/analysis.js', 'decks/digitaltechnik.js', 'zusammenfassungen.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png',
 ];
 
+const KATEX_CSS = 'https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css';
+const KATEX_JS = 'https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js';
+
+// Einzelne Dateien nachladen, ohne dass eine fehlende Datei die Installation abbricht
+const tryAdd = (c, urls) => Promise.allSettled(urls.map(u =>
+  fetch(new Request(u, { cache: 'reload' })).then(r => { if (r.ok) return c.put(u, r); })));
+
+// Alle Abbildungen der Karten (img: 'schaltbilder/….svg') direkt aus den Kartendateien suchen,
+// damit neue Schaltbilder automatisch offline verfügbar sind – ohne Liste, die man pflegen müsste
+async function precacheExtras(c) {
+  const decks = SHELL.filter(u => /^decks(\/.*)?\.js$/.test(u));
+  const imgs = new Set();
+  for (const u of decks) {
+    const r = await c.match(u);
+    if (!r) continue;
+    for (const m of (await r.text()).matchAll(/['"`]((?:\.\/)?schaltbilder\/[^'"`\s)]+\.(?:svg|png|webp|jpe?g))['"`]/g)) imgs.add(m[1]);
+  }
+  await tryAdd(c, [...imgs]);
+  // KaTeX samt aller Schriften, damit Formeln auch ohne Netz richtig aussehen
+  await tryAdd(c, [KATEX_JS, KATEX_CSS]);
+  const css = await c.match(KATEX_CSS);
+  if (css) {
+    const fonts = [...(await css.text()).matchAll(/url\((fonts\/[^)]+\.woff2)\)/g)].map(m => new URL(m[1], KATEX_CSS).href);
+    await tryAdd(c, [...new Set(fonts)]);
+  }
+}
+
 self.addEventListener('install', e => {
   e.waitUntil(
     caches.open(CACHE)
-      .then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' }))))
+      .then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' }))).then(() => precacheExtras(c)))
       .then(() => self.skipWaiting())
   );
+});
+
+// Die App schickt beim Öffnen einer Zusammenfassung alle Seiten-URLs, damit sie danach komplett offline lesbar ist
+self.addEventListener('message', e => {
+  const d = e.data;
+  if (!d || d.type !== 'cache' || !Array.isArray(d.urls)) return;
+  const urls = d.urls.map(u => new URL(u, location).href).filter(u => u.startsWith(location.origin));
+  e.waitUntil(caches.open(CACHE).then(async c => {
+    const missing = [];
+    for (const u of urls) if (!(await c.match(u))) missing.push(u);
+    return tryAdd(c, missing);
+  }));
 });
 
 self.addEventListener('activate', e => {
