@@ -56,7 +56,9 @@ Unter **Zusammenfassungen** im Menü stehen ganze Skript-Zusammenfassungen zum D
 
 - **Analysis 1** (Ordner) – *Zusammenfassung Kapitel 1–2* inkl. Themen aus Übungsblatt 1–5 (18 Seiten), *Zusammenfassung Kapitel 3–4* mit Spickzettel (8 Seiten), *Zusammenfassung Kapitel 5* Differentialrechnung mit Spickzettel (8 Seiten) und *Analysis 1 in Rezepten* mit 65 Lösungsrezepten inkl. Differentialrechnung und Aufgaben-Register (24 Seiten)
 - **LinAlg** (Ordner) – *Zusammenfassung Kapitel 1–18* (11 Seiten) und *Lineare Algebra in Rezepten* mit 50 Lösungsrezepten und Aufgaben-Register (20 Seiten)
-- **Schaltungstheorie** – Zusammenfassung Kapitel 1–10 (58 Seiten) mit aufklappbarem Inhaltsverzeichnis, „Weiterlesen ab Seite …“ und Link zur Original-PDF
+- **Schaltungstheorie** (Ordner) – *Zusammenfassung Kapitel 1–10* (58 Seiten) und *CheatSheet* mit Formeln, Klausur-Rezepten und Ergänzungen (10 Seiten quer)
+
+Jedes Dokument hat ein aufklappbares Inhaltsverzeichnis, „Weiterlesen ab Seite …“ und einen Link zur Original-PDF.
 
 Die Seiten liegen als Bilder in `zusammenfassungen/<name>/` (erzeugt mit `tools/zusammenfassung.sh datei.pdf zusammenfassungen/<name>/`), der Eintrag mit Inhaltsverzeichnis steht in [`zusammenfassungen.js`](zusammenfassungen.js). Mehrere Dokumente lassen sich mit `docs: [...]` zu einem Ordner zusammenfassen (Beispiel: Analysis 1).
 
