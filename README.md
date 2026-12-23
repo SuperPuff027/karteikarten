@@ -58,7 +58,7 @@ Unter **Zusammenfassungen** im Menü stehen ganze Skript-Zusammenfassungen zum D
 - **LinAlg** (Ordner) – *Zusammenfassung Kapitel 1–18* (11 Seiten) und *Lineare Algebra in Rezepten* mit 50 Lösungsrezepten und Aufgaben-Register (20 Seiten)
 - **Schaltungstheorie** (Ordner) – *Zusammenfassung Kapitel 1–10* (58 Seiten) und *CheatSheet* mit Formeln, Klausur-Rezepten und Ergänzungen aus den Altklausuren (10 Seiten quer)
 
-Jedes Dokument hat ein aufklappbares Inhaltsverzeichnis, „Weiterlesen ab Seite …“ und einen Link zur Original-PDF.
+Jedes Dokument hat ein aufklappbares Inhaltsverzeichnis, „Weiterlesen ab Seite …“ und Knöpfe zum Öffnen und Herunterladen der PDF.
 
 Die Seiten liegen als Bilder in `zusammenfassungen/<name>/` (erzeugt mit `tools/zusammenfassung.sh datei.pdf zusammenfassungen/<name>/`), der Eintrag mit Inhaltsverzeichnis steht in [`zusammenfassungen.js`](zusammenfassungen.js). Mehrere Dokumente lassen sich mit `docs: [...]` zu einem Ordner zusammenfassen (Beispiel: Analysis 1).
 
