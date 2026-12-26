@@ -387,7 +387,7 @@
       </details>`).join('');
     // alle Seiten im Hintergrund für offline speichern (sonst nur die schon angesehenen)
     if (navigator.serviceWorker && navigator.serviceWorker.controller && navigator.onLine)
-      navigator.serviceWorker.controller.postMessage({ type: 'cache', urls: Array.from({ length: z.pages }, (_, i) => pageSrc(z, i + 1)) });
+      navigator.serviceWorker.controller.postMessage({ type: 'cache', urls: [z.pdf, ...Array.from({ length: z.pages }, (_, i) => pageSrc(z, i + 1))] });
     const pages = Array.from({ length: z.pages }, (_, i) => i + 1).map(n =>
       `<img class="sum-page" id="seite-${n}" data-page="${n}" src="${pageSrc(z, n)}" width="${z.width}" height="${z.height}" alt="Seite ${n}" loading="${n <= 2 ? 'eager' : 'lazy'}" decoding="async">`).join('');
     return `<div class="menu">
@@ -400,6 +400,7 @@
       <div class="stack" style="margin-top:18px">
         ${last > 1 ? `<button class="btn primary block" data-action="goto-page" data-page="${last}">Weiterlesen ab Seite ${last}</button>` : ''}
         <a class="btn block" href="${esc(z.pdf)}" target="_blank" rel="noopener">Als PDF öffnen</a>
+        <a class="btn block" href="${esc(z.pdf)}" download="${esc(z.pdf.split('/').pop())}" data-action="download-pdf">PDF herunterladen</a>
       </div>
 
       <div class="section-label">Inhalt</div>
@@ -409,6 +410,19 @@
     </div>
     <div class="sum-pages">${pages}</div>
     <button class="icon-btn to-top" data-action="to-top" aria-label="Nach oben zum Inhalt">${icon.up}</button>`;
+  }
+
+  // Als App auf dem iPhone/iPad gibt es keinen Download-Ordner im Browser: dort das Teilen-Menü öffnen („In Dateien sichern“).
+  // Überall sonst lädt der Link mit download-Attribut die Datei ganz normal herunter.
+  async function sharePdf(url, name) {
+    try {
+      const blob = await (await fetch(url)).blob();
+      const file = new File([blob], name, { type: 'application/pdf' });
+      if (!navigator.canShare({ files: [file] })) throw new Error('Teilen nicht möglich');
+      await navigator.share({ files: [file] });
+    } catch (err) {
+      if (err.name !== 'AbortError') window.open(url, '_blank');
+    }
   }
 
   // zuletzt gelesene Seite merken (die Seite, die gerade die Bildschirmmitte füllt)
@@ -1016,6 +1030,9 @@
       case 'open-summary': state.summaryId = el.dataset.id; state.view = 'summary'; render(); scrollTo(0, 0); break;
       case 'open-sumfolder': state.sumFolderId = el.dataset.id; state.view = 'sumfolder'; render(); scrollTo(0, 0); break;
       case 'goto-page': gotoPage(+el.dataset.page); break;
+      case 'download-pdf':
+        if (navigator.standalone && navigator.canShare) { e.preventDefault(); sharePdf(el.href, el.download); }
+        break;
       case 'to-top': scrollTo({ top: 0, behavior: 'smooth' }); break;
       case 'install': install(); break;
       case 'install-close': state.installHelp = false; render(); break;
